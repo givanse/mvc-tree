@@ -1,0 +1,29 @@
+{
+  "name": "mvc-tree-react",
+  "private": true,
+  "version": "0.0.0",
+  "description": "React 19 shell for the MVC family tree. Layout math and encyclopedia fixtures stay in app/.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run && playwright test",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "bootstrap": "^3.4.1",
+    "vite": "^6.3.5",
+    "vitest": "^3.2.4"
+  }
+}
