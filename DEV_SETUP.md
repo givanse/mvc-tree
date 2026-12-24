@@ -1,6 +1,6 @@
 # Local setup (2026)
 
-The published site is the **static Vite app** in `web/`. Use this file for versions and commands.
+The published site is the **static Vite app** in `vite/`. Use this file for versions and commands.
 
 An Ember 7.1 companion lives in `ember/`. It imports the same `app/jsons` and `app/lib/svg-layout`. It does **not** deploy.
 
@@ -10,10 +10,10 @@ An Ember 7.1 companion lives in `ember/`. It imports the same `app/jsons` and `a
 | --- | --- |
 | Node | 20 or 22 |
 | npm | 10+ (bundled with those Nodes) |
-| App | Vite 6 in `web/` |
+| App | Vite 6 in `vite/` |
 
 ```bash
-cd web
+cd vite
 npm install          # or: npm ci
 npm run dev          # http://localhost:5173
 ```
@@ -50,7 +50,7 @@ One-time (login persists; link once per clone):
 
 ```bash
 netlify login
-cd web
+cd vite
 netlify link --name mvc    # or: netlify link --id <site-id>
 netlify status             # confirm mvc / mvc.givan.se
 ```
@@ -58,7 +58,7 @@ netlify status             # confirm mvc / mvc.givan.se
 Primary path — local Vite build, upload `dist` (ignore does not run):
 
 ```bash
-cd web
+cd vite
 npm run build
 netlify deploy --prod --dir=dist
 ```
@@ -77,18 +77,18 @@ curl -X POST -d '{}' 'https://api.netlify.com/build_hooks/<HOOK_ID>'
 
 **`netlify.toml` is the source of truth** for remote (git/hook) builds:
 
-1. Base directory `web`
+1. Base directory `vite`
 2. Command `npm ci && npm run build` (or `npm run build` if install is separate)
-3. Publish `dist` (that is `web/dist` in the repo)
+3. Publish `dist` (that is `vite/dist` in the repo)
 4. `NODE_VERSION` 24
 
 If Site UI Build settings are filled, they override this file. Match them via `netlify api getSite` / `updateSite` if a hook build still uses `ember build`. The primary CLI upload path does not use those fields.
 
 No extra Netlify secrets are required for a static build. Do not add a GitHub Pages CNAME or publish via `gh-pages`.
 
-### Ignore script (`web/ignore-build.sh`)
+### Ignore script (`vite/ignore-build.sh`)
 
-Ignore commands that reference a file must start with `./`. Ignore runs **from the base directory** (`web/`), so paths are relative to `web/`, not the repo root. `./ignore-build.sh` is set on `[build]`.
+Ignore commands that reference a file must start with `./`. Ignore runs **from the base directory** (`vite/`), so paths are relative to `vite/`, not the repo root. `./ignore-build.sh` is set on `[build]`.
 
 - Deploy Preview / branch-deploy: skip.
 - Hook (`INCOMING_HOOK_URL`): proceed (hooks also bypass ignore).
@@ -97,9 +97,9 @@ Ignore commands that reference a file must start with `./`. Ignore runs **from t
 
 GitHub Actions (`.github/workflows/ci.yml`) still runs tests on push and pull request:
 
-1. Node 22, `cd web && npm ci`
-2. Playwright Chromium + `npm test` (this also builds `web/dist`)
-3. Uploads the `site` artifact (`web/dist`)
+1. Node 22, `cd vite && npm ci`
+2. Playwright Chromium + `npm test` (this also builds `vite/dist`)
+3. Uploads the `site` artifact (`vite/dist`)
 4. Parallel job: Node 22, `cd ember && npm ci && npm test`
 
 CI does **not** deploy.

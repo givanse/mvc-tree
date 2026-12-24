@@ -6,7 +6,7 @@
 
 A chronological visualization of the family of MVC patterns.
 
-The **site** is a static Vite app in `web/`. Encyclopedia content and SVG layout math stay in `app/` and are imported as the source of truth:
+The **site** is a static Vite app in `vite/`. Encyclopedia content and SVG layout math stay in `app/` and are imported as the source of truth:
 
 * `app/jsons` — JSON:API fixtures (patterns, technologies, headers, columns)
 * `app/templates/dpatterns` and `app/templates/technologies` — article copy
@@ -23,7 +23,7 @@ An Ember 7.1 shell lives in `ember/`. It is a development/historical companion, 
 
 ```
 git clone <repository-url>
-cd mvc-tree/web
+cd mvc-tree/vite
 npm install
 npm run dev
 ```
@@ -41,11 +41,11 @@ Visit [http://localhost:4173](http://localhost:4173).
 
 ### Tests
 
-From `web/`:
+From `vite/`:
 
 * `npm test` — Vitest path snapshots + Playwright viz CI
 * `npm run test:unit` — path `d` snapshots and Handlebars port
-* `npm run test:e2e` — Playwright (builds and serves `web/dist`)
+* `npm run test:e2e` — Playwright (builds and serves `vite/dist`)
 
 ## Ember 7.1 app (companion)
 
@@ -61,7 +61,7 @@ Visit [http://localhost:4200](http://localhost:4200).
 npm test             # vite build --mode development && ember test --path dist
 ```
 
-Both shells import the same `app/jsons` and `app/lib/svg-layout`. Do not make `web/` a subpackage of the Ember app.
+Both shells import the same `app/jsons` and `app/lib/svg-layout`. Do not make `vite/` a subpackage of the Ember app.
 
 ## Deploy
 
@@ -69,9 +69,9 @@ The live site is [https://mvc.givan.se](https://mvc.givan.se) on **Netlify** (si
 
 Deploy Previews are already off (`skip_prs=true`; toml ignore is belt-and-suspenders). **Do not set `stop_builds`.** Auto git publishing stays on; ignore skips those production builds.
 
-Intentional ship (CLI only): from `web/` after `npm run build`, `netlify deploy --prod --dir=dist` (`netlify login` once, `netlify link --name mvc`). Alternative: a **build hook** (ignore does not cancel hooks). Commands: [DEV_SETUP.md](DEV_SETUP.md#deploy).
+Intentional ship (CLI only): from `vite/` after `npm run build`, `netlify deploy --prod --dir=dist` (`netlify login` once, `netlify link --name mvc`). Alternative: a **build hook** (ignore does not cancel hooks). Commands: [DEV_SETUP.md](DEV_SETUP.md#deploy).
 
-**[`netlify.toml`](netlify.toml) is the source of truth** for remote builds: Base directory `web`, command `npm ci && npm run build` (or `npm run build` if install is separate), publish `dist` (i.e. `web/dist`), `NODE_VERSION` 24.
+**[`netlify.toml`](netlify.toml) is the source of truth** for remote builds: Base directory `vite`, command `npm ci && npm run build` (or `npm run build` if install is separate), publish `dist` (i.e. `vite/dist`), `NODE_VERSION` 24.
 
 GitHub Actions still runs tests and may upload a `site` artifact; it does not publish.
 

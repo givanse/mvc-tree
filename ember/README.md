@@ -1,8 +1,8 @@
 # Ember 7.1 shell
 
-Octane/Glimmer rewrite of the historical Ember 2.11 app. Encyclopedia fixtures and SVG layout math stay in `../app/` and are imported as the source of truth — the same files the Vite app in `../web/` uses.
+Octane/Glimmer rewrite of the historical Ember 2.11 app. Encyclopedia fixtures and SVG layout math stay in `../app/` and are imported as the source of truth — the same files the Vite app in `../vite/` uses.
 
-This app is **not** what Netlify deploys. Production is `web/` (see repo-root `netlify.toml`).
+This app is **not** what Netlify deploys. Production is `vite/` (see repo-root `netlify.toml`).
 
 ## Prerequisites
 
@@ -27,7 +27,7 @@ npm run build        # production build in ember/dist
 The Vite encyclopedia is a sibling:
 
 ```bash
-cd ../web
+cd ../vite
 npm install
 npm run dev          # http://localhost:5173
 npm test             # Vitest path snapshots + Playwright viz CI

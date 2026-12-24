@@ -85,7 +85,7 @@ import { pageTitle } from 'ember-page-title';
         </p>
         <p>
           The live site is the static Vite app in
-          <code>web/</code>. Both shells import the same fixtures and layout
+          <code>vite/</code>. Both shells import the same fixtures and layout
           math.
         </p>
         <p>

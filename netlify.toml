@@ -1,10 +1,10 @@
 # Site UI Build settings override this file if set — keep them empty or matching.
 # Do not set stop_builds (that also blocks hooks and CLI-triggered remote builds).
 [build]
-  base = "web"
+  base = "vite"
   command = "npm ci && npm run build"
   publish = "dist"
-  # Ignore runs from web/ (base). Skips previews, branch deploys, and git-push
+  # Ignore runs from vite/ (base). Skips previews, branch deploys, and git-push
   # production. Intentional ship is `netlify deploy --prod` (does not run ignore)
   # or a build hook (ignore does not cancel hooks).
   ignore = "./ignore-build.sh"

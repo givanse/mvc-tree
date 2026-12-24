@@ -4,7 +4,7 @@ General design of the application.
 
 Encyclopedia content and SVG layout math live at the repo root in `app/` and are imported by both shells:
 
-* `web/` — static Vite app (production / Netlify)
+* `vite/` — static Vite app (production / Netlify)
 * `ember/` — Ember 7.1 Octane/Glimmer companion
 
 ## Layout
@@ -15,7 +15,7 @@ Encyclopedia content and SVG layout math live at the repo root in `app/` and are
 
 ## Ember 7.1 shell
 
-* `ember/app/utils/tree-data.js` — fixture hydration (same algorithm as `web/src/data.js`)
+* `ember/app/utils/tree-data.js` — fixture hydration (same algorithm as `vite/src/data.js`)
 * `ember/app/components/root-svg.gjs` — SVG tree (Glimmer, not `tagName: 'svg'`)
 * `ember/app/services/overlays.js` — overlay checkbox state
 * Article copy is rendered from Handlebars strings (`link-to-blank` → `<a target="_blank">`)
