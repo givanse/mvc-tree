@@ -45,14 +45,21 @@ jobs:
           BASE_PATH: "${{ steps.pages.outputs.base_path }}/svelte/"
         run: npm ci && npm run build
 
+      - name: Build React
+        working-directory: react
+        env:
+          BASE_PATH: "${{ steps.pages.outputs.base_path }}/react/"
+        run: npm ci && npm run build
+
       - name: Assemble site
         run: |
-          mkdir -p _site/ember _site/vite _site/svelte
+          mkdir -p _site/ember _site/vite _site/svelte _site/react
           cp -R ember/dist/. _site/ember/
           mkdir -p _site/ember/about
           cp _site/ember/index.html _site/ember/about/index.html
           cp -R vite/dist/. _site/vite/
           cp -R svelte/dist/. _site/svelte/
+          cp -R react/dist/. _site/react/
           touch _site/.nojekyll
           cat > _site/index.html <<'EOF'
           <!DOCTYPE html>
@@ -67,6 +74,7 @@ jobs:
                 <li><a href="./ember/">Ember</a></li>
                 <li><a href="./vite/">Vite</a></li>
                 <li><a href="./svelte/">Svelte</a></li>
+                <li><a href="./react/">React</a></li>
               </ul>
             </body>
           </html>

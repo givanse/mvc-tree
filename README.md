@@ -13,6 +13,7 @@ The **site** is a static Vite app in `vite/`. Encyclopedia content and SVG layou
 * `app/lib/svg-layout` — path-factory and grid geometry (do not rewrite the path algorithm)
 
 An Ember 7.1 shell lives in `ember/`. It is a development/historical companion, **not** what you deploy.
+A React 19 shell lives in `react/` and is published to GitHub Pages under `/react/`.
 
 ## Prerequisites
 

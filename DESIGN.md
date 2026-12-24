@@ -6,6 +6,7 @@ Encyclopedia content and SVG layout math live at the repo root in `app/` and are
 
 * `vite/` — static Vite app (production / Netlify)
 * `ember/` — Ember 7.1 Octane/Glimmer companion
+* `react/` — React 19 companion (GitHub Pages)
 
 ## Layout
 
