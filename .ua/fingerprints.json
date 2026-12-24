@@ -1,0 +1,3123 @@
+{
+  "version": "1.0.0",
+  "analysisPolicy": "raw-bytes-v3",
+  "gitCommitHash": "1b291bed07bf39c9112e2ffc9c32d735b1304671",
+  "generatedAt": "2026-12-24T12:57:33.576Z",
+  "files": {
+    ".codeclimate.yml": {
+      "filePath": ".codeclimate.yml",
+      "contentHash": "53ec7c19c5820770d5de361f57e696c43b75cbdb77784f989152af6ad7c799ed",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/ci.yml": {
+      "filePath": ".github/workflows/ci.yml",
+      "contentHash": "506087e5c2fd4f9208659aab524b6d5b2b6cfbc3ddbad7f96d4aa748888f9344",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 64,
+      "hasStructuralAnalysis": false
+    },
+    ".nvmrc": {
+      "filePath": ".nvmrc",
+      "contentHash": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    ".watchmanconfig": {
+      "filePath": ".watchmanconfig",
+      "contentHash": "4f337f3e04827b0ce3996bdfc74a77cfe24ccc5ba4aca07dc2861a3ba508dc8d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "DESIGN.md": {
+      "filePath": "DESIGN.md",
+      "contentHash": "78afd4b012977991e8f875f3c76e0ef550677e9dcbe92fe256d36aa96f6fe4ec",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": false
+    },
+    "DEV_SETUP.md": {
+      "filePath": "DEV_SETUP.md",
+      "contentHash": "e6cac70aa1f74f2ca373dff0ed27cc1a1d7b37a9d6f9ae6dae0b3c7e92d2834e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 136,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "6d86b00774005779a11dadd53af8251117a3b3fb05c5518a9e1ab6391bf9442f",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 79,
+      "hasStructuralAnalysis": false
+    },
+    "app/jsons/columns.js": {
+      "filePath": "app/jsons/columns.js",
+      "contentHash": "f9e62725806f46bec0a99be72abf1061a0a90b487fa16a124e9259b293395b76",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 47,
+      "hasStructuralAnalysis": true
+    },
+    "app/jsons/node-dpatterns.js": {
+      "filePath": "app/jsons/node-dpatterns.js",
+      "contentHash": "c9127a2d100c2aa5152c79587b5cf5fede9c202ae3258f65b109009eada8b0c9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 371,
+      "hasStructuralAnalysis": true
+    },
+    "app/jsons/node-headers.js": {
+      "filePath": "app/jsons/node-headers.js",
+      "contentHash": "a3ed1b18bb28715978f8cd3878b1e4df25a95bdd1c41d4d28d1724528a0ebc51",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 83,
+      "hasStructuralAnalysis": true
+    },
+    "app/jsons/node-technologies.js": {
+      "filePath": "app/jsons/node-technologies.js",
+      "contentHash": "24f17c18ba9cd052f857de397dcb985531e774811766cd8cca99f28185cdb368",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 342,
+      "hasStructuralAnalysis": true
+    },
+    "app/lib/svg-layout/coordinates.js": {
+      "filePath": "app/lib/svg-layout/coordinates.js",
+      "contentHash": "b6c47d65254096035ad5ba5104ea926a490b3c70f57c2845dcb230ae667af9b2",
+      "functions": [
+        {
+          "name": "getBorderPos",
+          "params": [
+            "svgenv",
+            "gridNode",
+            "options"
+          ],
+          "exported": true,
+          "lineCount": 31
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./get-prop",
+          "specifiers": [
+            "getProp"
+          ]
+        }
+      ],
+      "exports": [
+        "getBorderPos"
+      ],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "app/lib/svg-layout/environment.js": {
+      "filePath": "app/lib/svg-layout/environment.js",
+      "contentHash": "8f4392e7021c1780ed96ced76e8fe58ed1bc2108736340347807d58fc1a19a6b",
+      "functions": [
+        {
+          "name": "calcViewBox",
+          "params": [
+            "colW",
+            "rowH",
+            "maxCols",
+            "maxRows"
+          ],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "DEFAULT_SVG_ENV",
+        "calcViewBox"
+      ],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "app/lib/svg-layout/get-prop.js": {
+      "filePath": "app/lib/svg-layout/get-prop.js",
+      "contentHash": "e1bc93befff9a6cb4b67f4629bd4cf570b153e4996d185e4a8e803155ac9696e",
+      "functions": [
+        {
+          "name": "getProp",
+          "params": [
+            "obj",
+            "key"
+          ],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "getProp"
+      ],
+      "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "app/lib/svg-layout/grid-node.js": {
+      "filePath": "app/lib/svg-layout/grid-node.js",
+      "contentHash": "fd45b3bfdce668f78bb07a0ee55f2c9b996a29133d530428bcce10e46e19788d",
+      "functions": [
+        {
+          "name": "computeNodeGeometry",
+          "params": [
+            "svgenv",
+            "col",
+            "row"
+          ],
+          "exported": true,
+          "lineCount": 26
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./get-prop",
+          "specifiers": [
+            "getProp"
+          ]
+        }
+      ],
+      "exports": [
+        "computeNodeGeometry"
+      ],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "app/lib/svg-layout/lines.js": {
+      "filePath": "app/lib/svg-layout/lines.js",
+      "contentHash": "e1133500cd576bfcd74002977eb0cf419a5b9200cb42dbfb62f669a56ea2c28e",
+      "functions": [
+        {
+          "name": "buildGridLines",
+          "params": [
+            "svgenv"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "buildYearLine",
+          "params": [
+            "svgenv",
+            "year",
+            "row"
+          ],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./get-prop",
+          "specifiers": [
+            "getProp"
+          ]
+        }
+      ],
+      "exports": [
+        "buildGridLines",
+        "buildYearLine"
+      ],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "app/lib/svg-layout/path-factory.js": {
+      "filePath": "app/lib/svg-layout/path-factory.js",
+      "contentHash": "5cbb7531ddf0f4615c66ef78856e44a595275547471124067e05b4ce0e823a4a",
+      "functions": [
+        {
+          "name": "calcHDir",
+          "params": [
+            "col1",
+            "col2"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "calcVDir",
+          "params": [
+            "row1",
+            "row2"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "calcHDelta",
+          "params": [
+            "col1",
+            "col2"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "calcVDelta",
+          "params": [
+            "row1",
+            "row2"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "genHPathP2C",
+          "params": [
+            "svgenv",
+            "hDelta",
+            "vDelta"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "genHPathC2Ch",
+          "params": [
+            "svgenv",
+            "hDelta",
+            "vDelta"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "genVPathN2C",
+          "params": [
+            "svgenv",
+            "hDelta",
+            "vDelta"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "genVPathC2N",
+          "params": [
+            "svgenv",
+            "hDelta",
+            "vDelta"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "genPathC2C",
+          "params": [
+            "svgenv",
+            "col1",
+            "row1",
+            "col2",
+            "row2"
+          ],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "getHMultC2C",
+          "params": [
+            "hDelta"
+          ],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "getVMultC2C",
+          "params": [
+            "vDelta"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "genPathC2CR",
+          "params": [
+            "svgenv",
+            "hDelta",
+            "vDelta"
+          ],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "genChildArrow",
+          "params": [
+            "svgenv"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "generatePathToChild",
+          "params": [
+            "svgenv",
+            "a",
+            "b"
+          ],
+          "exported": true,
+          "lineCount": 28
+        },
+        {
+          "name": "orderNodes",
+          "params": [
+            "a",
+            "b"
+          ],
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "generateBindingPath",
+          "params": [
+            "svgenv",
+            "a",
+            "b"
+          ],
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./get-prop",
+          "specifiers": [
+            "getProp"
+          ]
+        },
+        {
+          "source": "./coordinates",
+          "specifiers": [
+            "getBorderPos"
+          ]
+        }
+      ],
+      "exports": [
+        "calcHDir",
+        "calcVDir",
+        "calcHDelta",
+        "calcVDelta",
+        "genHPathP2C",
+        "genHPathC2Ch",
+        "genVPathN2C",
+        "genVPathC2N",
+        "genPathC2C",
+        "getHMultC2C",
+        "getVMultC2C",
+        "genPathC2CR",
+        "genChildArrow",
+        "generatePathToChild",
+        "orderNodes",
+        "generateBindingPath"
+      ],
+      "totalLines": 282,
+      "hasStructuralAnalysis": true
+    },
+    "app/templates/dpatterns/am.hbs": {
+      "filePath": "app/templates/dpatterns/am.hbs",
+      "contentHash": "6c6a35e3ce71d603679be0cef4fd6ce4ded00ccc3a42d4d82206c98013d8f1f0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 26,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/dpatterns/data-binding.hbs": {
+      "filePath": "app/templates/dpatterns/data-binding.hbs",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/dpatterns/model2.hbs": {
+      "filePath": "app/templates/dpatterns/model2.hbs",
+      "contentHash": "6e039f080d27b0abe31634e6807f62ad2136e888854340479e6b8041dca24269",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 32,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/dpatterns/mva.hbs": {
+      "filePath": "app/templates/dpatterns/mva.hbs",
+      "contentHash": "0e28f4ea621acad5de4d2b1d8de78061af141656844a8f3c7ccfcac60110394b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/dpatterns/mvc-kp.hbs": {
+      "filePath": "app/templates/dpatterns/mvc-kp.hbs",
+      "contentHash": "379d64655d68060cdbe458b7ea00849ca5884ecda0eaf951568e2316d0a9b070",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/dpatterns/mvc79.hbs": {
+      "filePath": "app/templates/dpatterns/mvc79.hbs",
+      "contentHash": "1b61510869c7c3fb73728df2c4e544df4a19b9ee27080f9ef1cbd15c564a0394",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/dpatterns/mvc88.hbs": {
+      "filePath": "app/templates/dpatterns/mvc88.hbs",
+      "contentHash": "de5a183aaad4e21b8186f6cf152f98311608bb6935c296ba96eafc122e5cae3c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/dpatterns/mvp.hbs": {
+      "filePath": "app/templates/dpatterns/mvp.hbs",
+      "contentHash": "a590a83eba0300e74617208034dc7875e78263aaac451a5d983b2ed6b29076fa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/dpatterns/mvvm.hbs": {
+      "filePath": "app/templates/dpatterns/mvvm.hbs",
+      "contentHash": "7a94919f4cf591444022cea0cbdc04a03ef836e423957af34c011eba48ca2d9d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 57,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/dpatterns/mvw.hbs": {
+      "filePath": "app/templates/dpatterns/mvw.hbs",
+      "contentHash": "e7d1541c2f610c13de04526aeaea153f340e65d3106384935b32d2f5fc3a4d97",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/dpatterns/observer.hbs": {
+      "filePath": "app/templates/dpatterns/observer.hbs",
+      "contentHash": "20443e443a47642b1576a230a7191580f151234c945a8a174c80275eb773a1e3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/dpatterns/pac.hbs": {
+      "filePath": "app/templates/dpatterns/pac.hbs",
+      "contentHash": "f1f4a4aa6df214d10a3549b3deb5d8898fbab6f7bbbf25a8bc71035771c08278",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 19,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/dpatterns/pm.hbs": {
+      "filePath": "app/templates/dpatterns/pm.hbs",
+      "contentHash": "bac706b6db50056065ed2dbc2af66473751936c936211a9457653a9338e5701b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/dpatterns/tmve.hbs": {
+      "filePath": "app/templates/dpatterns/tmve.hbs",
+      "contentHash": "01d795fa2d9bb226feccce6846d5c277a63817c71af709d3958730bd38964bbe",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 11,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/interface-builder.hbs": {
+      "filePath": "app/templates/interface-builder.hbs",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/action.hbs": {
+      "filePath": "app/templates/technologies/action.hbs",
+      "contentHash": "d6f7d3f0d99ce2f8f5d6a996cc063c6a724ddfa3035fde2a7d251bdcc6c28e8c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/angular.hbs": {
+      "filePath": "app/templates/technologies/angular.hbs",
+      "contentHash": "011c06f9bea2c2341cf4b441e1c0f7da411a2c4135f18b115f3a90589a2b6676",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/aspnet.hbs": {
+      "filePath": "app/templates/technologies/aspnet.hbs",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/backbone.hbs": {
+      "filePath": "app/templates/technologies/backbone.hbs",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/cakephp.hbs": {
+      "filePath": "app/templates/technologies/cakephp.hbs",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/django.hbs": {
+      "filePath": "app/templates/technologies/django.hbs",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/dolphin.hbs": {
+      "filePath": "app/templates/technologies/dolphin.hbs",
+      "contentHash": "f2ef2801100a2143b3c88ca72d85073b07bcbd83b75c16a565e29a8ebd9c5411",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 17,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/drupal.hbs": {
+      "filePath": "app/templates/technologies/drupal.hbs",
+      "contentHash": "fb9896c2b261c3d0888caf3acd4582e66a1e972ff5e404b5d36adb9ff7c0952a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/ember.hbs": {
+      "filePath": "app/templates/technologies/ember.hbs",
+      "contentHash": "72955ed6a29de8c0c806bef831fba1a1c27fbd6a59b768d7e806e4224d31037c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/hypercard.hbs": {
+      "filePath": "app/templates/technologies/hypercard.hbs",
+      "contentHash": "f5f4e0e69ce5563daa1e375f1324c686ff70132f4bd770966b834ea4c0bbe369",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/interface-builder.hbs": {
+      "filePath": "app/templates/technologies/interface-builder.hbs",
+      "contentHash": "f5f4e0e69ce5563daa1e375f1324c686ff70132f4bd770966b834ea4c0bbe369",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/jsf.hbs": {
+      "filePath": "app/templates/technologies/jsf.hbs",
+      "contentHash": "b6096db62db13351145032dae4b1c3bc997b7b55008961d2776f9e628a756413",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/knockout.hbs": {
+      "filePath": "app/templates/technologies/knockout.hbs",
+      "contentHash": "b8c52ecc32740d5bead90a3b9ee007d053caa11991aa758fa7c78d95fe65f053",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/msaccess.hbs": {
+      "filePath": "app/templates/technologies/msaccess.hbs",
+      "contentHash": "c9dc1f8260c41c5f78a597f0855ad4ea98261811bef1bc49ed7367370d31f790",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/nextstep.hbs": {
+      "filePath": "app/templates/technologies/nextstep.hbs",
+      "contentHash": "b74b12e429e9c8a80105a3bf83328999a2c28b70c989acb353372eafac0245ec",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/rails.hbs": {
+      "filePath": "app/templates/technologies/rails.hbs",
+      "contentHash": "d3b8b2562df3920534534540c57ff090d09f2a7beea51a90ab04f39ee42341fe",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/silverlight.hbs": {
+      "filePath": "app/templates/technologies/silverlight.hbs",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/sproutcore.hbs": {
+      "filePath": "app/templates/technologies/sproutcore.hbs",
+      "contentHash": "10ca3d587a509946f983e0d5dffe15c28e14399f649d1606087053d757e9c0c4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/struts.hbs": {
+      "filePath": "app/templates/technologies/struts.hbs",
+      "contentHash": "956d7cf8e93601756ef7580064e50316523d19b23455a9be2bd4907bde84b79a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/swing.hbs": {
+      "filePath": "app/templates/technologies/swing.hbs",
+      "contentHash": "99a9925260384e2e1724e1b54084cd0a34d0f16284cabbb0fbce3a435c2e565e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 18,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/www.hbs": {
+      "filePath": "app/templates/technologies/www.hbs",
+      "contentHash": "ea5a630790f0950ac8d3fb88c7359dbb768198c1acb759066b520b9f8fb8a31e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": false
+    },
+    "app/templates/technologies/zend.hbs": {
+      "filePath": "app/templates/technologies/zend.hbs",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "ember/.ember-cli": {
+      "filePath": "ember/.ember-cli",
+      "contentHash": "6b91a495b7774bde1215786d3d6f16ea2ebf60d1be9c316b3170a4618fe0da11",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "ember/.env.development": {
+      "filePath": "ember/.env.development",
+      "contentHash": "f20467c6155c0b2d4d0e00f7391a4c64d18f47cb5c94c01ffe970acd8073a115",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": false
+    },
+    "ember/.nvmrc": {
+      "filePath": "ember/.nvmrc",
+      "contentHash": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "ember/.prettierignore": {
+      "filePath": "ember/.prettierignore",
+      "contentHash": "26cdae4016d4949e51e2b3269fe7129173f4779d1f17e5bc1278c2ac9c6beeec",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": false
+    },
+    "ember/.prettierrc.mjs": {
+      "filePath": "ember/.prettierrc.mjs",
+      "contentHash": "850af58ae0fcced93e28204cf635a4af9d933874704f79d6f37edf5eecfe99f7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
+    "ember/.stylelintignore": {
+      "filePath": "ember/.stylelintignore",
+      "contentHash": "247617a29610854532d7f034507d323b6071e2a464812e361faf176ae9385040",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 6,
+      "hasStructuralAnalysis": false
+    },
+    "ember/.stylelintrc.mjs": {
+      "filePath": "ember/.stylelintrc.mjs",
+      "contentHash": "9c1577548f9ab9a99f96d6bad7c7172a4b52012ebc4b7240d7b541959cfa78d2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 4,
+      "hasStructuralAnalysis": true
+    },
+    "ember/.template-lintrc.mjs": {
+      "filePath": "ember/.template-lintrc.mjs",
+      "contentHash": "5adfac3ab9df952f4d4defe7b6aa8d3b23a417a0e258552ebd2c8e09dedc2d66",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 4,
+      "hasStructuralAnalysis": true
+    },
+    "ember/.watchmanconfig": {
+      "filePath": "ember/.watchmanconfig",
+      "contentHash": "7b5d16fc6e0bb67dcba8e7a4e920787179a956a1ffbfbc1502071ee870aac951",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "ember/README.md": {
+      "filePath": "ember/README.md",
+      "contentHash": "174535a51187f390e508bbc97a8488e33081b0015cdc6bb1ee609fa3b688df12",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": false
+    },
+    "ember/app/app.js": {
+      "filePath": "ember/app/app.js",
+      "contentHash": "8f5a5ae6b78acd3c3f5480e25195691985f536bcd9e87c691aafd8b646d1a2e9",
+      "functions": [],
+      "classes": [
+        {
+          "name": "App",
+          "methods": [],
+          "properties": [],
+          "exported": false,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "@warp-drive/ember/install",
+          "specifiers": []
+        },
+        {
+          "source": "bootstrap/dist/css/bootstrap.css",
+          "specifiers": []
+        },
+        {
+          "source": "@ember/application",
+          "specifiers": [
+            "Application"
+          ]
+        },
+        {
+          "source": "@embroider/virtual/compat-modules",
+          "specifiers": [
+            "compatModules"
+          ]
+        },
+        {
+          "source": "ember-resolver",
+          "specifiers": [
+            "Resolver"
+          ]
+        },
+        {
+          "source": "ember-load-initializers",
+          "specifiers": [
+            "loadInitializers"
+          ]
+        },
+        {
+          "source": "mvc-tree/config/environment",
+          "specifiers": [
+            "config"
+          ]
+        },
+        {
+          "source": "@embroider/macros",
+          "specifiers": [
+            "importSync",
+            "isDevelopingApp",
+            "macroCondition"
+          ]
+        },
+        {
+          "source": "@embroider/legacy-inspector-support/ember-source-4.12",
+          "specifiers": [
+            "setupInspector"
+          ]
+        }
+      ],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "ember/app/components/.gitkeep": {
+      "filePath": "ember/app/components/.gitkeep",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "ember/app/components/article-panel.gjs": {
+      "filePath": "ember/app/components/article-panel.gjs",
+      "contentHash": "c87125428bea08ba7c442e9bbf9f470b24f8c83f6cf2f973a306439d7bfeb874",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 51,
+      "hasStructuralAnalysis": false
+    },
+    "ember/app/components/definitions-showcase.gjs": {
+      "filePath": "ember/app/components/definitions-showcase.gjs",
+      "contentHash": "3a1e34fb1800da01e0d7f9f35fc0d71c6517b23e58edc0394f8513bccebe283a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 89,
+      "hasStructuralAnalysis": false
+    },
+    "ember/app/components/mvc-navbar.gjs": {
+      "filePath": "ember/app/components/mvc-navbar.gjs",
+      "contentHash": "4fbb6e511b6dc0832f4f5c8c2ea13a85adb054f062b98dd6c4e223201a463098",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 68,
+      "hasStructuralAnalysis": false
+    },
+    "ember/app/components/overlay-checkboxes.gjs": {
+      "filePath": "ember/app/components/overlay-checkboxes.gjs",
+      "contentHash": "55edbed548e4a4290e98a8583aca4a56463be62b7f27ef30779c975eb5eeb135",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 38,
+      "hasStructuralAnalysis": false
+    },
+    "ember/app/components/root-svg.gjs": {
+      "filePath": "ember/app/components/root-svg.gjs",
+      "contentHash": "0c427d89d4b767078a3713a06e55a3380b4538b464183ccc9cffe2ecef2c841c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 177,
+      "hasStructuralAnalysis": false
+    },
+    "ember/app/components/tabbed-drawer.gjs": {
+      "filePath": "ember/app/components/tabbed-drawer.gjs",
+      "contentHash": "a37d7300e766546e4f1f82d71d8cca77894f09688d12849ec7e4824a67d3a163",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": false
+    },
+    "ember/app/config/environment.js": {
+      "filePath": "ember/app/config/environment.js",
+      "contentHash": "d82727171fb82a2ef5bc7d879328530890bd05deb51296195deca403b2d7f5a5",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@embroider/config-meta-loader",
+          "specifiers": [
+            "loadConfigFromMeta"
+          ]
+        },
+        {
+          "source": "@ember/debug",
+          "specifiers": [
+            "assert"
+          ]
+        }
+      ],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "ember/app/controllers/.gitkeep": {
+      "filePath": "ember/app/controllers/.gitkeep",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "ember/app/deprecation-workflow.js": {
+      "filePath": "ember/app/deprecation-workflow.js",
+      "contentHash": "ec6ece2e199bc28c88e86d34ef44348781c2019058e3c0fa7a6efd43feec3ce9",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "ember-cli-deprecation-workflow",
+          "specifiers": [
+            "setupDeprecationWorkflow"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "ember/app/helpers/.gitkeep": {
+      "filePath": "ember/app/helpers/.gitkeep",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "ember/app/router.js": {
+      "filePath": "ember/app/router.js",
+      "contentHash": "899d8de104b298cb1f9444adad3a06f3c7f1ddb224cf53be12d74fae949ed121",
+      "functions": [],
+      "classes": [
+        {
+          "name": "Router",
+          "methods": [],
+          "properties": [],
+          "exported": false,
+          "lineCount": 4
+        }
+      ],
+      "imports": [
+        {
+          "source": "@embroider/router",
+          "specifiers": [
+            "EmberRouter"
+          ]
+        },
+        {
+          "source": "mvc-tree/config/environment",
+          "specifiers": [
+            "config"
+          ]
+        }
+      ],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 12,
+      "hasStructuralAnalysis": true
+    },
+    "ember/app/routes/.gitkeep": {
+      "filePath": "ember/app/routes/.gitkeep",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "ember/app/routes/about.js": {
+      "filePath": "ember/app/routes/about.js",
+      "contentHash": "52975a72a274f718890d1073ab394a689a27fea9ce8855e36f0225fa3bdb8609",
+      "functions": [],
+      "classes": [
+        {
+          "name": "AboutRoute",
+          "methods": [],
+          "properties": [],
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "imports": [
+        {
+          "source": "@ember/routing/route",
+          "specifiers": [
+            "Route"
+          ]
+        }
+      ],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 4,
+      "hasStructuralAnalysis": true
+    },
+    "ember/app/routes/index.js": {
+      "filePath": "ember/app/routes/index.js",
+      "contentHash": "a5b7c6f759a87d5f6b868ecd792ab2a7ab0d9f5c49188757b7c4b0d0466a7fc2",
+      "functions": [],
+      "classes": [
+        {
+          "name": "IndexRoute",
+          "methods": [
+            "model",
+            "afterModel"
+          ],
+          "properties": [],
+          "exported": false,
+          "lineCount": 18
+        }
+      ],
+      "imports": [
+        {
+          "source": "@ember/routing/route",
+          "specifiers": [
+            "Route"
+          ]
+        },
+        {
+          "source": "@ember/runloop",
+          "specifiers": [
+            "schedule"
+          ]
+        },
+        {
+          "source": "mvc-tree/config/environment",
+          "specifiers": [
+            "config"
+          ]
+        },
+        {
+          "source": "mvc-tree/utils/tree-data",
+          "specifiers": [
+            "loadTreeData"
+          ]
+        }
+      ],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "ember/app/services/overlays.js": {
+      "filePath": "ember/app/services/overlays.js",
+      "contentHash": "c4148c83bb7e09e857c7b7b515d2fdbda84e5950e8e3d389109d7eccb0f213dc",
+      "functions": [
+        {
+          "name": "defaultStates",
+          "params": [],
+          "exported": false,
+          "lineCount": 7
+        }
+      ],
+      "classes": [
+        {
+          "name": "OverlaysService",
+          "methods": [],
+          "properties": [],
+          "exported": false,
+          "lineCount": 29
+        }
+      ],
+      "imports": [
+        {
+          "source": "@ember/service",
+          "specifiers": [
+            "Service"
+          ]
+        },
+        {
+          "source": "@glimmer/tracking",
+          "specifiers": [
+            "tracked"
+          ]
+        }
+      ],
+      "exports": [
+        "CHECKBOXES_LIST",
+        "default"
+      ],
+      "totalLines": 53,
+      "hasStructuralAnalysis": true
+    },
+    "ember/app/services/store.js": {
+      "filePath": "ember/app/services/store.js",
+      "contentHash": "ba08ba21633f3e60aa0fa4f2dfb7d006a26204b4856804e634e82588c775d9b2",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@warp-drive/legacy",
+          "specifiers": [
+            "useLegacyStore"
+          ]
+        },
+        {
+          "source": "@warp-drive/json-api",
+          "specifiers": [
+            "JSONAPICache"
+          ]
+        }
+      ],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "ember/app/styles/app.css": {
+      "filePath": "ember/app/styles/app.css",
+      "contentHash": "ccc39cdf3dc0c529f85f280f57d53529d73e097036dbc36b1dc6dc7a638cc944",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 272,
+      "hasStructuralAnalysis": false
+    },
+    "ember/app/templates/about.gjs": {
+      "filePath": "ember/app/templates/about.gjs",
+      "contentHash": "f2cbc09fe5d65804715883a4e4dc9ca5cbf8ff1d3b3b38e88bacf4493482d19a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 124,
+      "hasStructuralAnalysis": false
+    },
+    "ember/app/templates/application.gjs": {
+      "filePath": "ember/app/templates/application.gjs",
+      "contentHash": "8084415ca1a163884cd7a32055c69edc2700e879333fada927b8d7fefe926054",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": false
+    },
+    "ember/app/templates/index.gjs": {
+      "filePath": "ember/app/templates/index.gjs",
+      "contentHash": "9d38c35af5baae235a1c3ef925d58c042e7e8a302e13255ad2a9402cca91981d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": false
+    },
+    "ember/app/utils/article-html.js": {
+      "filePath": "ember/app/utils/article-html.js",
+      "contentHash": "2cfabc95eeb245c729af074af7a96ced0933723760770a7d57aa49b584e9101f",
+      "functions": [
+        {
+          "name": "unescapeHbs",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "renderLink",
+          "params": [
+            "text",
+            "url"
+          ],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "hbsToHtml",
+          "params": [
+            "source"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "articlesFromGlob",
+          "params": [
+            "glob"
+          ],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "hbsToHtml",
+        "articlesFromGlob"
+      ],
+      "totalLines": 42,
+      "hasStructuralAnalysis": true
+    },
+    "ember/app/utils/articles.js": {
+      "filePath": "ember/app/utils/articles.js",
+      "contentHash": "0e7ad5907cd2206aa4ff561a2a4a9716209e23899cbaaafcb0c478da830b87e4",
+      "functions": [
+        {
+          "name": "patternArticles.arguments[0].arguments[0]",
+          "params": [],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "technologyArticles.arguments[0].arguments[0]",
+          "params": [],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "articleHtmlFor",
+          "params": [
+            "node"
+          ],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "virtual:encyclopedia-articles",
+          "specifiers": [
+            "patternSources",
+            "technologySources"
+          ]
+        },
+        {
+          "source": "./article-html",
+          "specifiers": [
+            "hbsToHtml"
+          ]
+        }
+      ],
+      "exports": [
+        "patternArticles",
+        "technologyArticles",
+        "articleHtmlFor"
+      ],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "ember/app/utils/tree-data.js": {
+      "filePath": "ember/app/utils/tree-data.js",
+      "contentHash": "0e914f516c99fda89c886dbcbe8f61695c635d63aba98cd239dd49a32bed65d1",
+      "functions": [
+        {
+          "name": "createSvgEnv",
+          "params": [
+            "options"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "records",
+          "params": [
+            "fixture"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "columnMap",
+          "params": [
+            "fixture"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "relatedIds",
+          "params": [
+            "record"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "columnId",
+          "params": [
+            "record"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "hydrate",
+          "params": [
+            "record",
+            "kind",
+            "columns",
+            "svgenv"
+          ],
+          "exported": false,
+          "lineCount": 25
+        },
+        {
+          "name": "yearSortValue",
+          "params": [
+            "node"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "loadTreeData",
+          "params": [
+            "options"
+          ],
+          "exported": true,
+          "lineCount": 50
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@jsons/columns",
+          "specifiers": [
+            "columnsFixture"
+          ]
+        },
+        {
+          "source": "@jsons/node-headers",
+          "specifiers": [
+            "headersFixture"
+          ]
+        },
+        {
+          "source": "@jsons/node-technologies",
+          "specifiers": [
+            "techsFixture"
+          ]
+        },
+        {
+          "source": "@jsons/node-dpatterns",
+          "specifiers": [
+            "patternsFixture"
+          ]
+        },
+        {
+          "source": "@svg-layout/grid-node",
+          "specifiers": [
+            "computeNodeGeometry"
+          ]
+        },
+        {
+          "source": "@svg-layout/environment",
+          "specifiers": [
+            "DEFAULT_SVG_ENV",
+            "calcViewBox"
+          ]
+        }
+      ],
+      "exports": [
+        "ROW_DIVIDERS",
+        "createSvgEnv",
+        "loadTreeData"
+      ],
+      "totalLines": 142,
+      "hasStructuralAnalysis": true
+    },
+    "ember/babel.config.mjs": {
+      "filePath": "ember/babel.config.mjs",
+      "contentHash": "4c0527d72fc404b4df628a6c20de5d421f6d2a45e768e2a44607bbadd8521bb3",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:path",
+          "specifiers": [
+            "dirname"
+          ]
+        },
+        {
+          "source": "node:url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        },
+        {
+          "source": "@embroider/compat/babel",
+          "specifiers": [
+            "babelCompatSupport",
+            "templateCompatSupport"
+          ]
+        }
+      ],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 46,
+      "hasStructuralAnalysis": true
+    },
+    "ember/config/ember-cli-update.json": {
+      "filePath": "ember/config/ember-cli-update.json",
+      "contentHash": "9b5a085e985951ce8af50546edcbb1bfc0d4101094814443f577245c978f49b9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 20,
+      "hasStructuralAnalysis": false
+    },
+    "ember/config/environment.js": {
+      "filePath": "ember/config/environment.js",
+      "contentHash": "440265cf6f0a43210f75aee47ef575bc00cc2b8dd67b015f110713c2edcc0f81",
+      "functions": [
+        {
+          "name": "default",
+          "params": [
+            "environment"
+          ],
+          "exported": true,
+          "lineCount": 41
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 44,
+      "hasStructuralAnalysis": true
+    },
+    "ember/config/optional-features.json": {
+      "filePath": "ember/config/optional-features.json",
+      "contentHash": "ecfe180a4d8ebc1faf04dd1e50394beecdb787fff46ace57b57239f4531e39a1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
+    "ember/config/targets.js": {
+      "filePath": "ember/config/targets.js",
+      "contentHash": "23a41e0639126312cbbb6fa344df21434dfe081bd60f4e54b944b17ccac77db1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "browsers"
+      ],
+      "totalLines": 12,
+      "hasStructuralAnalysis": true
+    },
+    "ember/ember-cli-build.mjs": {
+      "filePath": "ember/ember-cli-build.mjs",
+      "contentHash": "016bcd2edbbd647d0a5d36bcb269e6c695c02a9c9becb162b77d80d4dc02f312",
+      "functions": [
+        {
+          "name": "default",
+          "params": [
+            "defaults"
+          ],
+          "exported": true,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:path",
+          "specifiers": [
+            "dirname"
+          ]
+        },
+        {
+          "source": "node:url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        },
+        {
+          "source": "ember-cli/lib/broccoli/ember-app.js",
+          "specifiers": [
+            "EmberApp"
+          ]
+        },
+        {
+          "source": "@embroider/compat",
+          "specifiers": [
+            "compatBuild"
+          ]
+        },
+        {
+          "source": "@warp-drive/core/build-config",
+          "specifiers": []
+        },
+        {
+          "source": "@embroider/vite",
+          "specifiers": []
+        }
+      ],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "ember/eslint.config.mjs": {
+      "filePath": "ember/eslint.config.mjs",
+      "contentHash": "ea25a8002a8069bcbf285a82e9731ccfee330eac0deb110e68209be97a8999aa",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "globals",
+          "specifiers": [
+            "globals"
+          ]
+        },
+        {
+          "source": "@eslint/js",
+          "specifiers": [
+            "js"
+          ]
+        },
+        {
+          "source": "eslint/config",
+          "specifiers": [
+            "defineConfig",
+            "globalIgnores"
+          ]
+        },
+        {
+          "source": "eslint-plugin-ember/recommended",
+          "specifiers": [
+            "ember"
+          ]
+        },
+        {
+          "source": "eslint-plugin-warp-drive/recommended",
+          "specifiers": [
+            "WarpDrive"
+          ]
+        },
+        {
+          "source": "eslint-config-prettier",
+          "specifiers": [
+            "eslintConfigPrettier"
+          ]
+        },
+        {
+          "source": "eslint-plugin-qunit",
+          "specifiers": [
+            "qunit"
+          ]
+        },
+        {
+          "source": "eslint-plugin-n",
+          "specifiers": [
+            "n"
+          ]
+        },
+        {
+          "source": "@babel/eslint-parser/experimental-worker",
+          "specifiers": [
+            "babelParser"
+          ]
+        }
+      ],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 107,
+      "hasStructuralAnalysis": true
+    },
+    "ember/index.html": {
+      "filePath": "ember/index.html",
+      "contentHash": "71d27125652c11d8c2fe475a7eb8a5fda9d16ecf3b2c118c86e340c27aac0877",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    "ember/package.json": {
+      "filePath": "ember/package.json",
+      "contentHash": "4881d3d350f65477bc4ed07871bab3039fe6623b8b2b31b8720ad2cd327550f8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 95,
+      "hasStructuralAnalysis": false
+    },
+    "ember/public/robots.txt": {
+      "filePath": "ember/public/robots.txt",
+      "contentHash": "2d60125a48dcdee38b7268bab433868f333ab3f3edcd29960182634e6500db19",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "ember/testem.cjs": {
+      "filePath": "ember/testem.cjs",
+      "contentHash": "60d7fd519a0181301cc3a491efc41d972f55218918003d7082546e12c99606d1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "test_page",
+        "disable_watching",
+        "launch_in_ci",
+        "launch_in_dev",
+        "browser_start_timeout",
+        "browser_args"
+      ],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "ember/tests/acceptance/index-viz-test.js": {
+      "filePath": "ember/tests/acceptance/index-viz-test.js",
+      "contentHash": "c8639daaf946961fbfe43c74518f87cdc513fb4e22cbacd73a58a68045e5d4fe",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "qunit",
+          "specifiers": [
+            "module",
+            "test"
+          ]
+        },
+        {
+          "source": "@ember/test-helpers",
+          "specifiers": [
+            "visit",
+            "click",
+            "currentURL",
+            "select"
+          ]
+        },
+        {
+          "source": "mvc-tree/tests/helpers",
+          "specifiers": [
+            "setupApplicationTest"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 108,
+      "hasStructuralAnalysis": true
+    },
+    "ember/tests/helpers/index.js": {
+      "filePath": "ember/tests/helpers/index.js",
+      "contentHash": "aa653cd69e4fc5d538f51e16224e34e94e230ddc67963be35fc2c9353f780b15",
+      "functions": [
+        {
+          "name": "setupApplicationTest",
+          "params": [
+            "hooks",
+            "options"
+          ],
+          "exported": true,
+          "lineCount": 18
+        },
+        {
+          "name": "setupRenderingTest",
+          "params": [
+            "hooks",
+            "options"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "setupTest",
+          "params": [
+            "hooks",
+            "options"
+          ],
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "ember-qunit",
+          "specifiers": [
+            "upstreamSetupApplicationTest",
+            "upstreamSetupRenderingTest",
+            "upstreamSetupTest"
+          ]
+        }
+      ],
+      "exports": [
+        "setupApplicationTest",
+        "setupRenderingTest",
+        "setupTest"
+      ],
+      "totalLines": 43,
+      "hasStructuralAnalysis": true
+    },
+    "ember/tests/index.html": {
+      "filePath": "ember/tests/index.html",
+      "contentHash": "f5a75b62f3041ac782fe6b1ab47e9f8e86c757ad3866e538fbf07df060bf9cd7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 44,
+      "hasStructuralAnalysis": false
+    },
+    "ember/tests/integration/.gitkeep": {
+      "filePath": "ember/tests/integration/.gitkeep",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "ember/tests/test-helper.js": {
+      "filePath": "ember/tests/test-helper.js",
+      "contentHash": "701a32a9a95fef99736f71d308bcf279c0d6e19b7bfa45ba9b0c3a11468273d1",
+      "functions": [
+        {
+          "name": "start",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@warp-drive/ember/install",
+          "specifiers": []
+        },
+        {
+          "source": "mvc-tree/app",
+          "specifiers": [
+            "Application"
+          ]
+        },
+        {
+          "source": "mvc-tree/config/environment",
+          "specifiers": [
+            "config"
+          ]
+        },
+        {
+          "source": "qunit",
+          "specifiers": [
+            "* as QUnit"
+          ]
+        },
+        {
+          "source": "@ember/test-helpers",
+          "specifiers": [
+            "setApplication"
+          ]
+        },
+        {
+          "source": "qunit-dom",
+          "specifiers": [
+            "setup"
+          ]
+        },
+        {
+          "source": "ember-qunit",
+          "specifiers": [
+            "qunitStart",
+            "setupEmberOnerrorValidation"
+          ]
+        }
+      ],
+      "exports": [
+        "start"
+      ],
+      "totalLines": 17,
+      "hasStructuralAnalysis": true
+    },
+    "ember/tests/unit/.gitkeep": {
+      "filePath": "ember/tests/unit/.gitkeep",
+      "contentHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1,
+      "hasStructuralAnalysis": false
+    },
+    "ember/tests/unit/svg-layout/coordinates-test.js": {
+      "filePath": "ember/tests/unit/svg-layout/coordinates-test.js",
+      "contentHash": "c674b9a0ffd96dff090082ccc31797331bdb234c38eba5c64cfe7ab086fe0d2b",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@svg-layout/coordinates",
+          "specifiers": [
+            "getBorderPos"
+          ]
+        },
+        {
+          "source": "qunit",
+          "specifiers": [
+            "module",
+            "test"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 73,
+      "hasStructuralAnalysis": true
+    },
+    "ember/tests/unit/svg-layout/environment-test.js": {
+      "filePath": "ember/tests/unit/svg-layout/environment-test.js",
+      "contentHash": "9ee8e20d2a703a859d380023b3989eb4bf759bd0e52a30a20ee7046f7237be2c",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "qunit",
+          "specifiers": [
+            "module",
+            "test"
+          ]
+        },
+        {
+          "source": "@svg-layout/environment",
+          "specifiers": [
+            "DEFAULT_SVG_ENV",
+            "calcViewBox"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "ember/tests/unit/svg-layout/grid-node-test.js": {
+      "filePath": "ember/tests/unit/svg-layout/grid-node-test.js",
+      "contentHash": "99344d5caa3f0e58e0b3733df1afb492f0b53eec5285e86f5f58e40c5557c5a5",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@svg-layout/grid-node",
+          "specifiers": [
+            "computeNodeGeometry"
+          ]
+        },
+        {
+          "source": "qunit",
+          "specifiers": [
+            "module",
+            "test"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 45,
+      "hasStructuralAnalysis": true
+    },
+    "ember/tests/unit/svg-layout/no-ember-imports-test.js": {
+      "filePath": "ember/tests/unit/svg-layout/no-ember-imports-test.js",
+      "contentHash": "cc2b3997678c85c7aa0200a6a1fd6181a67cca675a8d4756c1ba9bb7c5037eb1",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "qunit",
+          "specifiers": [
+            "module",
+            "test"
+          ]
+        },
+        {
+          "source": "@svg-layout/environment",
+          "specifiers": [
+            "DEFAULT_SVG_ENV"
+          ]
+        },
+        {
+          "source": "@svg-layout/coordinates",
+          "specifiers": [
+            "getBorderPos"
+          ]
+        },
+        {
+          "source": "@svg-layout/path-factory",
+          "specifiers": [
+            "generatePathToChild"
+          ]
+        },
+        {
+          "source": "@svg-layout/grid-node",
+          "specifiers": [
+            "computeNodeGeometry"
+          ]
+        },
+        {
+          "source": "@svg-layout/lines",
+          "specifiers": [
+            "buildYearLine"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 47,
+      "hasStructuralAnalysis": true
+    },
+    "ember/tests/unit/svg-layout/path-factory-test.js": {
+      "filePath": "ember/tests/unit/svg-layout/path-factory-test.js",
+      "contentHash": "39fa592907224355545ea0b49493bb0c552b90928372e8baf76627dbd3d529fc",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@svg-layout/path-factory",
+          "specifiers": [
+            "calcHDir",
+            "calcVDir",
+            "calcHDelta",
+            "calcVDelta",
+            "genHPathP2C",
+            "genHPathC2Ch",
+            "genPathC2C",
+            "getHMultC2C",
+            "getVMultC2C",
+            "genPathC2CR",
+            "generatePathToChild",
+            "genVPathN2C",
+            "orderNodes",
+            "generateBindingPath"
+          ]
+        },
+        {
+          "source": "qunit",
+          "specifiers": [
+            "module",
+            "test"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 702,
+      "hasStructuralAnalysis": true
+    },
+    "ember/tests/unit/svg-layout/path-snapshots-test.js": {
+      "filePath": "ember/tests/unit/svg-layout/path-snapshots-test.js",
+      "contentHash": "5d7c82e9b24eee16311e1158c2badd92c493d7518b79263ad4ff168363e8ba79",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "qunit",
+          "specifiers": [
+            "module",
+            "test"
+          ]
+        },
+        {
+          "source": "@svg-layout/environment",
+          "specifiers": [
+            "DEFAULT_SVG_ENV"
+          ]
+        },
+        {
+          "source": "@svg-layout/grid-node",
+          "specifiers": [
+            "computeNodeGeometry"
+          ]
+        },
+        {
+          "source": "@svg-layout/path-factory",
+          "specifiers": [
+            "generatePathToChild",
+            "generateBindingPath"
+          ]
+        },
+        {
+          "source": "mvc-tree/utils/tree-data",
+          "specifiers": [
+            "loadTreeData"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 63,
+      "hasStructuralAnalysis": true
+    },
+    "ember/tests/unit/utils/article-html-test.js": {
+      "filePath": "ember/tests/unit/utils/article-html-test.js",
+      "contentHash": "1de0f23e0abb2fd55be4a336b4089516bf5c8c3b4a630f65951cf1fbc26f470e",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "qunit",
+          "specifiers": [
+            "module",
+            "test"
+          ]
+        },
+        {
+          "source": "mvc-tree/utils/article-html",
+          "specifiers": [
+            "hbsToHtml"
+          ]
+        },
+        {
+          "source": "mvc-tree/utils/articles",
+          "specifiers": [
+            "articleHtmlFor"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "ember/vite.config.mjs": {
+      "filePath": "ember/vite.config.mjs",
+      "contentHash": "0cad56ee915d7398b42df673cd44a0026e75b32477b7bdf26e69cd6b9f9e3b5d",
+      "functions": [
+        {
+          "name": "loadHbsDir",
+          "params": [
+            "dir"
+          ],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "encyclopediaArticlesPlugin",
+          "params": [],
+          "exported": false,
+          "lineCount": 26
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "readdirSync",
+            "readFileSync"
+          ]
+        },
+        {
+          "source": "node:path",
+          "specifiers": [
+            "dirname",
+            "resolve"
+          ]
+        },
+        {
+          "source": "node:url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        },
+        {
+          "source": "vite",
+          "specifiers": [
+            "defineConfig"
+          ]
+        },
+        {
+          "source": "@embroider/vite",
+          "specifiers": [
+            "extensions",
+            "classicEmberSupport",
+            "ember"
+          ]
+        },
+        {
+          "source": "@rollup/plugin-babel",
+          "specifiers": [
+            "babel"
+          ]
+        }
+      ],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 74,
+      "hasStructuralAnalysis": true
+    },
+    "netlify.toml": {
+      "filePath": "netlify.toml",
+      "contentHash": "9909fa5669317e3717e8beb870270972c03944f4c91bac97e80430882fe25ea1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 22,
+      "hasStructuralAnalysis": false
+    },
+    "public/CNAME": {
+      "filePath": "public/CNAME",
+      "contentHash": "a3763f7f6f7dcda9be1d2341050109ce9610a6a896113f464dbee39afc87d244",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "public/crossdomain.xml": {
+      "filePath": "public/crossdomain.xml",
+      "contentHash": "3bd327c1974a4de66e2437efba8dfa086a82003ecdf58354abc67d7b12fc3061",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "public/robots.txt": {
+      "filePath": "public/robots.txt",
+      "contentHash": "8a32bbf1becbbfca75df4b4a06048bdd6f76aa5dbe11761c3a2e95c642d532b9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "web/.nvmrc": {
+      "filePath": "web/.nvmrc",
+      "contentHash": "f14b4987904bcb5814e4459a057ed4d20f58a633152288a761214dcd28780b56",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "web/about/index.html": {
+      "filePath": "web/about/index.html",
+      "contentHash": "1e72f5f230d337b39c6222a48eb0e2a76ac7a4c11200a67d0e1ff2c9bdd9bd1b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "web/ignore-build.sh": {
+      "filePath": "web/ignore-build.sh",
+      "contentHash": "e547b1ac71c10d9bb1a1c8620f55b761d5a0b4392eb283be1cff9d5c5de08a63",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": false
+    },
+    "web/index.html": {
+      "filePath": "web/index.html",
+      "contentHash": "6263bef28f0554efa83fa8721b887b23f46475509ef435ad107223ec6a78eb33",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "web/package.json": {
+      "filePath": "web/package.json",
+      "contentHash": "bdd08dccbca07d134c5d81fd0a730c87acdefeaa6f4c6b17db4906913bbed06c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 25,
+      "hasStructuralAnalysis": false
+    },
+    "web/playwright.config.js": {
+      "filePath": "web/playwright.config.js",
+      "contentHash": "b71410cc94609783e5fb8ed32f9e11bedae83e1c50f9a268ae1eebc9d2639b46",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@playwright/test",
+          "specifiers": [
+            "defineConfig",
+            "devices"
+          ]
+        }
+      ],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "web/public/robots.txt": {
+      "filePath": "web/public/robots.txt",
+      "contentHash": "8a32bbf1becbbfca75df4b4a06048bdd6f76aa5dbe11761c3a2e95c642d532b9",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/about.js": {
+      "filePath": "web/src/about.js",
+      "contentHash": "2439875994d0aa90d662fb9ed8d3104bd02eb9fb3d2f5fb2355ea1848429e17a",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "bootstrap/dist/css/bootstrap.css",
+          "specifiers": []
+        },
+        {
+          "source": "./styles.css",
+          "specifiers": []
+        },
+        {
+          "source": "./chrome.js",
+          "specifiers": [
+            "renderNavbar"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 94,
+      "hasStructuralAnalysis": true
+    },
+    "web/src/articles.js": {
+      "filePath": "web/src/articles.js",
+      "contentHash": "0f2cea6d057b41b171a4801a24b50acf69e37a7d102f7660dd327573306f5bbf",
+      "functions": [
+        {
+          "name": "articleHtmlFor",
+          "params": [
+            "node"
+          ],
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./hbs.js",
+          "specifiers": [
+            "articlesFromGlob"
+          ]
+        }
+      ],
+      "exports": [
+        "patternArticles",
+        "technologyArticles",
+        "articleHtmlFor"
+      ],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "web/src/chrome.js": {
+      "filePath": "web/src/chrome.js",
+      "contentHash": "e5530e5827ba5b705c43f04385b54f76d350d5ae8177e5bd5fd4b85ef8e52886",
+      "functions": [
+        {
+          "name": "renderNavbar",
+          "params": [
+            "container",
+            "options"
+          ],
+          "exported": true,
+          "lineCount": 44
+        },
+        {
+          "name": "renderDrawer",
+          "params": [
+            "container"
+          ],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "renderNavbar",
+        "renderDrawer"
+      ],
+      "totalLines": 63,
+      "hasStructuralAnalysis": true
+    },
+    "web/src/data.js": {
+      "filePath": "web/src/data.js",
+      "contentHash": "81f7832a3c43cd0c0fc28bc196c940507da6391ffc9beef42f8d49a47b896867",
+      "functions": [
+        {
+          "name": "records",
+          "params": [
+            "fixture"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "columnMap",
+          "params": [
+            "fixture"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "relatedIds",
+          "params": [
+            "record"
+          ],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "columnId",
+          "params": [
+            "record"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "hydrate",
+          "params": [
+            "record",
+            "kind",
+            "columns",
+            "svgenv"
+          ],
+          "exported": false,
+          "lineCount": 22
+        },
+        {
+          "name": "yearSortValue",
+          "params": [
+            "node"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "loadTreeData",
+          "params": [
+            "options"
+          ],
+          "exported": true,
+          "lineCount": 52
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@jsons/columns",
+          "specifiers": [
+            "columnsFixture"
+          ]
+        },
+        {
+          "source": "@jsons/node-headers",
+          "specifiers": [
+            "headersFixture"
+          ]
+        },
+        {
+          "source": "@jsons/node-technologies",
+          "specifiers": [
+            "techsFixture"
+          ]
+        },
+        {
+          "source": "@jsons/node-dpatterns",
+          "specifiers": [
+            "patternsFixture"
+          ]
+        },
+        {
+          "source": "@svg-layout/grid-node",
+          "specifiers": [
+            "computeNodeGeometry"
+          ]
+        },
+        {
+          "source": "./svg-env.js",
+          "specifiers": [
+            "createSvgEnv",
+            "ROW_DIVIDERS"
+          ]
+        }
+      ],
+      "exports": [
+        "loadTreeData"
+      ],
+      "totalLines": 118,
+      "hasStructuralAnalysis": true
+    },
+    "web/src/hbs.js": {
+      "filePath": "web/src/hbs.js",
+      "contentHash": "d683789483bae49fa7270e02d4fa6de608eb7ec242e88bb186edb5b25bbc527a",
+      "functions": [
+        {
+          "name": "unescapeHbs",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "renderLink",
+          "params": [
+            "text",
+            "url"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "hbsToHtml",
+          "params": [
+            "source"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "articlesFromGlob",
+          "params": [
+            "glob"
+          ],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "hbsToHtml",
+        "articlesFromGlob"
+      ],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "web/src/main.js": {
+      "filePath": "web/src/main.js",
+      "contentHash": "1875378f76ee94d0c68748be59d1d7b784a9b767510588c287d5841f3453a71f",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "bootstrap/dist/css/bootstrap.css",
+          "specifiers": []
+        },
+        {
+          "source": "./styles.css",
+          "specifiers": []
+        },
+        {
+          "source": "./chrome.js",
+          "specifiers": [
+            "renderNavbar",
+            "renderDrawer"
+          ]
+        },
+        {
+          "source": "./data.js",
+          "specifiers": [
+            "loadTreeData"
+          ]
+        },
+        {
+          "source": "./render-svg.js",
+          "specifiers": [
+            "renderSvg"
+          ]
+        },
+        {
+          "source": "./render-articles.js",
+          "specifiers": [
+            "renderArticles"
+          ]
+        },
+        {
+          "source": "./overlays.js",
+          "specifiers": [
+            "renderOverlayCheckboxes"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 33,
+      "hasStructuralAnalysis": true
+    },
+    "web/src/overlays.js": {
+      "filePath": "web/src/overlays.js",
+      "contentHash": "02683695dffa00e12b9fdd793a887180a7d1daa53daf4efef8e84358e786178f",
+      "functions": [
+        {
+          "name": "setHidden",
+          "params": [
+            "svg",
+            "overlayClassName",
+            "isChecked"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "applyOverlayState",
+          "params": [
+            "svg",
+            "overlayClassName",
+            "isChecked"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "applyAllOverlayDefaults",
+          "params": [
+            "svg",
+            "checkboxes"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "renderOverlayCheckboxes",
+          "params": [
+            "container",
+            "svg"
+          ],
+          "exported": true,
+          "lineCount": 44
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "CHECKBOXES_LIST",
+        "applyOverlayState",
+        "applyAllOverlayDefaults",
+        "renderOverlayCheckboxes"
+      ],
+      "totalLines": 74,
+      "hasStructuralAnalysis": true
+    },
+    "web/src/render-articles.js": {
+      "filePath": "web/src/render-articles.js",
+      "contentHash": "d0ecb3ebd163b602bdc76eb5490200d761e555e22cefb703ae9388ebe9ab67b2",
+      "functions": [
+        {
+          "name": "escapeHtml",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "definitionItems",
+          "params": [
+            "definitions"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "compareOptions",
+          "params": [
+            "current",
+            "dpatterns"
+          ],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "selectHtml",
+          "params": [
+            "options"
+          ],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "definitionsShowcase",
+          "params": [
+            "node",
+            "dpatterns"
+          ],
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "bindCompareSelects",
+          "params": [
+            "panel",
+            "node",
+            "dpatterns"
+          ],
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "renderArticles",
+          "params": [
+            "container",
+            "data"
+          ],
+          "exported": true,
+          "lineCount": 30
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./articles.js",
+          "specifiers": [
+            "articleHtmlFor"
+          ]
+        }
+      ],
+      "exports": [
+        "renderArticles"
+      ],
+      "totalLines": 129,
+      "hasStructuralAnalysis": true
+    },
+    "web/src/render-svg.js": {
+      "filePath": "web/src/render-svg.js",
+      "contentHash": "36426b3ebded932f4f1c9228de41559964437ab418e10d1eeb5df1f8994f3847",
+      "functions": [
+        {
+          "name": "svgEl",
+          "params": [
+            "name",
+            "attrs"
+          ],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "appendTspan",
+          "params": [
+            "textEl",
+            "content",
+            "attrs"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "renderHeader",
+          "params": [
+            "svg",
+            "node"
+          ],
+          "exported": false,
+          "lineCount": 19
+        },
+        {
+          "name": "renderPattern",
+          "params": [
+            "svg",
+            "node"
+          ],
+          "exported": false,
+          "lineCount": 29
+        },
+        {
+          "name": "renderTechnology",
+          "params": [
+            "svg",
+            "node",
+            "classNameTech"
+          ],
+          "exported": false,
+          "lineCount": 29
+        },
+        {
+          "name": "childPaths",
+          "params": [
+            "svgenv",
+            "dpatterns",
+            "byId"
+          ],
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "bindingPaths",
+          "params": [
+            "svgenv",
+            "gridNodes"
+          ],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "renderSvg",
+          "params": [
+            "container",
+            "data"
+          ],
+          "exported": true,
+          "lineCount": 84
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@svg-layout/lines",
+          "specifiers": [
+            "buildGridLines",
+            "buildYearLine"
+          ]
+        },
+        {
+          "source": "@svg-layout/path-factory",
+          "specifiers": [
+            "generatePathToChild",
+            "generateBindingPath"
+          ]
+        }
+      ],
+      "exports": [
+        "renderSvg"
+      ],
+      "totalLines": 226,
+      "hasStructuralAnalysis": true
+    },
+    "web/src/styles.css": {
+      "filePath": "web/src/styles.css",
+      "contentHash": "dea4dfa1c14ee9b5a355f41f081b3186996fe560c7b755ddbcda8e29f48a83a3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 274,
+      "hasStructuralAnalysis": false
+    },
+    "web/src/svg-env.js": {
+      "filePath": "web/src/svg-env.js",
+      "contentHash": "043b35884ad22197b0972d4291c12b517b3f28ce2091e458be64d5a35641941f",
+      "functions": [
+        {
+          "name": "createSvgEnv",
+          "params": [
+            "options"
+          ],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@svg-layout/environment",
+          "specifiers": [
+            "DEFAULT_SVG_ENV",
+            "calcViewBox"
+          ]
+        }
+      ],
+      "exports": [
+        "ROW_DIVIDERS",
+        "createSvgEnv"
+      ],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "web/tests/hbs.test.js": {
+      "filePath": "web/tests/hbs.test.js",
+      "contentHash": "1dcc52d56096c617ee559d0ad914e8be12436673385fafc513ff3b0d861722eb",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "../src/hbs.js",
+          "specifiers": [
+            "hbsToHtml"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 32,
+      "hasStructuralAnalysis": true
+    },
+    "web/tests/path-snapshots.test.js": {
+      "filePath": "web/tests/path-snapshots.test.js",
+      "contentHash": "e31da53b0be3e457c1ac72c2441b0d3fc43e6f8516db717eff72169c3a684c42",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "@svg-layout/environment",
+          "specifiers": [
+            "DEFAULT_SVG_ENV"
+          ]
+        },
+        {
+          "source": "@svg-layout/grid-node",
+          "specifiers": [
+            "computeNodeGeometry"
+          ]
+        },
+        {
+          "source": "@svg-layout/path-factory",
+          "specifiers": [
+            "generatePathToChild",
+            "generateBindingPath"
+          ]
+        },
+        {
+          "source": "../src/data.js",
+          "specifiers": [
+            "loadTreeData"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 57,
+      "hasStructuralAnalysis": true
+    },
+    "web/tests/viz.spec.js": {
+      "filePath": "web/tests/viz.spec.js",
+      "contentHash": "629b3bad1bb4d30e1a3ab95d7f8692513e1e5de97418a82140d4e95b4e7db3d3",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@playwright/test",
+          "specifiers": [
+            "expect",
+            "test"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 110,
+      "hasStructuralAnalysis": true
+    },
+    "web/vite.config.js": {
+      "filePath": "web/vite.config.js",
+      "contentHash": "3f73e37c05632078c995ce429c9a2b9e770aced0063271ec65586cd61acf715f",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:path",
+          "specifiers": [
+            "dirname",
+            "resolve"
+          ]
+        },
+        {
+          "source": "node:url",
+          "specifiers": [
+            "fileURLToPath"
+          ]
+        },
+        {
+          "source": "vite",
+          "specifiers": [
+            "defineConfig"
+          ]
+        }
+      ],
+      "exports": [
+        "default"
+      ],
+      "totalLines": 42,
+      "hasStructuralAnalysis": true
+    }
+  }
+}
