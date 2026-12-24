@@ -7,7 +7,7 @@ const repoRoot = resolve(root, '..');
 
 export default defineConfig({
   root,
-  publicDir: 'public',
+  publicDir: resolve(repoRoot, 'public'),
   base: process.env.BASE_PATH || '/',
   resolve: {
     alias: {
