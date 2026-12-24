@@ -1,6 +1,7 @@
 <script>
   let { page = 'index' } = $props();
   let open = $state(false);
+  const base = import.meta.env.BASE_URL;
 
   function toggle() {
     open = !open;
@@ -16,12 +17,12 @@
         <span class="icon-bar"></span>
         <span class="icon-bar"></span>
       </button>
-      <a href="/" class="navbar-brand">MVC Family Tree</a>
+      <a href={base} class="navbar-brand">MVC Family Tree</a>
     </div>
     <div class={['collapse navbar-collapse', { in: open }]} id="mvc-navbar-collapse">
       <ul class="nav navbar-nav">
         <li class={{ active: page === 'about' }}>
-          <a href="/about/" class="navbar-brand">About</a>
+          <a href={`${base}about/`} class="navbar-brand">About</a>
         </li>
       </ul>
       <ul class="nav navbar-nav navbar-right">

@@ -50,6 +50,7 @@ export const technologySources = ${JSON.stringify(technologies)};`;
 }
 
 export default defineConfig({
+  base: process.env.BASE_PATH || '/',
   resolve: {
     alias: {
       '@svg-layout': resolve(repoRoot, 'app/lib/svg-layout'),

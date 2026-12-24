@@ -1,6 +1,7 @@
 export function renderNavbar(container, options) {
   var page = (options && options.page) || 'index';
   var aboutActive = page === 'about' ? ' class="active"' : '';
+  const base = import.meta.env.BASE_URL;
 
   container.innerHTML =
     '<nav class="navbar navbar-default" itemscope itemtype="http://schema.org/SiteNavigationElement">' +
@@ -12,12 +13,12 @@ export function renderNavbar(container, options) {
             '<span class="icon-bar"></span>' +
             '<span class="icon-bar"></span>' +
           '</button>' +
-          '<a href="/" class="navbar-brand">MVC Family Tree</a>' +
+          '<a href="' + base + '" class="navbar-brand">MVC Family Tree</a>' +
         '</div>' +
         '<div class="collapse navbar-collapse" id="mvc-navbar-collapse">' +
           '<ul class="nav navbar-nav">' +
             '<li' + aboutActive + '>' +
-              '<a href="/about/" class="navbar-brand">About</a>' +
+              '<a href="' + base + 'about/" class="navbar-brand">About</a>' +
             '</li>' +
           '</ul>' +
           '<ul class="nav navbar-nav navbar-right">' +

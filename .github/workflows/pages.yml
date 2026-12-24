@@ -1,0 +1,87 @@
+name: Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/configure-pages@v5
+        id: pages
+
+      - name: Build Ember
+        working-directory: ember
+        env:
+          BASE_PATH: "${{ steps.pages.outputs.base_path }}/ember/"
+        run: npm ci && npm run build
+
+      - name: Build Vite
+        working-directory: vite
+        env:
+          BASE_PATH: "${{ steps.pages.outputs.base_path }}/vite/"
+        run: npm ci && npm run build
+
+      - name: Build Svelte
+        working-directory: svelte
+        env:
+          BASE_PATH: "${{ steps.pages.outputs.base_path }}/svelte/"
+        run: npm ci && npm run build
+
+      - name: Assemble site
+        run: |
+          mkdir -p _site/ember _site/vite _site/svelte
+          cp -R ember/dist/. _site/ember/
+          mkdir -p _site/ember/about
+          cp _site/ember/index.html _site/ember/about/index.html
+          cp -R vite/dist/. _site/vite/
+          cp -R svelte/dist/. _site/svelte/
+          touch _site/.nojekyll
+          cat > _site/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="en">
+            <head>
+              <meta charset="utf-8">
+              <title>MVC Family Tree</title>
+            </head>
+            <body>
+              <h1>MVC Family Tree</h1>
+              <ul>
+                <li><a href="./ember/">Ember</a></li>
+                <li><a href="./vite/">Vite</a></li>
+                <li><a href="./svelte/">Svelte</a></li>
+              </ul>
+            </body>
+          </html>
+          EOF
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

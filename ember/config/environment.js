@@ -4,7 +4,7 @@ module.exports = function (environment) {
   const ENV = {
     modulePrefix: 'mvc-tree',
     environment,
-    rootURL: '/',
+    rootURL: process.env.BASE_PATH || '/',
     locationType: 'history',
     EmberENV: {
       EXTEND_PROTOTYPES: false,

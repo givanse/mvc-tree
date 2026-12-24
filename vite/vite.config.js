@@ -8,7 +8,7 @@ const repoRoot = resolve(root, '..');
 export default defineConfig({
   root,
   publicDir: 'public',
-  base: '/',
+  base: process.env.BASE_PATH || '/',
   resolve: {
     alias: {
       '@svg-layout': resolve(repoRoot, 'app/lib/svg-layout'),
