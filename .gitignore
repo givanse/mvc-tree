@@ -3,25 +3,19 @@
 # compiled output
 /dist
 /tmp
-/vite/dist
-/ember/dist
-/ember/tmp
 
 # dependencies
 /node_modules
 /bower_components
-/vite/node_modules
-/ember/node_modules
 
 # Playwright
-/vite/test-results
-/vite/playwright-report
-/vite/blob-report
-/vite/playwright/.cache
+/test-results
+/playwright-report
+/blob-report
+/playwright/.cache
 
 # misc
 /.sass-cache
-/ember/.eslintcache
 /connect.lock
 /coverage/*
 /libpeerconnection.log

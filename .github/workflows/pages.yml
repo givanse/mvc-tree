@@ -27,58 +27,16 @@ jobs:
       - uses: actions/configure-pages@v5
         id: pages
 
-      - name: Build Ember
-        working-directory: ember
+      - name: Build
         env:
-          BASE_PATH: "${{ steps.pages.outputs.base_path }}/ember/"
-        run: npm ci && npm run build
-
-      - name: Build Vite
-        working-directory: vite
-        env:
-          BASE_PATH: "${{ steps.pages.outputs.base_path }}/vite/"
-        run: npm ci && npm run build
-
-      - name: Build Svelte
-        working-directory: svelte
-        env:
-          BASE_PATH: "${{ steps.pages.outputs.base_path }}/svelte/"
-        run: npm ci && npm run build
-
-      - name: Build React
-        working-directory: react
-        env:
-          BASE_PATH: "${{ steps.pages.outputs.base_path }}/react/"
+          BASE_PATH: "${{ steps.pages.outputs.base_path }}/"
         run: npm ci && npm run build
 
       - name: Assemble site
         run: |
-          mkdir -p _site/ember _site/vite _site/svelte _site/react
-          cp -R ember/dist/. _site/ember/
-          mkdir -p _site/ember/about
-          cp _site/ember/index.html _site/ember/about/index.html
-          cp -R vite/dist/. _site/vite/
-          cp -R svelte/dist/. _site/svelte/
-          cp -R react/dist/. _site/react/
+          mkdir -p _site
+          cp -R dist/. _site/
           touch _site/.nojekyll
-          cat > _site/index.html <<'EOF'
-          <!DOCTYPE html>
-          <html lang="en">
-            <head>
-              <meta charset="utf-8">
-              <title>MVC Family Tree</title>
-            </head>
-            <body>
-              <h1>MVC Family Tree</h1>
-              <ul>
-                <li><a href="./ember/">Ember</a></li>
-                <li><a href="./vite/">Vite</a></li>
-                <li><a href="./svelte/">Svelte</a></li>
-                <li><a href="./react/">React</a></li>
-              </ul>
-            </body>
-          </html>
-          EOF
 
       - uses: actions/upload-pages-artifact@v3
         with:

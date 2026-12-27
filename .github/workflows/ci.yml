@@ -8,7 +8,7 @@ on:
 
 jobs:
   static:
-    name: Static app (Vite + Playwright)
+    name: Static app (Svelte + Playwright)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -18,46 +18,20 @@ jobs:
         with:
           node-version: 22
           cache: npm
-          cache-dependency-path: vite/package-lock.json
+          cache-dependency-path: package-lock.json
 
-      - name: Install Vite dependencies
-        working-directory: vite
+      - name: Install dependencies
         run: npm ci
 
       - name: Install Playwright Chromium
-        working-directory: vite
         run: npx playwright install --with-deps chromium
 
       - name: Unit tests and viz CI
-        working-directory: vite
         run: npm test
 
       - uses: actions/upload-artifact@v4
         if: success()
         with:
           name: site
-          path: vite/dist/
+          path: dist/
           if-no-files-found: error
-
-  ember:
-    name: Ember 7.1
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-          cache-dependency-path: ember/package-lock.json
-
-      - name: Install Ember dependencies
-        working-directory: ember
-        run: npm ci
-
-      - name: Ember test
-        working-directory: ember
-        run: npm test
-        env:
-          CI: true
