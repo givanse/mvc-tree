@@ -1,0 +1,19 @@
+<p>
+  Jason Cai, Ranjit Kapila, and Gaurav Pal published
+  {{link-to-blank 'HMVC: The layered pattern for developing strong client tiers'
+                  'https://www.infoworld.com/article/2162000/hmvc-the-layered-pattern-for-developing-strong-client-tiers.html'}}
+  in JavaWorld on 21 July 2000.
+  They introduced Hierarchical Model-View-Controller as a way to structure the client tier of an n-tier web application.
+</p>
+
+<p>
+  HMVC decomposes the client tier into a hierarchy of parent-child MVC layers.
+  Within a layer, the controller manages the model and the view.
+  Controllers communicate through application events and pass upward any event they cannot handle.
+  Views nest as containers, frames, and panes, so a complex screen can be built from smaller MVC triads.
+</p>
+
+<p>
+  The structure is similar to <a href="#pac">PAC</a>, which Joëlle Coutaz published in 1987.
+  A decade later, PHP frameworks reused the HMVC name for a related idea: one controller dispatching a sub-request to another controller and embedding the returned HTML (Kohana, CodeIgniter, FuelPHP).
+</p>

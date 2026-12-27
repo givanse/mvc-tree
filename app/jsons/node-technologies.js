@@ -178,7 +178,7 @@ export default {
       attributes: {
         name: 'JSF',
         year: '2004',
-        row: 17,
+        row: 18,
         classNames: ['tech_java']
       },
       relationships: {
@@ -193,7 +193,7 @@ export default {
       attributes: {
         name: 'Rails',
         year: '2004',
-        row: 18,
+        row: 19,
         classNames: ['tech_sig', 'tech_ruby']
       },
       relationships: {
@@ -208,7 +208,7 @@ export default {
       attributes: {
         name: 'Cake PHP',
         year: '2005',
-        row: 19,
+        row: 20,
         classNames: ['tech_php']
       },
       relationships: {
@@ -223,7 +223,7 @@ export default {
       attributes: {
         name: 'DJango',
         year: '2005',
-        row: 20,
+        row: 21,
         classNames: ['tech_python']
       },
       relationships: {
@@ -238,7 +238,7 @@ export default {
       attributes: {
         name: 'Qt 4',
         year: '2005',
-        row: 20,
+        row: 21,
         classNames: ['tech_sig']
       },
       relationships: {
@@ -253,7 +253,7 @@ export default {
       attributes: {
         name: 'Zend',
         year: '2006',
-        row: 21,
+        row: 22,
         classNames: ['tech_php']
       },
       relationships: {
@@ -268,7 +268,7 @@ export default {
       attributes: {
         name: 'WPF',
         year: '2006',
-        row: 21,
+        row: 22,
         classNames: ['tech_ms']
       },
       relationships: {
@@ -283,7 +283,7 @@ export default {
       attributes: {
         name: 'Silverlight',
         year: '2007',
-        row: 22,
+        row: 23,
         classNames: ['tech_ms']
       },
       relationships: {
@@ -298,7 +298,7 @@ export default {
       attributes: {
         name: 'Sproutcore',
         year: '2007',
-        row: 22,
+        row: 23,
         classNames: ['tech_sig', 'tech_js']
       },
       relationships: {
@@ -316,7 +316,7 @@ export default {
       attributes: {
         name: 'APS.NET MVC',
         year: '2008',
-        row: 23,
+        row: 24,
         classNames: ['tech_ms']
       },
       relationships: {
@@ -331,7 +331,7 @@ export default {
       attributes: {
         name: 'Angular.js',
         year: '2009',
-        row: 24,
+        row: 25,
         classNames: ['tech_js']
       },
       relationships: {
@@ -346,7 +346,7 @@ export default {
       attributes: {
         name: 'Backbone',
         year: '2010',
-        row: 25,
+        row: 26,
         classNames: ['tech_js']
       },
       relationships: {
@@ -361,7 +361,7 @@ export default {
       attributes: {
         name: 'Knockout.js',
         year: '2010',
-        row: 25,
+        row: 26,
         classNames: ['tech_js']
       },
       relationships: {
@@ -376,7 +376,7 @@ export default {
       attributes: {
         name: 'Ember.js',
         year: '2011',
-        row: 26,
+        row: 27,
         classNames: ['tech_js']
       },
       relationships: {
@@ -394,7 +394,7 @@ export default {
       attributes: {
         name: 'React',
         year: '2013',
-        row: 28,
+        row: 29,
         classNames: ['tech_js']
       },
       relationships: {
@@ -412,7 +412,7 @@ export default {
       attributes: {
         name: 'Ember 2.0',
         year: '2015',
-        row: 31,
+        row: 32,
         classNames: ['tech_js']
       },
       relationships: {
@@ -427,7 +427,7 @@ export default {
       attributes: {
         name: 'UMG',
         year: '2014',
-        row: 30,
+        row: 31,
         classNames: ['tech_sig']
       },
       relationships: {
@@ -445,7 +445,7 @@ export default {
       attributes: {
         name: 'Unity UI',
         year: '2014',
-        row: 29,
+        row: 30,
         classNames: ['tech_sig']
       },
       relationships: {
@@ -465,7 +465,7 @@ export default {
       attributes: {
         name: 'UI Toolkit',
         year: '2024',
-        row: 32,
+        row: 33,
         classNames: ['tech_sig']
       },
       relationships: {

@@ -4,8 +4,8 @@ export const ROW_DIVIDERS = [
   { year: 1980, row: 3 },
   { year: 1990, row: 6 },
   { year: 2000, row: 15 },
-  { year: 2010, row: 25 },
-  { year: 2020, row: 32 }
+  { year: 2010, row: 26 },
+  { year: 2020, row: 33 }
 ];
 
 export function createSvgEnv(options) {

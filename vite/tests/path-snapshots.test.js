@@ -44,7 +44,7 @@ describe('Stage 0/1 path snapshots', function() {
     var ember = data.byId.ember;
 
     expect(generateBindingPath(data.svgenv, ember, data.byId['ember-2'])).toBe(
-      'M' + (ember.x_padded + ember.width) + ' 2173 h12 v41 v328 v41 h-12'
+      'M' + (ember.x_padded + ember.width) + ' 2255 h12 v41 v328 v41 h-12'
     );
   });
 
@@ -80,26 +80,26 @@ describe('Stage 0/1 path snapshots', function() {
     );
   });
 
-  it('keeps 15 pattern groups and places React 2013 and Ember 2.0 2015', function() {
+  it('keeps 18 pattern groups and places React 2013 and Ember 2.0 2015', function() {
     var data = loadTreeData({ showGrid: false });
     var react = data.byId.react;
     var ember2 = data.byId['ember-2'];
     var ember = data.byId.ember;
 
-    expect(data.dpatterns).toHaveLength(15);
+    expect(data.dpatterns).toHaveLength(18);
     expect(data.technologies).toHaveLength(30);
-    expect(data.svgenv.maxRows).toBe(33);
+    expect(data.svgenv.maxRows).toBe(34);
 
     expect(react.name).toBe('React');
     expect(react.year).toBe('2013');
-    expect(react.row).toBe(28);
+    expect(react.row).toBe(29);
     expect(react.col).toBe(5);
     expect(react.kind).toBe('technology');
     expect(react.classNames).toContain('tech_js');
 
     expect(ember2.name).toBe('Ember 2.0');
     expect(ember2.year).toBe('2015');
-    expect(ember2.row).toBe(31);
+    expect(ember2.row).toBe(32);
     expect(ember2.col).toBe(3);
     expect(ember2.kind).toBe('technology');
     expect(ember2.classNames).toContain('tech_js');
@@ -111,14 +111,14 @@ describe('Stage 0/1 path snapshots', function() {
     var flux = data.byId.flux;
     expect(flux.name).toBe('Flux');
     expect(flux.year).toBe('2014');
-    expect(flux.row).toBe(29);
+    expect(flux.row).toBe(30);
     expect(flux.col).toBe(data.byId.qt.col);
     expect(flux.relatedIds).toContain('react');
 
     var unityUi = data.byId['unity-ui'];
     expect(unityUi.name).toBe('Unity UI');
     expect(unityUi.year).toBe('2014');
-    expect(unityUi.row).toBe(29);
+    expect(unityUi.row).toBe(30);
     expect(unityUi.col).toBe(data.byId.mvp.col);
     expect(unityUi.kind).toBe('technology');
     expect(unityUi.classNames).toContain('tech_sig');
@@ -129,7 +129,7 @@ describe('Stage 0/1 path snapshots', function() {
     var uiToolkit = data.byId['ui-toolkit'];
     expect(uiToolkit.name).toBe('UI Toolkit');
     expect(uiToolkit.year).toBe('2024');
-    expect(uiToolkit.row).toBe(32);
+    expect(uiToolkit.row).toBe(33);
     expect(uiToolkit.col).toBe(data.byId.mvvm.col);
     expect(uiToolkit.kind).toBe('technology');
     expect(uiToolkit.classNames).toContain('tech_sig');
@@ -139,11 +139,33 @@ describe('Stage 0/1 path snapshots', function() {
     var umg = data.byId.umg;
     expect(umg.name).toBe('UMG');
     expect(umg.year).toBe('2014');
-    expect(umg.row).toBe(30);
+    expect(umg.row).toBe(31);
     expect(umg.col).toBe(data.byId.qt.col);
     expect(umg.kind).toBe('technology');
     expect(umg.classNames).toContain('tech_sig');
     expect(umg.relatedIds).toContain('document-view');
+
+    var burbeck = data.byId['mvc-burbeck'];
+    expect(burbeck.name).toBe('MVC Burbeck');
+    expect(burbeck.year).toBe('1987');
+    expect(burbeck.row).toBe(5);
+    expect(burbeck.col).toBe(data.byId.mvc79.col);
+    expect(data.byId.mvc79.children).toContain('mvc-burbeck');
+    expect(burbeck.children).toContain('mvc-kp');
+
+    var hmvc = data.byId.hmvc;
+    expect(hmvc.name).toBe('HMVC');
+    expect(hmvc.year).toBe('2000');
+    expect(hmvc.row).toBe(15);
+    expect(hmvc.col).toBe(data.byId.pac.col);
+    expect(hmvc.relatedIds).toContain('pac');
+
+    var mvc2003 = data.byId['mvc-2003'];
+    expect(mvc2003.name).toBe('MVC 2003');
+    expect(mvc2003.year).toBe('2003');
+    expect(mvc2003.row).toBe(17);
+    expect(mvc2003.col).toBe(data.byId.mvc79.col);
+    expect(mvc2003.relatedIds).toContain('mvc79');
   });
 
   it('merges Application Model and MVVM and places WPF and Backbone', function() {
@@ -174,7 +196,7 @@ describe('Stage 0/1 path snapshots', function() {
     expect(header.col).toBe(1);
     expect(qt.name).toBe('Qt 4');
     expect(qt.year).toBe('2005');
-    expect(qt.row).toBe(20);
+    expect(qt.row).toBe(21);
     expect(qt.col).toBe(header.col);
     expect(qt.kind).toBe('technology');
     expect(qt.classNames).toContain('tech_sig');

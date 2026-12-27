@@ -5,6 +5,7 @@ import { setupApplicationTest } from 'mvc-tree/tests/helpers';
 const PATTERN_GROUP_IDS = [
   'tmve',
   'mvc79',
+  'mvc-burbeck',
   'pac',
   'mvc-kp',
   'am',
@@ -13,7 +14,9 @@ const PATTERN_GROUP_IDS = [
   'data_binding',
   'mvp',
   'model2',
+  'hmvc',
   'mva',
+  'mvc-2003',
   'pm',
   'mvvm',
   'mvw',
@@ -31,7 +34,7 @@ module('Acceptance | index viz', function (hooks) {
     assert.dom('#mvc_tree').exists();
     assert.dom('#mvc_tree').hasTagName('svg');
 
-    assert.strictEqual(PATTERN_GROUP_IDS.length, 15);
+    assert.strictEqual(PATTERN_GROUP_IDS.length, 18);
 
     PATTERN_GROUP_IDS.forEach((id) => {
       assert.dom(`.g_${id}`).exists(`pattern group .g_${id}`);
@@ -83,6 +86,21 @@ module('Acceptance | index viz', function (hooks) {
     assert.strictEqual(window.location.hash, '#ui-toolkit');
     assert.dom('#ui-toolkit').exists();
     assert.dom('#ui-toolkit [itemprop="text"]').includesText('Unity 6');
+
+    await click('svg .g_mvc-burbeck');
+    assert.strictEqual(window.location.hash, '#mvc-burbeck');
+    assert.dom('#mvc-burbeck').exists();
+    assert.dom('#mvc-burbeck [itemprop="text"]').includesText('Steve Burbeck');
+
+    await click('svg .g_hmvc');
+    assert.strictEqual(window.location.hash, '#hmvc');
+    assert.dom('#hmvc').exists();
+    assert.dom('#hmvc [itemprop="text"]').includesText('JavaWorld');
+
+    await click('svg .g_mvc-2003');
+    assert.strictEqual(window.location.hash, '#mvc-2003');
+    assert.dom('#mvc-2003').exists();
+    assert.dom('#mvc-2003 [itemprop="text"]').includesText('Its Past and Present');
   });
 
   test('click .g_tmve sets #tmve and the panel exists', async function (assert) {

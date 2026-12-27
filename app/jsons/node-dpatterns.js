@@ -42,7 +42,7 @@ export default {
         'year': '1979',
         'author': 'T. Reenskaug',
         'row': '2',
-        'children': ['mvc-kp', 'mvp'],
+        'children': ['mvc-burbeck', 'mvp'],
         'definitions': [
             {
               'term': 'Model',
@@ -55,6 +55,36 @@ export default {
             {
               'term': 'Controller',
               'text': 'A controller is the link between a user and the system.'
+            }
+        ]
+      },
+      relationships: {
+        column: {
+          data: {type: 'column', id: 'classic-mvc'}
+        }
+      }
+    },
+    { 
+      type: 'node-dpattern',
+      'id': 'mvc-burbeck',
+      attributes: {
+        'name': 'MVC Burbeck',
+        'year': '1987',
+        'author': 'S. Burbeck',
+        'row': '5',
+        'children': ['mvc-kp'],
+        'definitions': [
+            {
+              'term': 'Model',
+              'text': 'The model manages the behavior and data of the application domain, responds to requests for information about its state (usually from the view), and responds to instructions to change state (usually from the controller).'
+            },
+            {
+              'term': 'View',
+              'text': 'The view manages the graphical and/or textual output to the portion of the bitmapped display that is allocated to its application.'
+            },
+            {
+              'term': 'Controller',
+              'text': 'The controller interprets the mouse and keyboard inputs from the user, commanding the model and/or the view to change as appropriate.'
             }
         ]
       },
@@ -284,6 +314,38 @@ export default {
         }
       }
     },
+    {
+      type: 'node-dpattern',
+      'id': 'hmvc',
+      attributes: {
+        'name': 'HMVC',
+        'year': '2000',
+        'author': 'Cai, Kapila, Pal',
+        'row': '15',
+        'definitions': [
+            {
+              'term': 'Model',
+              'text': 'The model holds the data objects that are to be displayed or worked upon in a view. HMVC makes a provision for models at every layer of the hierarchy.'
+            },
+            {
+              'term': 'View',
+              'text': 'A user interacts with the view, the visible portion of the application. Views are nested: a container holds frames, and a frame holds panes.'
+            },
+            {
+              'term': 'Controller',
+              'text': 'Within a layer, the controller manages the model and view components. Controllers form a parent-child hierarchy and pass on events they cannot handle.'
+            }
+        ]
+      },
+      relationships: {
+        column: {
+          data: {type: 'column', id: 'related-advances'}
+        },
+        related: {
+          data: [{'id': 'pac', 'type': 'node-dpattern'}]
+        }
+      }
+    },
     { 
       type: 'node-dpattern',
       'id': 'mva',
@@ -313,6 +375,42 @@ export default {
         }
       }
     },
+    {
+      type: 'node-dpattern',
+      'id': 'mvc-2003',
+      attributes: {
+        'name': 'MVC 2003',
+        'year': '2003',
+        'author': 'T. Reenskaug',
+        'row': '17',
+        'definitions': [
+            {
+              'term': 'Model',
+              'text': 'The Model holds the user\'s object model with its information and behaviour, reflecting the user\'s mental model.'
+            },
+            {
+              'term': 'View',
+              'text': 'A View object is responsible for presentation.'
+            },
+            {
+              'term': 'Controller',
+              'text': 'A Controller object is responsible for taking and interpreting input from the user.'
+            },
+            {
+              'term': 'Editor',
+              'text': 'The Editor is responsible for presentation and user operations. It can be split into a View and a Controller.'
+            }
+        ]
+      },
+      relationships: {
+        column: {
+          data: {type: 'column', id: 'classic-mvc'}
+        },
+        related: {
+          data: [{'id': 'mvc79', 'type': 'node-dpattern'}]
+        }
+      }
+    },
     { 
       type: 'node-dpattern',
       'id': 'pm',
@@ -320,7 +418,7 @@ export default {
         'name': 'Presentation Model',
         'year': '2004',
         'author': 'M. Fowler',
-        'row': '17',
+        'row': '18',
         'definitions': [
             {
               'term': 'Presentation Model',
@@ -345,7 +443,7 @@ export default {
         'name': 'MVVM',
         'year': '2005',
         'author': 'Microsoft',
-        'row': '19',
+        'row': '20',
         'definitions': [
             {
               'term': 'Model',
@@ -378,7 +476,7 @@ export default {
         'name': 'MVW',
         'year': '2012',
         'author': 'I. Minar',
-        'row': '27',
+        'row': '28',
         'definitions': [
             {
               'term': 'Model',
@@ -410,7 +508,7 @@ export default {
         'name': 'Flux',
         'year': '2014',
         'author': 'Facebook',
-        'row': '29',
+        'row': '30',
         'definitions': [
             {
               'term': 'Action',

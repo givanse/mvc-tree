@@ -1,0 +1,19 @@
+<p>
+  Steve Burbeck wrote
+  {{link-to-blank 'Applications Programming in Smalltalk-80: How to use Model-View-Controller (MVC)'
+                  'papers/Applications_Programming_in_Smalltalk-80_How_to_use_Model-View-Controller_MVC.pdf'}}
+  in 1987, and updated it in 1992 for Smalltalk-80 version 2.5.
+  The paper explains the Smalltalk-80 MVC framework for programmers who needed to build windowed applications.
+</p>
+
+<p>
+  Burbeck describes the division of labor in the MVC triad and the way the three parts communicate.
+  A view registers as a dependent of its model.
+  When the model changes, it sends <code>changed</code>, and each dependent view receives <code>update:</code> and redisplays itself.
+  Each view is paired with one controller, and views nest so that a window can contain subviews.
+</p>
+
+<p>
+  The paper sits between Reenskaug's 1979 MVC notes and the 1988 Krasner and Pope cookbook.
+  It is one of the most widely cited descriptions of classic Smalltalk MVC.
+</p>

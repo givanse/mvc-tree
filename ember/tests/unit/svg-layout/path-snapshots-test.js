@@ -50,7 +50,7 @@ module('Unit | svg-layout path snapshots', function () {
 
     assert.strictEqual(
       generateBindingPath(data.svgenv, ember, data.byId['ember-2']),
-      'M' + (ember.x_padded + ember.width) + ' 2173 h12 v41 v328 v41 h-12',
+      'M' + (ember.x_padded + ember.width) + ' 2255 h12 v41 v328 v41 h-12',
     );
   });
 
@@ -87,26 +87,26 @@ module('Unit | svg-layout path snapshots', function () {
     );
   });
 
-  test('keeps 15 pattern groups and places React 2013 and Ember 2.0 2015', function (assert) {
+  test('keeps 18 pattern groups and places React 2013 and Ember 2.0 2015', function (assert) {
     let data = loadTreeData({ showGrid: false });
     let react = data.byId.react;
     let ember2 = data.byId['ember-2'];
     let ember = data.byId.ember;
 
-    assert.strictEqual(data.dpatterns.length, 15);
+    assert.strictEqual(data.dpatterns.length, 18);
     assert.strictEqual(data.technologies.length, 30);
-    assert.strictEqual(data.svgenv.maxRows, 33);
+    assert.strictEqual(data.svgenv.maxRows, 34);
 
     assert.strictEqual(react.name, 'React');
     assert.strictEqual(react.year, '2013');
-    assert.strictEqual(react.row, 28);
+    assert.strictEqual(react.row, 29);
     assert.strictEqual(react.col, 5);
     assert.strictEqual(react.kind, 'technology');
     assert.true(react.classNames.includes('tech_js'));
 
     assert.strictEqual(ember2.name, 'Ember 2.0');
     assert.strictEqual(ember2.year, '2015');
-    assert.strictEqual(ember2.row, 31);
+    assert.strictEqual(ember2.row, 32);
     assert.strictEqual(ember2.col, 3);
     assert.strictEqual(ember2.kind, 'technology');
     assert.true(ember2.classNames.includes('tech_js'));
@@ -117,22 +117,40 @@ module('Unit | svg-layout path snapshots', function () {
     let unityUi = data.byId['unity-ui'];
     assert.strictEqual(unityUi.name, 'Unity UI');
     assert.strictEqual(unityUi.year, '2014');
-    assert.strictEqual(unityUi.row, 29);
+    assert.strictEqual(unityUi.row, 30);
     assert.strictEqual(unityUi.col, data.byId.mvp.col);
     assert.true(unityUi.relatedIds.includes('ui-toolkit'));
 
     let uiToolkit = data.byId['ui-toolkit'];
     assert.strictEqual(uiToolkit.name, 'UI Toolkit');
     assert.strictEqual(uiToolkit.year, '2024');
-    assert.strictEqual(uiToolkit.row, 32);
+    assert.strictEqual(uiToolkit.row, 33);
     assert.strictEqual(uiToolkit.col, data.byId.mvvm.col);
     assert.true(uiToolkit.relatedIds.includes('mvvm'));
 
     let umg = data.byId.umg;
     assert.strictEqual(umg.name, 'UMG');
     assert.strictEqual(umg.year, '2014');
-    assert.strictEqual(umg.row, 30);
+    assert.strictEqual(umg.row, 31);
     assert.strictEqual(umg.col, data.byId.qt.col);
     assert.true(umg.relatedIds.includes('document-view'));
+
+    let burbeck = data.byId['mvc-burbeck'];
+    assert.strictEqual(burbeck.name, 'MVC Burbeck');
+    assert.strictEqual(burbeck.year, '1987');
+    assert.strictEqual(burbeck.row, 5);
+    assert.strictEqual(burbeck.col, data.byId.mvc79.col);
+
+    let hmvc = data.byId.hmvc;
+    assert.strictEqual(hmvc.name, 'HMVC');
+    assert.strictEqual(hmvc.year, '2000');
+    assert.strictEqual(hmvc.row, 15);
+    assert.true(hmvc.relatedIds.includes('pac'));
+
+    let mvc2003 = data.byId['mvc-2003'];
+    assert.strictEqual(mvc2003.name, 'MVC 2003');
+    assert.strictEqual(mvc2003.year, '2003');
+    assert.strictEqual(mvc2003.row, 17);
+    assert.true(mvc2003.relatedIds.includes('mvc79'));
   });
 });

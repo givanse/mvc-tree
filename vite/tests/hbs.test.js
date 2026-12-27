@@ -44,6 +44,17 @@ describe('hbsToHtml', function() {
     var umg = articles.articleHtmlFor({ id: 'umg', kind: 'technology' });
     expect(umg).toContain('Unreal Engine 4.5');
     expect(umg).toContain('href="#document-view"');
+
+    var burbeck = articles.articleHtmlFor({ id: 'mvc-burbeck', kind: 'dpattern' });
+    var hmvc = articles.articleHtmlFor({ id: 'hmvc', kind: 'dpattern' });
+    var mvc2003 = articles.articleHtmlFor({ id: 'mvc-2003', kind: 'dpattern' });
+    expect(burbeck).toContain('Steve Burbeck');
+    expect(burbeck).toContain('papers/Applications_Programming_in_Smalltalk-80_How_to_use_Model-View-Controller_MVC.pdf');
+    expect(hmvc).toContain('JavaWorld');
+    expect(hmvc).toContain('href="#pac"');
+    expect(hmvc).toContain('Kohana, CodeIgniter, FuelPHP');
+    expect(mvc2003).toContain('Its Past and Present');
+    expect(mvc2003).toContain('papers/The_Model-View-Controller_MVC_Its_Past_and_Present.pdf');
   });
 
   it('converts double-quoted helper text', function() {

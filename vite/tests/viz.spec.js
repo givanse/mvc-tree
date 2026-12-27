@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 var PATTERN_GROUP_IDS = [
   'tmve',
   'mvc79',
+  'mvc-burbeck',
   'pac',
   'mvc-kp',
   'am',
@@ -11,7 +12,9 @@ var PATTERN_GROUP_IDS = [
   'data_binding',
   'mvp',
   'model2',
+  'hmvc',
   'mva',
+  'mvc-2003',
   'pm',
   'mvvm',
   'mvw',
@@ -29,7 +32,7 @@ test('svg tree, pattern groups, and year lines', async function({ page }) {
     return el.tagName.toLowerCase();
   })).toBe('svg');
 
-  expect(PATTERN_GROUP_IDS.length).toBe(15);
+  expect(PATTERN_GROUP_IDS.length).toBe(18);
 
   for (var i = 0; i < PATTERN_GROUP_IDS.length; i++) {
     var id = PATTERN_GROUP_IDS[i];
@@ -83,6 +86,21 @@ test('click React and Ember 2.0 opens their encyclopedia panels', async function
   await expect(page).toHaveURL(/#ui-toolkit/);
   await expect(page.locator('#ui-toolkit')).toBeVisible();
   await expect(page.locator('#ui-toolkit [itemprop="text"]')).toContainText('Unity 6');
+
+  await page.locator('svg .g_mvc-burbeck').click();
+  await expect(page).toHaveURL(/#mvc-burbeck/);
+  await expect(page.locator('#mvc-burbeck')).toBeVisible();
+  await expect(page.locator('#mvc-burbeck [itemprop="text"]')).toContainText('Steve Burbeck');
+
+  await page.locator('svg .g_hmvc').click();
+  await expect(page).toHaveURL(/#hmvc/);
+  await expect(page.locator('#hmvc')).toBeVisible();
+  await expect(page.locator('#hmvc [itemprop="text"]')).toContainText('JavaWorld');
+
+  await page.locator('svg .g_mvc-2003').click();
+  await expect(page).toHaveURL(/#mvc-2003/);
+  await expect(page.locator('#mvc-2003')).toBeVisible();
+  await expect(page.locator('#mvc-2003 [itemprop="text"]')).toContainText('Its Past and Present');
 });
 
 test('click .g_tmve sets #tmve and the panel exists', async function({ page }) {

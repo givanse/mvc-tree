@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test';
 var PATTERN_GROUP_IDS = [
   'tmve',
   'mvc79',
+  'mvc-burbeck',
   'pac',
   'mvc-kp',
   'am',
@@ -11,7 +12,9 @@ var PATTERN_GROUP_IDS = [
   'data_binding',
   'mvp',
   'model2',
+  'hmvc',
   'mva',
+  'mvc-2003',
   'pm',
   'mvvm',
   'mvw',
