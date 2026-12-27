@@ -239,8 +239,8 @@ export default {
       'id': 'data_binding',
       attributes: {
         'name': 'Data Binding',
-        'year': '1995',
-        'author': 'unknown',
+        'year': '1994',
+        'author': '',
         'row': '11',
         'definitions': null 
       },

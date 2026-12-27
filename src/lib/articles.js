@@ -21,7 +21,7 @@ export function articleHtmlFor(node) {
   }
 
   if (node.kind === 'dpattern') {
-    return patternArticles[node.id] || '';
+    return patternArticles[node.id] || patternArticles[node.id.replace(/_/g, '-')] || '';
   }
 
   return technologyArticles[node.id] || '';
