@@ -39,6 +39,32 @@ describe('Stage 0/1 path snapshots', function() {
     );
   });
 
+  it('generateBindingPath Ember.js – Ember 2.0 ends on the right border of Ember 2.0', function() {
+    var data = loadTreeData({ showGrid: false });
+    var ember = data.byId.ember;
+
+    expect(generateBindingPath(data.svgenv, ember, data.byId['ember-2'])).toBe(
+      'M' + (ember.x_padded + ember.width) + ' 2173 h12 v41 v164 v41 h-12'
+    );
+  });
+
+  it('generateBindingPath in the same column returns by paddingR', function() {
+    var svgenv = {
+      colW: 180,
+      rowH: 80,
+      paddingT: 2,
+      paddingR: 4,
+      paddingB: 8,
+      paddingL: 16
+    };
+    var a = { col: 1, row: 0, x: 180, y: 0 };
+    var b = { col: 1, row: 2, x: 180, y: 160 };
+    var expected = 'M356 40 h4 v40 v80 v40 h-4';
+
+    expect(generateBindingPath(svgenv, a, b)).toBe(expected);
+    expect(generateBindingPath(svgenv, b, a)).toBe(expected);
+  });
+
   it('fixture geometry for TMVE matches the snapshot inputs', function() {
     var data = loadTreeData({ showGrid: false });
     var tmve = data.byId.tmve;

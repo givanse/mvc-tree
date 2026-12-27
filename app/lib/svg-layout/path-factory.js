@@ -267,7 +267,7 @@ export function generateBindingPath(svgenv, a, b) {
   var pathN2C = genVPathN2C(svgenv, hDelta, vDelta);
   var pathC2C = genPathC2CR(svgenv, hDelta, vDelta);
   var pathC2N = genVPathC2N(svgenv, hDelta, vDelta);
-  var paddingL = getProp(svgenv, 'paddingL');
+  var paddingL = hDelta === 0 ? -paddingR : getProp(svgenv, 'paddingL');
 
   var padRight = paddingR ? 'h' + paddingR + ' ' : '';
   pathN2C = pathN2C ? pathN2C + ' ' : '';
