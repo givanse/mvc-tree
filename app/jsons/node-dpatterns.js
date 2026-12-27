@@ -89,7 +89,7 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'miscellaneous'}
+          data: {type: 'column', id: 'related-advances'}
         }
       }
     },
@@ -153,10 +153,35 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'am'}
+          data: {type: 'column', id: 'pm-mvvm'}
         },
         related: {
           data: [{'id': 'dolphin', 'type': 'node-technology'}],
+        }
+      }
+    },
+    {
+      type: 'node-dpattern',
+      'id': 'document-view',
+      attributes: {
+        'name': 'Document-View',
+        'year': '1993',
+        'author': 'Microsoft',
+        'row': '9',
+        'definitions': [
+            {
+              'term': 'Document',
+              'text': 'Corresponds to the model in MVC. It stores the application data and notifies its views when that data changes.'
+            },
+            {
+              'term': 'View',
+              'text': 'Combines the responsibilities of the view and the controller in MVC. It displays the document and turns user input into operations on it.'
+            }
+        ]
+      },
+      relationships: {
+        column: {
+          data: {type: 'column', id: 'model-view'}
         }
       }
     },
@@ -172,7 +197,10 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'miscellaneous'}
+          data: {type: 'column', id: 'related-advances'}
+        },
+        related: {
+          data: [{'id': 'javabeans', 'type': 'node-technology'}]
         }
       }
     },
@@ -188,7 +216,10 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'miscellaneous'}
+          data: {type: 'column', id: 'related-advances'}
+        },
+        related: {
+          data: [{'id': 'javabeans', 'type': 'node-technology'}]
         }
       }
     },
@@ -247,6 +278,9 @@ export default {
       relationships: {
         column: {
           data: {type: 'column', id: 'server-mvc'}
+        },
+        related: {
+          data: [{'id': 'javabeans', 'type': 'node-technology'}]
         }
       }
     },
@@ -256,7 +290,7 @@ export default {
       attributes: {
         'name': 'MVA',
         'year': '2001?',
-        'author': 'Cocoa?',
+        'author': 'Cocoa',
         'row': 16,
         'definitions': [
             {
@@ -300,7 +334,7 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'am'}
+          data: {type: 'column', id: 'pm-mvvm'}
         }
       }
     },
@@ -329,7 +363,7 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'mvvm'}
+          data: {type: 'column', id: 'pm-mvvm'}
         },
         related: {
           data: [{id: 'pm', type: 'node-dpattern'}, 
@@ -343,7 +377,7 @@ export default {
       attributes: {
         'name': 'MVW',
         'year': '2012',
-        'author': 'unknown',
+        'author': 'I. Minar',
         'row': '27',
         'definitions': [
             {
@@ -362,7 +396,46 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'miscellaneous'}
+          data: {type: 'column', id: 'related-advances'}
+        },
+        related: {
+          data: [{id: 'angular', type: 'node-technology'}]
+        }
+      }
+    },
+    {
+      type: 'node-dpattern',
+      'id': 'flux',
+      attributes: {
+        'name': 'Flux',
+        'year': '2014',
+        'author': 'Facebook',
+        'row': '29',
+        'definitions': [
+            {
+              'term': 'Action',
+              'text': 'A simple object with a type and the data describing a change. Actions usually originate from user interactions with the views.'
+            },
+            {
+              'term': 'Dispatcher',
+              'text': 'The central hub for all data flow. It broadcasts each action to the registered stores and keeps updates from cascading.'
+            },
+            {
+              'term': 'Store',
+              'text': 'Holds the application state and business logic for a domain. Stores update themselves in response to actions and notify the views when they change.'
+            },
+            {
+              'term': 'View',
+              'text': 'Renders the state it reads from the stores and sends new actions through the dispatcher in response to user interactions.'
+            }
+        ]
+      },
+      relationships: {
+        column: {
+          data: {type: 'column', id: 'model-view'}
+        },
+        related: {
+          data: [{id: 'react', type: 'node-technology'}]
         }
       }
     }

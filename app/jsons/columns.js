@@ -9,35 +9,35 @@ export default {
     },
     {
       type: 'column',
-      id: 'server-mvc',
+      id: 'model-view',
       attributes: {
         col: '1'
       }
     },
     {
       type: 'column',
-      id: 'am',
+      id: 'server-mvc',
       attributes: {
         col: '2'
       }
     },
     {
       type: 'column',
-      id: 'mvp',
+      id: 'pm-mvvm',
       attributes: {
         col: '3'
       }
     },
     {
       type: 'column',
-      id: 'mvvm',
+      id: 'mvp',
       attributes: {
         col: '4'
       }
     },
     {
       type: 'column',
-      id: 'miscellaneous',
+      id: 'related-advances',
       attributes: {
         col: '5'
       }

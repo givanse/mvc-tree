@@ -15,14 +15,27 @@ export default {
     },
     {
       type: 'node-header',
-      id: '1',
+      id: '7',
       attributes: {
-        title: 'Application Model',
+        title: 'Model-View',
         row: '0'
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'am'}
+          data: {type: 'column', id: 'model-view'}
+        }
+      }
+    },
+    {
+      type: 'node-header',
+      id: '1',
+      attributes: {
+        title: 'Presentation Model / MVVM',
+        row: '0'
+      },
+      relationships: {
+        column: {
+          data: {type: 'column', id: 'pm-mvvm'}
         }
       }
     },
@@ -30,7 +43,7 @@ export default {
       type: 'node-header',
       id: '2',
       attributes: {
-        title: 'MVP',
+        title: 'MVP / Mediator',
         row: '0'
       },
       relationships: {
@@ -41,27 +54,14 @@ export default {
     },
     {
       type: 'node-header',
-      id: '3',
-      attributes: {
-        title: 'MVVM',
-        row: '0'
-      },
-      relationships: {
-        column: {
-          data: {type: 'column', id: 'mvvm'}
-        }
-      }
-    },
-    {
-      type: 'node-header',
       id: '5',
       attributes: {
-        title: 'Miscellaneous',
+        title: 'Related Advances',
         row: '0'
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'miscellaneous'}
+          data: {type: 'column', id: 'related-advances'}
         }
       }
     },

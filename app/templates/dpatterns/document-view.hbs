@@ -1,0 +1,19 @@
+<p>
+  Document-View is a variant of MVC in which the view and the controller are merged into a single component.
+  Microsoft introduced it in 1993 with the
+  {{link-to-blank 'MFC document/view architecture'
+                  'https://learn.microsoft.com/en-us/cpp/mfc/document-view-architecture'}},
+  and earlier application frameworks such as MacApp and ET++ used a similar structure.
+</p>
+
+<p>
+  The document holds the data and keeps every view of it up to date.
+  Each view displays that data and handles the user input.
+  The trade-off is that input handling and display can no longer be swapped independently.
+  Frank Buschmann and his coauthors described the pattern in
+  <b>Pattern-Oriented Software Architecture</b> (1996).
+</p>
+
+<p>
+  <a href="#swing">Swing</a>, <a href="#qt">Qt 4</a>, <a href="#backbone">Backbone</a>, and <a href="#umg">UMG</a> follow the same split between a model and a view that also handles input.
+</p>

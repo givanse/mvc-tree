@@ -39,7 +39,9 @@ function renderHeader(svg, node) {
     x: node.cx,
     y: node.cy
   });
-  appendTspan(text, node.title);
+  node.titleLines.forEach(function(line) {
+    appendTspan(text, line.text, { x: node.cx, dy: line.dy });
+  });
   g.appendChild(text);
   svg.appendChild(g);
 }

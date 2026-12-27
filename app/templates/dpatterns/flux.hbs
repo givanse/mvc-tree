@@ -1,0 +1,21 @@
+<p>
+  Flux is an application architecture created at Facebook to work with <a href="#react">React</a>.
+  Jing Chen presented it at the F8 conference in 2014, and Bill Fisher and Jing Chen described it in
+  {{link-to-blank 'Flux: An Application Architecture for React'
+                  'https://legacy.reactjs.org/blog/2014/05/06/flux.html'}}.
+</p>
+
+<p>
+  Flux was introduced as an alternative to MVC.
+  Facebook found that two-way data binding caused cascading updates, which made it hard to predict what a single user interaction would change.
+  In Flux, data flows in one direction: a view sends an action to the dispatcher, the dispatcher passes it to the stores, and the stores notify the views to re-render.
+  The view handles the user input and the store decides how the action changes the state, so Flux has no separate controller.
+</p>
+
+<p>
+  Flux is a pattern rather than a formal framework.
+  Its ideas influenced later state management libraries such as Redux.
+  The original documentation is archived in the
+  {{link-to-blank 'Flux in-depth overview'
+                  'https://facebookarchive.github.io/flux/docs/in-depth-overview/'}}.
+</p>

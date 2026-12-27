@@ -125,7 +125,9 @@ export default class RootSvg extends Component {
             width={{node.width}}
           ></rect>
           <text class="node_header_title" x={{node.cx}} y={{node.cy}}>
-            <tspan>{{node.title}}</tspan>
+            {{#each node.titleLines as |line|}}
+              <tspan x={{node.cx}} dy={{line.dy}}>{{line.text}}</tspan>
+            {{/each}}
           </text>
         </g>
       {{/each}}

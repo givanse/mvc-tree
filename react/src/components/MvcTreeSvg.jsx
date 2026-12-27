@@ -95,7 +95,11 @@ export default function MvcTreeSvg({ data, overlayChecked }) {
         return (
           <g key={node.id}>
             <rect className="node_header" x={node.x_padded} y={node.y_padded} height={node.height} width={node.width}></rect>
-            <text className="node_header_title" x={node.cx} y={node.cy}><tspan>{node.title}</tspan></text>
+            <text className="node_header_title" x={node.cx} y={node.cy}>
+              {node.titleLines.map(function(line) {
+                return <tspan key={line.text} x={node.cx} dy={line.dy}>{line.text}</tspan>;
+              })}
+            </text>
           </g>
         );
       })}

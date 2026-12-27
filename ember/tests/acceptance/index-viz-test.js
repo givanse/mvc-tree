@@ -8,6 +8,7 @@ const PATTERN_GROUP_IDS = [
   'pac',
   'mvc-kp',
   'am',
+  'document-view',
   'observer',
   'data_binding',
   'mvp',
@@ -16,6 +17,7 @@ const PATTERN_GROUP_IDS = [
   'pm',
   'mvvm',
   'mvw',
+  'flux',
 ];
 
 const TMVE_CHILD_PATH = 'M91 156 v8 h-4 l4 8 l4 -8 h-4';
@@ -29,21 +31,29 @@ module('Acceptance | index viz', function (hooks) {
     assert.dom('#mvc_tree').exists();
     assert.dom('#mvc_tree').hasTagName('svg');
 
-    assert.strictEqual(PATTERN_GROUP_IDS.length, 13);
+    assert.strictEqual(PATTERN_GROUP_IDS.length, 15);
 
     PATTERN_GROUP_IDS.forEach((id) => {
       assert.dom(`.g_${id}`).exists(`pattern group .g_${id}`);
     });
 
+    assert.dom('.g_qt').exists('tech node .g_qt');
     assert.dom('.g_react').exists('tech node .g_react');
     assert.dom('.g_ember-2').exists('tech node .g_ember-2');
+    assert.dom('.g_unity-ui').exists('tech node .g_unity-ui');
+    assert.dom('.g_umg').exists('tech node .g_umg');
+    assert.dom('.g_ui-toolkit').exists('tech node .g_ui-toolkit');
+    assert.dom('#qt .panel-title').includesText('2005 Qt 4');
     assert.dom('#react .panel-title').includesText('2013 React');
     assert.dom('#ember-2 .panel-title').includesText('2015 Ember 2.0');
+    assert.dom('#unity-ui .panel-title').includesText('2014 Unity UI');
+    assert.dom('#umg .panel-title').includesText('2014 UMG');
+    assert.dom('#ui-toolkit .panel-title').includesText('2024 UI Toolkit');
 
     let years = Array.from(document.querySelectorAll('.year_line_txt')).map(
       (el) => el.textContent.trim(),
     );
-    assert.deepEqual(years, ['1980', '1990', '2000', '2010']);
+    assert.deepEqual(years, ['1980', '1990', '2000', '2010', '2020']);
   });
 
   test('click React and Ember 2.0 opens their encyclopedia panels', async function (assert) {
@@ -58,6 +68,21 @@ module('Acceptance | index viz', function (hooks) {
     assert.strictEqual(window.location.hash, '#ember-2');
     assert.dom('#ember-2').exists();
     assert.dom('#ember-2 [itemprop="text"]').includesText('Road to Ember 2.0 RFC');
+
+    await click('svg .g_unity-ui');
+    assert.strictEqual(window.location.hash, '#unity-ui');
+    assert.dom('#unity-ui').exists();
+    assert.dom('#unity-ui [itemprop="text"]').includesText('Unity 4.6');
+
+    await click('svg .g_umg');
+    assert.strictEqual(window.location.hash, '#umg');
+    assert.dom('#umg').exists();
+    assert.dom('#umg [itemprop="text"]').includesText('Unreal Engine 4.5');
+
+    await click('svg .g_ui-toolkit');
+    assert.strictEqual(window.location.hash, '#ui-toolkit');
+    assert.dom('#ui-toolkit').exists();
+    assert.dom('#ui-toolkit [itemprop="text"]').includesText('Unity 6');
   });
 
   test('click .g_tmve sets #tmve and the panel exists', async function (assert) {

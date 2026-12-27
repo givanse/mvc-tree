@@ -3,6 +3,7 @@ import headersFixture from '@jsons/node-headers';
 import techsFixture from '@jsons/node-technologies';
 import patternsFixture from '@jsons/node-dpatterns';
 import { computeNodeGeometry } from '@svg-layout/grid-node';
+import { headerTitleLines } from '@svg-layout/header-title';
 import { DEFAULT_SVG_ENV, calcViewBox } from '@svg-layout/environment';
 
 export const ROW_DIVIDERS = [
@@ -10,6 +11,7 @@ export const ROW_DIVIDERS = [
   { year: 1990, row: 6 },
   { year: 2000, row: 15 },
   { year: 2010, row: 25 },
+  { year: 2020, row: 32 },
 ];
 
 export function createSvgEnv(options) {
@@ -102,7 +104,9 @@ export function loadTreeData(options) {
   });
 
   let headers = records(headersFixture).map((record) => {
-    return hydrate(record, 'header', columns, svgenv);
+    let header = hydrate(record, 'header', columns, svgenv);
+    header.titleLines = headerTitleLines(header.title);
+    return header;
   });
 
   let byId = {};

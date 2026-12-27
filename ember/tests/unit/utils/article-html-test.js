@@ -30,5 +30,17 @@ module('Unit | utils/article-html', function () {
     let react = articleHtmlFor({ id: 'react', kind: 'technology' });
     assert.true(react.includes('open sourced by Facebook in 2013'));
     assert.true(react.includes('virtual DOM'));
+
+    let unityUi = articleHtmlFor({ id: 'unity-ui', kind: 'technology' });
+    assert.true(unityUi.includes('Unity 4.6'));
+    assert.true(unityUi.includes('href="#mvp"'));
+
+    let uiToolkit = articleHtmlFor({ id: 'ui-toolkit', kind: 'technology' });
+    assert.true(uiToolkit.includes('Unity 6'));
+    assert.true(uiToolkit.includes('href="#mvvm"'));
+
+    let umg = articleHtmlFor({ id: 'umg', kind: 'technology' });
+    assert.true(umg.includes('Unreal Engine 4.5'));
+    assert.true(umg.includes('href="#document-view"'));
   });
 });

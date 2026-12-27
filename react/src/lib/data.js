@@ -3,6 +3,7 @@ import headersFixture from '@jsons/node-headers';
 import techsFixture from '@jsons/node-technologies';
 import patternsFixture from '@jsons/node-dpatterns';
 import { computeNodeGeometry } from '@svg-layout/grid-node';
+import { headerTitleLines } from '@svg-layout/header-title';
 import { createSvgEnv, ROW_DIVIDERS } from './svg-env.js';
 
 function records(fixture) {
@@ -76,7 +77,9 @@ export function loadTreeData(options) {
   });
 
   var headers = records(headersFixture).map(function(record) {
-    return hydrate(record, 'header', columns, svgenv);
+    var header = hydrate(record, 'header', columns, svgenv);
+    header.titleLines = headerTitleLines(header.title);
+    return header;
   });
 
   var byId = {};

@@ -33,6 +33,17 @@ describe('hbsToHtml', function() {
     );
     expect(react).toContain('open sourced by Facebook in 2013');
     expect(react).toContain('virtual DOM');
+
+    var unityUi = articles.articleHtmlFor({ id: 'unity-ui', kind: 'technology' });
+    var uiToolkit = articles.articleHtmlFor({ id: 'ui-toolkit', kind: 'technology' });
+    expect(unityUi).toContain('Unity 4.6');
+    expect(unityUi).toContain('href="#mvp"');
+    expect(uiToolkit).toContain('Unity 6');
+    expect(uiToolkit).toContain('href="#mvvm"');
+
+    var umg = articles.articleHtmlFor({ id: 'umg', kind: 'technology' });
+    expect(umg).toContain('Unreal Engine 4.5');
+    expect(umg).toContain('href="#document-view"');
   });
 
   it('converts double-quoted helper text', function() {

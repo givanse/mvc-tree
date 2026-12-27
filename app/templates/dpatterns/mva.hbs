@@ -1,10 +1,25 @@
 <p>
-  It is not certain which are differences between this pattern and
-  <a href="#mvp">MVP</a>.
+  The pattern arranges model, adapter (mediating controller) and view linearly without any connections whatsoever directly between model and view.
 </p>
 
 <p>
-  The pattern arranges model, adapter (mediating controller) and view linearly without any connections whatsoever directly between model and view.
+  Like <a href="#mvp">MVP</a>, MVA places an object between the model and the view to handle user input.
+  The difference is how the view gets its data.
+  In the original MVP from Taligent and <a href="#dolphin">Dolphin</a>, the view observes the model and updates itself when the model changes.
+  In MVA, all communication between the model and the view goes through the adapter, so the view knows nothing about the model.
+</p>
+
+<p>
+  Martin Fowler ran into the same ambiguity and in 2006
+  {{link-to-blank 'split his MVP description'
+                  'https://martinfowler.com/eaaDev/ModelViewPresenter.html'}}
+  into two patterns.
+  In {{link-to-blank 'Supervising Controller'
+                  'https://martinfowler.com/eaaDev/SupervisingPresenter.html'}},
+  the view maps simple data from the model and the presenter handles the more complex cases.
+  In {{link-to-blank 'Passive View'
+                  'https://martinfowler.com/eaaDev/PassiveScreen.html'}},
+  the presenter does all the updating and the view has no access to the model, which is essentially the MVA arrangement.
 </p>
 
 <p>

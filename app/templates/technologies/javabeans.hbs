@@ -1,0 +1,16 @@
+<p>
+  JavaBeans is a component model from Sun Microsystems, specified in 1996 and shipped with JDK 1.1.
+  It was designed so visual builder tools could inspect and connect reusable components.
+  See the {{link-to-blank 'JavaBeans specification' 'https://www.oracle.com/java/technologies/javase/javabeans-spec.html'}}.
+</p>
+
+<p>
+  A bean exposes its properties through getter and setter methods.
+  A bound property notifies listeners whenever its value changes, which applies the <a href="#observer">Observer Pattern</a> to individual properties and provides the mechanism that <a href="#data_binding">Data Binding</a> relies on.
+</p>
+
+<p>
+  <a href="#swing">Swing</a> follows the JavaBeans conventions, and its models use the JavaBeans event model to notify views of changes.
+  <a href="#model2">Model 2</a> uses beans as the model, and JSP pages read and write their properties.
+  <a href="#struts">Struts</a> and <a href="#jsf">JSF</a> later reused the same getter and setter convention to map form fields onto objects.
+</p>

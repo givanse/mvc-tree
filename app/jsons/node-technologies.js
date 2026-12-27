@@ -11,7 +11,7 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'miscellaneous'}
+          data: {type: 'column', id: 'related-advances'}
         }
       }
     },
@@ -26,7 +26,7 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'miscellaneous'}
+          data: {type: 'column', id: 'related-advances'}
         }
       }
     },
@@ -41,7 +41,7 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'miscellaneous'}
+          data: {type: 'column', id: 'related-advances'}
         }
       }
     },
@@ -75,7 +75,7 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'miscellaneous'}
+          data: {type: 'column', id: 'related-advances'}
         }
       }
     },
@@ -105,7 +105,22 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'miscellaneous'}
+          data: {type: 'column', id: 'related-advances'}
+        }
+      }
+    },
+    {
+      type: 'node-technology',
+      id: 'javabeans',
+      attributes: {
+        name: 'JavaBeans',
+        year: '1996',
+        row: 13,
+        classNames: ['tech_hist']
+      },
+      relationships: {
+        column: {
+          data: {type: 'column', id: 'related-advances'}
         }
       }
     },
@@ -120,7 +135,10 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'classic-mvc'}
+          data: {type: 'column', id: 'model-view'}
+        },
+        related: {
+          data: [{'id': 'javabeans', 'type': 'node-technology'}]
         }
       }
     },
@@ -150,7 +168,7 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'miscellaneous'}
+          data: {type: 'column', id: 'related-advances'}
         }
       }
     },
@@ -216,6 +234,21 @@ export default {
     },
     {
       type: 'node-technology',
+      id: 'qt',
+      attributes: {
+        name: 'Qt 4',
+        year: '2005',
+        row: 20,
+        classNames: ['tech_sig']
+      },
+      relationships: {
+        column: {
+          data: {type: 'column', id: 'model-view'}
+        }
+      }
+    },
+    {
+      type: 'node-technology',
       id: 'zend',
       attributes: {
         name: 'Zend',
@@ -231,6 +264,21 @@ export default {
     },
     {
       type: 'node-technology',
+      id: 'wpf',
+      attributes: {
+        name: 'WPF',
+        year: '2006',
+        row: 21,
+        classNames: ['tech_ms']
+      },
+      relationships: {
+        column: {
+          data: {type: 'column', id: 'pm-mvvm'}
+        }
+      }
+    },
+    {
+      type: 'node-technology',
       id: 'silverlight',
       attributes: {
         name: 'Silverlight',
@@ -240,7 +288,7 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'mvvm'}
+          data: {type: 'column', id: 'pm-mvvm'}
         }
       }
     },
@@ -288,7 +336,7 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'mvvm'}
+          data: {type: 'column', id: 'pm-mvvm'}
         }
       }
     },
@@ -303,7 +351,7 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'mvp'}
+          data: {type: 'column', id: 'model-view'}
         }
       }
     },
@@ -318,7 +366,7 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'mvvm'}
+          data: {type: 'column', id: 'pm-mvvm'}
         }
       }
     },
@@ -333,7 +381,7 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'mvvm'}
+          data: {type: 'column', id: 'pm-mvvm'}
         },
         related: {
           data: [{'id': 'ember-2', 'type': 'node-technology'}]
@@ -351,7 +399,7 @@ export default {
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'miscellaneous'}
+          data: {type: 'column', id: 'related-advances'}
         },
         related: {
           data: [{'id': 'mvw', 'type': 'node-dpattern'}]
@@ -364,12 +412,69 @@ export default {
       attributes: {
         name: 'Ember 2.0',
         year: '2015',
-        row: 29,
+        row: 31,
         classNames: ['tech_js']
       },
       relationships: {
         column: {
-          data: {type: 'column', id: 'mvvm'}
+          data: {type: 'column', id: 'pm-mvvm'}
+        }
+      }
+    },
+    {
+      type: 'node-technology',
+      id: 'umg',
+      attributes: {
+        name: 'UMG',
+        year: '2014',
+        row: 30,
+        classNames: ['tech_sig']
+      },
+      relationships: {
+        column: {
+          data: {type: 'column', id: 'model-view'}
+        },
+        related: {
+          data: [{'id': 'document-view', 'type': 'node-dpattern'}]
+        }
+      }
+    },
+    {
+      type: 'node-technology',
+      id: 'unity-ui',
+      attributes: {
+        name: 'Unity UI',
+        year: '2014',
+        row: 29,
+        classNames: ['tech_sig']
+      },
+      relationships: {
+        column: {
+          data: {type: 'column', id: 'mvp'}
+        },
+        related: {
+          data: [{'id': 'mvp', 'type': 'node-dpattern'},
+                 {'id': 'mva', 'type': 'node-dpattern'},
+                 {'id': 'ui-toolkit', 'type': 'node-technology'}]
+        }
+      }
+    },
+    {
+      type: 'node-technology',
+      id: 'ui-toolkit',
+      attributes: {
+        name: 'UI Toolkit',
+        year: '2024',
+        row: 32,
+        classNames: ['tech_sig']
+      },
+      relationships: {
+        column: {
+          data: {type: 'column', id: 'pm-mvvm'}
+        },
+        related: {
+          data: [{'id': 'mvvm', 'type': 'node-dpattern'},
+                 {'id': 'data_binding', 'type': 'node-dpattern'}]
         }
       }
     }

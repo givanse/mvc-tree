@@ -44,7 +44,7 @@ describe('Stage 0/1 path snapshots', function() {
     var ember = data.byId.ember;
 
     expect(generateBindingPath(data.svgenv, ember, data.byId['ember-2'])).toBe(
-      'M' + (ember.x_padded + ember.width) + ' 2173 h12 v41 v164 v41 h-12'
+      'M' + (ember.x_padded + ember.width) + ' 2173 h12 v41 v328 v41 h-12'
     );
   });
 
@@ -80,15 +80,15 @@ describe('Stage 0/1 path snapshots', function() {
     );
   });
 
-  it('keeps 13 pattern groups and places React 2013 and Ember 2.0 2015', function() {
+  it('keeps 15 pattern groups and places React 2013 and Ember 2.0 2015', function() {
     var data = loadTreeData({ showGrid: false });
     var react = data.byId.react;
     var ember2 = data.byId['ember-2'];
     var ember = data.byId.ember;
 
-    expect(data.dpatterns).toHaveLength(13);
-    expect(data.technologies).toHaveLength(24);
-    expect(data.svgenv.maxRows).toBe(31);
+    expect(data.dpatterns).toHaveLength(15);
+    expect(data.technologies).toHaveLength(30);
+    expect(data.svgenv.maxRows).toBe(33);
 
     expect(react.name).toBe('React');
     expect(react.year).toBe('2013');
@@ -99,12 +99,103 @@ describe('Stage 0/1 path snapshots', function() {
 
     expect(ember2.name).toBe('Ember 2.0');
     expect(ember2.year).toBe('2015');
-    expect(ember2.row).toBe(29);
-    expect(ember2.col).toBe(4);
+    expect(ember2.row).toBe(31);
+    expect(ember2.col).toBe(3);
     expect(ember2.kind).toBe('technology');
     expect(ember2.classNames).toContain('tech_js');
 
     expect(ember.relatedIds).toContain('ember-2');
     expect(react.relatedIds).toContain('mvw');
+    expect(data.byId.mvw.relatedIds).toContain('angular');
+
+    var flux = data.byId.flux;
+    expect(flux.name).toBe('Flux');
+    expect(flux.year).toBe('2014');
+    expect(flux.row).toBe(29);
+    expect(flux.col).toBe(data.byId.qt.col);
+    expect(flux.relatedIds).toContain('react');
+
+    var unityUi = data.byId['unity-ui'];
+    expect(unityUi.name).toBe('Unity UI');
+    expect(unityUi.year).toBe('2014');
+    expect(unityUi.row).toBe(29);
+    expect(unityUi.col).toBe(data.byId.mvp.col);
+    expect(unityUi.kind).toBe('technology');
+    expect(unityUi.classNames).toContain('tech_sig');
+    expect(unityUi.relatedIds).toContain('mvp');
+    expect(unityUi.relatedIds).toContain('mva');
+    expect(unityUi.relatedIds).toContain('ui-toolkit');
+
+    var uiToolkit = data.byId['ui-toolkit'];
+    expect(uiToolkit.name).toBe('UI Toolkit');
+    expect(uiToolkit.year).toBe('2024');
+    expect(uiToolkit.row).toBe(32);
+    expect(uiToolkit.col).toBe(data.byId.mvvm.col);
+    expect(uiToolkit.kind).toBe('technology');
+    expect(uiToolkit.classNames).toContain('tech_sig');
+    expect(uiToolkit.relatedIds).toContain('mvvm');
+    expect(uiToolkit.relatedIds).toContain('data_binding');
+
+    var umg = data.byId.umg;
+    expect(umg.name).toBe('UMG');
+    expect(umg.year).toBe('2014');
+    expect(umg.row).toBe(30);
+    expect(umg.col).toBe(data.byId.qt.col);
+    expect(umg.kind).toBe('technology');
+    expect(umg.classNames).toContain('tech_sig');
+    expect(umg.relatedIds).toContain('document-view');
+  });
+
+  it('merges Application Model and MVVM and places WPF and Backbone', function() {
+    var data = loadTreeData({ showGrid: false });
+    var merged = data.headers.filter(function(header) {
+      return header.title === 'Presentation Model / MVVM';
+    })[0];
+
+    expect(data.headers).toHaveLength(6);
+    expect(data.svgenv.maxCols).toBe(6);
+    expect(merged.titleLines.map(function(line) {
+      return line.text;
+    })).toEqual(['Presentation Model', '/ MVVM']);
+
+    ['am', 'pm', 'mvvm', 'wpf', 'silverlight', 'angular', 'knockout', 'ember', 'ember-2', 'ui-toolkit'].forEach(function(id) {
+      expect(data.byId[id].col, id).toBe(merged.col);
+    });
+    expect(data.byId.wpf.year).toBe('2006');
+  });
+
+  it('places Qt 2005 and Flux in the Model-View column', function() {
+    var data = loadTreeData({ showGrid: false });
+    var header = data.headers.filter(function(item) {
+      return item.title === 'Model-View';
+    })[0];
+    var qt = data.byId.qt;
+
+    expect(header.col).toBe(1);
+    expect(qt.name).toBe('Qt 4');
+    expect(qt.year).toBe('2005');
+    expect(qt.row).toBe(20);
+    expect(qt.col).toBe(header.col);
+    expect(qt.kind).toBe('technology');
+    expect(qt.classNames).toContain('tech_sig');
+    expect(data.byId['document-view'].col).toBe(header.col);
+    expect(data.byId.swing.col).toBe(header.col);
+    expect(data.byId.backbone.col).toBe(header.col);
+    expect(data.byId.flux.col).toBe(header.col);
+    expect(data.byId.umg.col).toBe(header.col);
+  });
+
+  it('places JavaBeans 1996 in Related Advances and links its related nodes', function() {
+    var data = loadTreeData({ showGrid: false });
+    var javabeans = data.byId.javabeans;
+
+    expect(javabeans.name).toBe('JavaBeans');
+    expect(javabeans.year).toBe('1996');
+    expect(javabeans.row).toBe(13);
+    expect(javabeans.col).toBe(data.byId.observer.col);
+
+    ['observer', 'data_binding', 'swing', 'model2'].forEach(function(id) {
+      expect(data.byId[id].relatedIds, id).toContain('javabeans');
+    });
   });
 });

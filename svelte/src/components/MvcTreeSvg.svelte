@@ -74,7 +74,7 @@
   {#each data.headers as node (node.id)}
     <g>
       <rect class="node_header" x={node.x_padded} y={node.y_padded} height={node.height} width={node.width}></rect>
-      <text class="node_header_title" x={node.cx} y={node.cy}><tspan>{node.title}</tspan></text>
+      <text class="node_header_title" x={node.cx} y={node.cy}>{#each node.titleLines as line (line.text)}<tspan x={node.cx} dy={line.dy}>{line.text}</tspan>{/each}</text>
     </g>
   {/each}
 

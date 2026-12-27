@@ -6,6 +6,7 @@ var PATTERN_GROUP_IDS = [
   'pac',
   'mvc-kp',
   'am',
+  'document-view',
   'observer',
   'data_binding',
   'mvp',
@@ -13,7 +14,8 @@ var PATTERN_GROUP_IDS = [
   'mva',
   'pm',
   'mvvm',
-  'mvw'
+  'mvw',
+  'flux'
 ];
 
 var TMVE_CHILD_PATH = 'M91 156 v8 h-4 l4 8 l4 -8 h-4';
@@ -32,10 +34,15 @@ test('svg tree, pattern groups, and year lines', async function({ page }) {
     await expect(page.locator('.g_' + id), 'pattern group .g_' + id).toHaveCount(1);
   }
 
+  await expect(page.locator('.g_qt'), 'tech node .g_qt').toHaveCount(1);
   await expect(page.locator('.year_line_txt').filter({ hasText: '1980' })).toHaveCount(1);
   await expect(page.locator('.year_line_txt').filter({ hasText: '1990' })).toHaveCount(1);
   await expect(page.locator('.year_line_txt').filter({ hasText: '2000' })).toHaveCount(1);
   await expect(page.locator('.year_line_txt').filter({ hasText: '2010' })).toHaveCount(1);
+  await expect(page.locator('.g_unity-ui'), 'tech node .g_unity-ui').toHaveCount(1);
+  await expect(page.locator('.g_umg'), 'tech node .g_umg').toHaveCount(1);
+  await expect(page.locator('.g_ui-toolkit'), 'tech node .g_ui-toolkit').toHaveCount(1);
+  await expect(page.locator('.year_line_txt').filter({ hasText: '2020' })).toHaveCount(1);
 });
 
 test('click .g_tmve sets #tmve and the panel exists', async function({ page }) {
