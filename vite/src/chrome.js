@@ -43,21 +43,3 @@ export function renderNavbar(container, options) {
     });
   }
 }
-
-export function renderDrawer(container) {
-  container.innerHTML =
-    '<section class="tabbed_drawer is-drawer-shown" itemscope itemtype="http://schema.org/SiteNavigationElement">' +
-      '<div class="td_tab">' +
-        '<span class="glyphicon glyphicon-option-vertical" aria-hidden="true"></span>' +
-      '</div>' +
-      '<div class="td_drawer">' +
-        '<div class="container_view master_overlay_checkbox" id="overlays"></div>' +
-      '</div>' +
-    '</section>';
-
-  var section = container.querySelector('.tabbed_drawer');
-  var tab = container.querySelector('.td_tab');
-  tab.addEventListener('click', function() {
-    section.classList.toggle('is-drawer-shown');
-  });
-}

@@ -1,6 +1,5 @@
 import Component from '@glimmer/component';
 import { on } from '@ember/modifier';
-import { service } from '@ember/service';
 import { buildGridLines, buildYearLine } from '@svg-layout/lines';
 import {
   generatePathToChild,
@@ -8,8 +7,6 @@ import {
 } from '@svg-layout/path-factory';
 
 export default class RootSvg extends Component {
-  @service overlays;
-
   get svgenv() {
     return this.args.data.svgenv;
   }
@@ -52,7 +49,7 @@ export default class RootSvg extends Component {
 
     this.args.data.gridNodes.forEach((node) => {
       (node.related || []).forEach((related) => {
-        let overlayClasses =
+        let classNames =
           related.classNames && related.classNames.length
             ? related.classNames.filter(Boolean)
             : [];
@@ -60,8 +57,7 @@ export default class RootSvg extends Component {
         if (d) {
           paths.push({
             path: d,
-            classNames: ('line line-dashed ' + overlayClasses.join(' ')).trim(),
-            overlayClasses,
+            classNames: ('line line-dashed ' + classNames.join(' ')).trim(),
           });
         }
       });
@@ -69,16 +65,6 @@ export default class RootSvg extends Component {
 
     return paths;
   }
-
-  isTechHidden = (classNameTech) => {
-    return !this.overlays.isVisible(classNameTech);
-  };
-
-  isBoundPathHidden = (overlayClasses) => {
-    return (overlayClasses || []).some(
-      (name) => name.indexOf('tech_') === 0 && !this.overlays.isVisible(name),
-    );
-  };
 
   onTreeClick = (event) => {
     let group = event.target.closest && event.target.closest('g[data-node-id]');
@@ -139,7 +125,7 @@ export default class RootSvg extends Component {
       {{#each this.pathsBoundNodes as |pathObj|}}
         <path
           d={{pathObj.path}}
-          class="{{pathObj.classNames}}{{if (this.isBoundPathHidden pathObj.overlayClasses) ' hidden'}}"
+          class={{pathObj.classNames}}
         ></path>
       {{/each}}
 
@@ -166,7 +152,7 @@ export default class RootSvg extends Component {
       {{#each @data.technologies as |node|}}
         {{#each node.classNames as |classNameTech|}}
           <g
-            class="g_{{node.id}} {{classNameTech}}{{if (this.isTechHidden classNameTech) ' hidden'}}"
+            class="g_{{node.id}} {{classNameTech}}"
             data-node-id={{node.id}}
           >
             <ellipse
