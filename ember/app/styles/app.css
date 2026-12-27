@@ -65,44 +65,6 @@ a sup {
   stroke: #dbdbdb;
 }
 
-.td_drawer .container_view {
-  width: 8rem;
-  text-align: center;
-  line-height: 1.8rem;
-  padding-top: 0.6rem;
-}
-
-@media (max-height: 640px) {
-  .td_drawer .container_view {
-    width: 15rem;
-  }
-}
-
-.overlay_checkbox {
-  display: inline-block;
-  background-color: #fff;
-  border: 4px double #337ab7;
-  cursor: pointer;
-  margin: 0 4px;
-  padding: 2px;
-  text-align: center;
-  width: 7rem;
-  overflow: hidden;
-}
-
-.overlay_checkbox:hover,
-.overlay_checkbox.checked {
-  border-style: solid;
-}
-
-.overlay_checkbox:hover {
-  border-color: #663c4d;
-}
-
-.overlay_checkbox.checked:hover {
-  border-color: #337ab7;
-}
-
 .tech_sig {
   fill: #dcb1d9;
 }
@@ -180,48 +142,6 @@ a sup {
   }
 }
 
-.tabbed_drawer {
-  position: fixed;
-  top: 85px;
-  z-index: 10;
-  right: 0;
-}
-
-.td_tab {
-  text-align: center;
-  border: 1px solid #000;
-  border-width: 1px 0 1px 1px;
-  border-radius: 4px 0 0 4px;
-  border-right-color: #e3e3e3;
-  float: left;
-  background-color: #d9edf7;
-  cursor: pointer;
-  position: relative;
-  top: 1rem;
-  z-index: 9;
-  font-size: 1.3rem;
-  padding: 1rem 0;
-}
-
-.td_drawer {
-  border: 1px solid #000;
-  border-width: 1px 0 1px 1px;
-  border-radius: 4px 0 0 4px;
-  margin-left: -1px;
-  position: relative;
-  z-index: 8;
-  float: left;
-  background-color: #d9edf7;
-  min-height: 200px;
-  padding: 0.3rem;
-  overflow: hidden;
-  width: 0;
-}
-
-.is-drawer-shown .td_drawer {
-  width: inherit;
-}
-
 .arrowHead {
   fill: #663c4d;
   stroke: #663c4d;
@@ -258,9 +178,9 @@ a sup {
 }
 
 /*
-  Binding paths also carry tech_* overlay classes so checkboxes can
-  hide them. Those classes set fill for node shapes; on a <path> that
-  fill paints the interior and the dash disappears (issue #9).
+  Binding paths also carry tech_* category classes. Those classes set
+  fill for node shapes; on a <path> that fill paints the interior and
+  the dash disappears (issue #9).
 */
 #mvc_tree path.line.line-dashed {
   fill: none;

@@ -114,29 +114,26 @@ module('Acceptance | index viz', function (hooks) {
     assert.dom('#mvp .compare_to').includesText('View Model');
   });
 
-  test('Java overlay hides .tech_java', async function (assert) {
+  test('category classes stay on nodes and the overlay drawer is gone', async function (assert) {
     await visit('/');
 
     let javaNodes = document.querySelectorAll('#mvc_tree .tech_java');
     assert.ok(javaNodes.length > 0, 'java nodes exist');
     assert.ok(
-      Array.from(javaNodes).every((node) => node.classList.contains('hidden')),
-      'java nodes start hidden',
+      document.querySelectorAll('#mvc_tree .tech_js').length > 0,
+      'js nodes exist',
+    );
+    assert.ok(
+      document.querySelectorAll('#mvc_tree .tech_hist').length > 0,
+      'historical nodes exist',
+    );
+    assert.ok(
+      Array.from(javaNodes).every((node) => !node.classList.contains('hidden')),
+      'java nodes are visible',
     );
 
-    await click('.overlay_checkbox[data-overlay="tech_java"]');
-    assert.ok(
-      Array.from(javaNodes).every(
-        (node) => !node.classList.contains('hidden'),
-      ),
-      'java nodes visible after check',
-    );
-
-    await click('.overlay_checkbox[data-overlay="tech_java"]');
-    assert.ok(
-      Array.from(javaNodes).every((node) => node.classList.contains('hidden')),
-      'java nodes hidden again',
-    );
+    assert.dom('.tabbed_drawer').doesNotExist();
+    assert.dom('.overlay_checkbox').doesNotExist();
   });
 
   test('path d attrs include Stage 0/1 TMVE snapshot and a dashed binding path', async function (assert) {
@@ -148,7 +145,7 @@ module('Acceptance | index viz', function (hooks) {
     assert.dom('#mvc_tree path.line-dashed').exists();
   });
 
-  test('dashed tech_js binding path stays dashed and follows the JS overlay', async function (assert) {
+  test('dashed tech_js binding path stays dashed', async function (assert) {
     await visit('/');
 
     assert
@@ -169,28 +166,7 @@ module('Acceptance | index viz', function (hooks) {
     );
     assert
       .dom('#mvc_tree path.line-dashed.tech_js')
-      .doesNotHaveClass('hidden', 'JS overlay on: binding path visible');
-
-    await click('.overlay_checkbox[data-overlay="tech_js"]');
-    assert
-      .dom('#mvc_tree path.line-dashed.tech_js')
-      .hasClass('hidden', 'JS overlay off: binding path hidden');
-
-    await click('.overlay_checkbox[data-overlay="tech_js"]');
-    assert
-      .dom('#mvc_tree path.line-dashed.tech_js')
-      .doesNotHaveClass('hidden', 'JS overlay on again: binding path visible');
-
-    dashedJs = document.querySelector('#mvc_tree path.line-dashed.tech_js');
-    computed = getComputedStyle(dashedJs);
-    assert.ok(
-      computed.fill === 'none' || computed.fill === 'rgba(0, 0, 0, 0)',
-      'fill stays none after overlay toggle',
-    );
-    assert.ok(
-      computed.strokeDasharray && computed.strokeDasharray !== 'none',
-      'dash array stays after overlay toggle',
-    );
+      .doesNotHaveClass('hidden', 'binding path visible');
   });
 
   test('pages have no Universal Analytics', async function (assert) {

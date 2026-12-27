@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { buildGridLines, buildYearLine } from '@svg-layout/lines';
 import { generatePathToChild, generateBindingPath } from '@svg-layout/path-factory';
-import { isOverlayHidden } from '../lib/overlays.js';
 
 function buildLayout(data) {
   var svgenv = data.svgenv;
@@ -63,7 +62,7 @@ function onTreeClick(event) {
   }
 }
 
-export default function MvcTreeSvg({ data, overlayChecked }) {
+export default function MvcTreeSvg({ data }) {
   const svgenv = data.svgenv;
   const layout = useMemo(function() {
     return buildLayout(data);
@@ -113,7 +112,7 @@ export default function MvcTreeSvg({ data, overlayChecked }) {
           <path
             key={index}
             d={binding.path}
-            className={joinClasses(['line line-dashed'].concat(binding.classNames, isOverlayHidden(binding.classNames, overlayChecked) ? 'hidden' : ''))}
+            className={joinClasses(['line line-dashed'].concat(binding.classNames))}
           ></path>
         );
       })}
@@ -131,7 +130,7 @@ export default function MvcTreeSvg({ data, overlayChecked }) {
         return (
           <g
             key={group.node.id + ' ' + group.classNameTech}
-            className={joinClasses(['g_' + group.node.id, group.classNameTech, isOverlayHidden([group.classNameTech], overlayChecked) ? 'hidden' : ''])}
+            className={joinClasses(['g_' + group.node.id, group.classNameTech])}
             data-node-id={group.node.id}
           >
             <ellipse className="node_tech" cx={group.node.cx} cy={group.node.cy} rx={group.node.rx} ry={group.node.ry}></ellipse>

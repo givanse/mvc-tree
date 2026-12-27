@@ -1,9 +1,8 @@
 <script>
   import { buildGridLines, buildYearLine } from '@svg-layout/lines';
   import { generatePathToChild, generateBindingPath } from '@svg-layout/path-factory';
-  import { isOverlayHidden } from '../lib/overlays.js';
 
-  let { data, overlayChecked } = $props();
+  let { data } = $props();
 
   let svgenv = $derived(data.svgenv);
   let gridLines = $derived(svgenv.showGrid ? buildGridLines(svgenv) : []);
@@ -85,7 +84,7 @@
   {#each bindingPaths as binding}
     <path
       d={binding.path}
-      class={['line line-dashed', ...binding.classNames, { hidden: isOverlayHidden(binding.classNames, overlayChecked) }]}
+      class={['line line-dashed', ...binding.classNames]}
     ></path>
   {/each}
 
@@ -98,7 +97,7 @@
 
   {#each technologyGroups as group}
     <g
-      class={['g_' + group.node.id, group.classNameTech, { hidden: isOverlayHidden([group.classNameTech], overlayChecked) }]}
+      class={['g_' + group.node.id, group.classNameTech]}
       data-node-id={group.node.id}
     >
       <ellipse class="node_tech" cx={group.node.cx} cy={group.node.cy} rx={group.node.rx} ry={group.node.ry}></ellipse>

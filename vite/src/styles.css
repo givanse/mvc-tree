@@ -66,44 +66,6 @@ a sup {
   stroke: #dbdbdb;
 }
 
-.td_drawer .container_view {
-  width: 8rem;
-  text-align: center;
-  line-height: 1.8rem;
-  padding-top: 0.6rem;
-}
-
-@media (max-height: 640px) {
-  .td_drawer .container_view {
-    width: 15rem;
-  }
-}
-
-.overlay_checkbox {
-  display: inline-block;
-  background-color: #fff;
-  border: 4px double #337AB7;
-  cursor: pointer;
-  margin: 0 4px;
-  padding: 2px;
-  text-align: center;
-  width: 7rem;
-  overflow: hidden;
-}
-
-.overlay_checkbox:hover,
-.overlay_checkbox.checked {
-  border-style: solid;
-}
-
-.overlay_checkbox:hover{
-  border-color: #663C4D;
-}
-
-.overlay_checkbox.checked:hover {
-  border-color: #337AB7;
-}
-
 .tech_sig {
   fill: #DCB1D9;
 }
@@ -175,52 +137,6 @@ a sup {
   }
 }
 
-/* Tabbed Drawer start */
-
-.tabbed_drawer {
-  position: fixed;
-  top: 85px;
-  z-index: 10;
-  right: 0px;
-}
-
-.td_tab {
-  text-align: center;
-  border: 1px solid #000;
-  border-width: 1px 0px 1px 1px;
-  border-radius: 4px 0px 0px 4px;
-  border-right-color: #e3e3e3;
-  float: left;
-  background-color: #D9EDF7;
-  cursor: pointer;
-  position: relative;
-  top: 1rem;
-  z-index: 9;
-  font-size: 1.3rem;
-  padding: 1rem 0;
-}
-
-.td_drawer {
-  border: 1px solid #000;
-  border-width: 1px 0 1px 1px;
-  border-radius: 4px 0 0 4px;
-  margin-left: -1px;
-  position: relative;
-  z-index: 8;
-  float: left;
-  background-color: #D9EDF7;
-  min-height: 200px;
-  padding: 0.3rem;
-  overflow: hidden;
-  width: 0px;
-}
-
-.is-drawer-shown .td_drawer {
-  width: inherit;
-}
-
-/* Tabbed Drawer end*/
-
 /* svg paths start */
 
 .arrowHead {
@@ -256,9 +172,9 @@ a sup {
 }
 
 /*
-  Binding paths also carry tech_* overlay classes so checkboxes can
-  hide them. Those classes set fill for node shapes; on a <path> that
-  fill paints the interior and the dash disappears (issue #9).
+  Binding paths also carry tech_* category classes. Those classes set
+  fill for node shapes; on a <path> that fill paints the interior and
+  the dash disappears (issue #9).
 */
 #mvc_tree path.line.line-dashed {
   fill: none;

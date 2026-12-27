@@ -116,36 +116,23 @@ test('hash deep-link opens MVP and compare-to MVVM', async function({ page }) {
   await expect(compare).toContainText('View Model');
 });
 
-test('Java overlay hides .tech_java', async function({ page }) {
+test('category classes stay on nodes and the overlay drawer is gone', async function({ page }) {
   await page.goto('/');
 
   var javaNodes = page.locator('#mvc_tree .tech_java');
   await expect(javaNodes).not.toHaveCount(0);
+  await expect(page.locator('#mvc_tree .tech_js')).not.toHaveCount(0);
+  await expect(page.locator('#mvc_tree .tech_hist')).not.toHaveCount(0);
 
-  var hiddenOnLoad = await javaNodes.evaluateAll(function(nodes) {
-    return nodes.every(function(node) {
+  var hidden = await javaNodes.evaluateAll(function(nodes) {
+    return nodes.some(function(node) {
       return node.classList.contains('hidden');
     });
   });
-  expect(hiddenOnLoad).toBe(true);
+  expect(hidden).toBe(false);
 
-  await page.locator('.overlay_checkbox[data-overlay="tech_java"]').click();
-
-  var visibleAfterCheck = await javaNodes.evaluateAll(function(nodes) {
-    return nodes.every(function(node) {
-      return !node.classList.contains('hidden');
-    });
-  });
-  expect(visibleAfterCheck).toBe(true);
-
-  await page.locator('.overlay_checkbox[data-overlay="tech_java"]').click();
-
-  var hiddenAgain = await javaNodes.evaluateAll(function(nodes) {
-    return nodes.every(function(node) {
-      return node.classList.contains('hidden');
-    });
-  });
-  expect(hiddenAgain).toBe(true);
+  await expect(page.locator('.tabbed_drawer')).toHaveCount(0);
+  await expect(page.locator('.overlay_checkbox')).toHaveCount(0);
 });
 
 test('path d attrs include Stage 0/1 TMVE snapshot and a dashed binding path', async function({ page }) {
@@ -155,7 +142,7 @@ test('path d attrs include Stage 0/1 TMVE snapshot and a dashed binding path', a
   await expect(page.locator('#mvc_tree path.line-dashed')).not.toHaveCount(0);
 });
 
-test('dashed tech_js binding path stays dashed and follows the JS overlay', async function({ page }) {
+test('dashed tech_js binding path stays dashed', async function({ page }) {
   await page.goto('/');
 
   var dashedJs = page.locator('#mvc_tree path.line-dashed.tech_js');
@@ -176,26 +163,6 @@ test('dashed tech_js binding path stays dashed and follows the JS overlay', asyn
   expect(await dashedJs.first().evaluate(function(el) {
     return el.classList.contains('hidden');
   })).toBe(false);
-
-  await page.locator('.overlay_checkbox[data-overlay="tech_js"]').click();
-  expect(await dashedJs.first().evaluate(function(el) {
-    return el.classList.contains('hidden');
-  })).toBe(true);
-
-  await page.locator('.overlay_checkbox[data-overlay="tech_js"]').click();
-  expect(await dashedJs.first().evaluate(function(el) {
-    return el.classList.contains('hidden');
-  })).toBe(false);
-
-  var styleAfter = await dashedJs.first().evaluate(function(el) {
-    var computed = getComputedStyle(el);
-    return {
-      fill: computed.fill,
-      strokeDasharray: computed.strokeDasharray
-    };
-  });
-  expect(styleAfter.fill === 'none' || styleAfter.fill === 'rgba(0, 0, 0, 0)').toBe(true);
-  expect(styleAfter.strokeDasharray).not.toBe('none');
 });
 
 test('pages have no Universal Analytics', async function({ page }) {
