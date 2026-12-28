@@ -279,7 +279,8 @@ export default {
           data: {type: 'column', id: 'mvp'}
         },
         related: {
-          data: [{'id': 'mva', 'type': 'node-dpattern'}]
+          data: [{'id': 'mva', 'type': 'node-dpattern'},
+                 {'id': 'swiftui', 'type': 'node-technology'}]
         }
       }
     },
@@ -399,11 +400,26 @@ export default {
     },
     {
       type: 'node-technology',
+      id: 'swiftui',
+      attributes: {
+        name: 'SwiftUI',
+        year: '2019',
+        row: 33,
+        classNames: ['tech_sig']
+      },
+      relationships: {
+        column: {
+          data: {type: 'column', id: 'related-advances'}
+        }
+      }
+    },
+    {
+      type: 'node-technology',
       id: 'ui-toolkit',
       attributes: {
         name: 'UI Toolkit',
         year: '2024',
-        row: 33,
+        row: 34,
         classNames: ['tech_sig']
       },
       relationships: {

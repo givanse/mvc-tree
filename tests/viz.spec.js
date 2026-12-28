@@ -45,12 +45,14 @@ test('svg tree, pattern groups, and year lines', async function({ page }) {
   await expect(page.locator('.g_umg'), 'tech node .g_umg').toHaveCount(1);
   await expect(page.locator('.g_ui-toolkit'), 'tech node .g_ui-toolkit').toHaveCount(1);
   await expect(page.locator('.g_uikit'), 'tech node .g_uikit').toHaveCount(1);
+  await expect(page.locator('.g_swiftui'), 'tech node .g_swiftui').toHaveCount(1);
   await expect(page.locator('#qt .panel-title')).toContainText('2005 Qt 4');
   await expect(page.locator('#react .panel-title')).toContainText('2013 React');
   await expect(page.locator('#ember-2 .panel-title')).toContainText('2015 Ember 2.0');
   await expect(page.locator('#umg .panel-title')).toContainText('2014 UMG');
   await expect(page.locator('#ui-toolkit .panel-title')).toContainText('2024 UI Toolkit');
   await expect(page.locator('#uikit .panel-title')).toContainText('2008 UIKit');
+  await expect(page.locator('#swiftui .panel-title')).toContainText('2019 SwiftUI');
 
   await expect(page.locator('.year_line_txt').filter({ hasText: '1980' })).toHaveCount(1);
   await expect(page.locator('.year_line_txt').filter({ hasText: '1990' })).toHaveCount(1);
@@ -87,6 +89,12 @@ test('click React and Ember 2.0 opens their encyclopedia panels', async function
   await expect(page.locator('#uikit')).toBeVisible();
   await expect(page.locator('#uikit [itemprop="text"]')).toContainText('Massive View Controller');
   await expect(page.locator('#uikit [itemprop="text"]')).toContainText('SwiftUI');
+
+  await page.locator('svg .g_swiftui').click();
+  await expect(page).toHaveURL(/#swiftui/);
+  await expect(page.locator('#swiftui')).toBeVisible();
+  await expect(page.locator('#swiftui [itemprop="text"]')).toContainText('WWDC in June 2019');
+  await expect(page.locator('#swiftui [itemprop="text"]')).toContainText('view controllers traditionally do');
 
   await page.locator('svg .g_mvc-burbeck').click();
   await expect(page).toHaveURL(/#mvc-burbeck/);

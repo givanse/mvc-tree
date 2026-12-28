@@ -48,7 +48,13 @@ describe('hbsToHtml', function() {
     expect(uikit).toContain('href="#mva"');
     expect(uikit).toContain('Massive View Controller');
     expect(uikit).toContain('SwiftUI');
+    expect(uikit).toContain('href="#swiftui"');
     expect(mva).toContain('href="#uikit"');
+
+    var swiftui = articles.articleHtmlFor({ id: 'swiftui', kind: 'technology' });
+    expect(swiftui).toContain('WWDC in June 2019');
+    expect(swiftui).toContain('view controllers traditionally do');
+    expect(swiftui).toContain('href="#uikit"');
 
     var burbeck = articles.articleHtmlFor({ id: 'mvc-burbeck', kind: 'dpattern' });
     var hmvc = articles.articleHtmlFor({ id: 'hmvc', kind: 'dpattern' });

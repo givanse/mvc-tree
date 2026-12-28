@@ -87,8 +87,8 @@ describe('Stage 0/1 path snapshots', function() {
     var ember = data.byId.ember;
 
     expect(data.dpatterns).toHaveLength(18);
-    expect(data.technologies).toHaveLength(26);
-    expect(data.svgenv.maxRows).toBe(34);
+    expect(data.technologies).toHaveLength(27);
+    expect(data.svgenv.maxRows).toBe(35);
 
     expect(react.name).toBe('React');
     expect(react.year).toBe('2013');
@@ -118,7 +118,7 @@ describe('Stage 0/1 path snapshots', function() {
     var uiToolkit = data.byId['ui-toolkit'];
     expect(uiToolkit.name).toBe('UI Toolkit');
     expect(uiToolkit.year).toBe('2024');
-    expect(uiToolkit.row).toBe(33);
+    expect(uiToolkit.row).toBe(34);
     expect(uiToolkit.col).toBe(data.byId.mvvm.col);
     expect(uiToolkit.kind).toBe('technology');
     expect(uiToolkit.classNames).toContain('tech_sig');
@@ -207,6 +207,26 @@ describe('Stage 0/1 path snapshots', function() {
     expect(uikit.kind).toBe('technology');
     expect(uikit.classNames).toContain('tech_sig');
     expect(uikit.relatedIds).toContain('mva');
+    expect(uikit.relatedIds).toContain('swiftui');
+  });
+
+  it('places SwiftUI 2019 in Related Advances', function() {
+    var data = loadTreeData({ showGrid: false });
+    var swiftui = data.byId.swiftui;
+    var header = data.headers.filter(function(item) {
+      return item.title === 'Related Advances';
+    })[0];
+
+    expect(swiftui.name).toBe('SwiftUI');
+    expect(swiftui.year).toBe('2019');
+    expect(swiftui.row).toBe(33);
+    expect(swiftui.col).toBe(header.col);
+    expect(swiftui.kind).toBe('technology');
+    expect(swiftui.classNames).toContain('tech_sig');
+    expect(data.byId['ui-toolkit'].row).toBe(34);
+    expect(data.rowDividers.filter(function(divider) {
+      return divider.year === 2020;
+    })[0].row).toBe(34);
   });
 
   it('places JavaBeans 1996 in Related Advances and links its related nodes', function() {
