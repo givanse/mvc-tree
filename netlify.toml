@@ -1,8 +1,17 @@
-# Site UI Build settings override this file if set — keep them empty or matching.
-# Do not set stop_builds (that also blocks hooks and CLI-triggered remote builds).
 [build]
   command = "npm ci && npm run build"
   publish = "dist"
 
 [build.environment]
   NODE_VERSION = "24"
+
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+[[redirects]]
+  from = "/about/index.html"
+  to = "/about/"
+  status = 301
+  force = true

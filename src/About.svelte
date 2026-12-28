@@ -17,14 +17,14 @@
       </p>
       <p>
         I had a need to better understand MVC, I did some research and wrote an article about it:
-        <a href="http://givan.se/mvc-past-present-and-future/">MVC past, present and future</a>.
+        <a href="https://givan.se/mvc-past-present-and-future">MVC past, present and future</a>.
         That led to a bunch of emails between me and P. Hammant.
         I received more ideas to go beyond the original article and also some neat sources of information.
         Now, it is all here.
       </p>
       <p>
         Also, you can read Paul's description of MVC in:
-        <a target="_blank" href="http://paulhammant.com/2015/04/29/mvc-misunderstood-for-37-years/">MVC: misunderstood for 37 years </a>.
+        <a target="_blank" href="https://paulhammant.com/2015/04/29/mvc-misunderstood-for-37-years/">MVC: misunderstood for 37 years </a>.
         It goes into more detail about the technical aspects.
       </p>
       <p>

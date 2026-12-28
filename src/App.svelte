@@ -7,7 +7,7 @@
   import { parseDeepLink } from '../app/lib/deep-link.js';
 
   const data = loadTreeData();
-  const deepLink = parseDeepLink(window.location);
+  const deepLink = parseDeepLink(typeof window === 'undefined' ? {} : window.location);
 
   onMount(function() {
     if (!deepLink.id) {
@@ -21,6 +21,7 @@
 </script>
 
 <Navbar page="index" />
+<h1 class="sr-only">MVC Family Tree: a chronological visualization of the MVC pattern family</h1>
 <div class="mvc_tree_wrapper_scroll">
   <div class="mvc_tree_wrapper">
     <MvcTreeSvg {data} />

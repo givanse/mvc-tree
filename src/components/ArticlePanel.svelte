@@ -44,7 +44,7 @@
 {/snippet}
 
 {#snippet compareSelect()}
-  <select class="form-control c-select" bind:value={selectedCompareId}>
+  <select class="form-control c-select" aria-label="Compare pattern elements to" bind:value={selectedCompareId}>
     <option value="" selected hidden>compare to:</option>
     {#each compareOptions as pattern (pattern.id)}
       <option value={pattern.id}>{pattern.name}</option>

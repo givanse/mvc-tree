@@ -1,0 +1,9 @@
+# MVC Family Tree
+> A chronological visualization of the family of MVC patterns.
+Built by Gastón Silva with the help and guidance of Paul Hammant.
+## Pages
+- [MVC Family Tree](https://mvc.givan.se/): the timeline diagram and articles on each pattern and technology, 1979 to 2024.
+- [About](https://mvc.givan.se/about/): background and credits.
+## Related
+- [MVC past, present and future](https://givan.se/mvc-past-present-and-future): article by Gastón Silva.
+- [Source code](https://github.com/givanse/mvc-tree)

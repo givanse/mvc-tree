@@ -198,3 +198,27 @@ a sup {
   max-width: 960px;
   margin: 0 auto;
 }
+
+.nav > li > .navbar-github-star {
+  position: relative;
+  display: block;
+  padding: 10px 15px;
+}
+
+.navbar-nav > li > .navbar-github-star {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  line-height: 20px;
+}
+
+@media (min-width: 768px) {
+  .navbar-nav > li > .navbar-github-star {
+    padding-top: 15px;
+    padding-bottom: 15px;
+  }
+}
+
+.nav > li > .navbar-github-star:hover {
+  text-decoration: none;
+  background-color: #eeeeee;
+}

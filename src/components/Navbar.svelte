@@ -27,10 +27,9 @@
       </ul>
       <ul class="nav navbar-nav navbar-right">
         <li>
-          <!-- svelte-ignore a11y_missing_attribute, a11y_consider_explicit_label -->
-          <a>
+          <span class="navbar-github-star">
             <iframe title="GitHub stars" src="https://ghbtns.com/github-btn.html?user=givanse&repo=mvc-tree&type=star&count=true&size=large" frameborder="0" scrolling="0" width="160px" height="30px"></iframe>
-          </a>
+          </span>
         </li>
       </ul>
     </div>

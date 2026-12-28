@@ -3,4 +3,6 @@ import './styles.css';
 import { mount } from 'svelte';
 import About from './About.svelte';
 
-mount(About, { target: document.getElementById('app') });
+var target = document.getElementById('app');
+target.replaceChildren();
+mount(About, { target: target });
