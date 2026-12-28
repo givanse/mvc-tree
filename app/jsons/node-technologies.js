@@ -267,6 +267,24 @@ export default {
     },
     {
       type: 'node-technology',
+      id: 'uikit',
+      attributes: {
+        name: 'UIKit',
+        year: '2008',
+        row: 24,
+        classNames: ['tech_sig']
+      },
+      relationships: {
+        column: {
+          data: {type: 'column', id: 'mvp'}
+        },
+        related: {
+          data: [{'id': 'mva', 'type': 'node-dpattern'}]
+        }
+      }
+    },
+    {
+      type: 'node-technology',
       id: 'angular',
       attributes: {
         name: 'Angular.js',

@@ -1,0 +1,28 @@
+<p>
+  UIKit is the user-interface framework of Cocoa Touch.
+  Apple released the iPhone SDK in March 2008.
+  The
+  {{link-to-blank 'View Controller Programming Guide for iOS'
+                  'https://developer.apple.com/library/archive/featuredarticles/ViewControllerPGforiPhoneOS/'}}
+  describes a view controller as the intermediary between the views it manages and the data of the app.
+  Apple's
+  {{link-to-blank 'Cocoa MVC documentation'
+                  'https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/MVC.html'}}
+  assigns that same mediating role to the controller.
+</p>
+
+<p>
+  That controller is the Cocoa mediating controller already described as
+  <a href="#mva">MVA</a>.
+  iOS did not include Cocoa Bindings or NSController, so the view controller owned the screen
+  and moved data between views and the model by hand.
+  Giving that much responsibility to one object is what
+  {{link-to-blank 'Massive View Controller'
+                  'https://twitter.com/Colin_Campbell/status/293167951132098560'}}
+  jokes about.
+</p>
+
+<p>
+  In 2019 Apple introduced SwiftUI, a declarative UI framework that builds screens from state and bindings
+  and leaves UIViewController out of the default design.
+</p>

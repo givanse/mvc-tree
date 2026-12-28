@@ -87,7 +87,7 @@ describe('Stage 0/1 path snapshots', function() {
     var ember = data.byId.ember;
 
     expect(data.dpatterns).toHaveLength(18);
-    expect(data.technologies).toHaveLength(25);
+    expect(data.technologies).toHaveLength(26);
     expect(data.svgenv.maxRows).toBe(34);
 
     expect(react.name).toBe('React');
@@ -194,6 +194,19 @@ describe('Stage 0/1 path snapshots', function() {
     expect(data.byId.backbone.col).toBe(header.col);
     expect(data.byId.flux.col).toBe(header.col);
     expect(data.byId.umg.col).toBe(header.col);
+  });
+
+  it('places UIKit 2008 in the MVP column and links MVA', function() {
+    var data = loadTreeData({ showGrid: false });
+    var uikit = data.byId.uikit;
+
+    expect(uikit.name).toBe('UIKit');
+    expect(uikit.year).toBe('2008');
+    expect(uikit.row).toBe(24);
+    expect(uikit.col).toBe(data.byId.mva.col);
+    expect(uikit.kind).toBe('technology');
+    expect(uikit.classNames).toContain('tech_sig');
+    expect(uikit.relatedIds).toContain('mva');
   });
 
   it('places JavaBeans 1996 in Related Advances and links its related nodes', function() {

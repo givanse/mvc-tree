@@ -28,7 +28,7 @@
         It goes into more detail about the technical aspects.
       </p>
       <p>
-        last update: 27/Dec/2026
+        last update: 28/Dec/2026
       </p>
     </div>
   </div>

@@ -42,6 +42,14 @@ describe('hbsToHtml', function() {
     expect(umg).toContain('Unreal Engine 4.5');
     expect(umg).toContain('href="#document-view"');
 
+    var uikit = articles.articleHtmlFor({ id: 'uikit', kind: 'technology' });
+    var mva = articles.articleHtmlFor({ id: 'mva', kind: 'dpattern' });
+    expect(uikit).toContain('iPhone SDK');
+    expect(uikit).toContain('href="#mva"');
+    expect(uikit).toContain('Massive View Controller');
+    expect(uikit).toContain('SwiftUI');
+    expect(mva).toContain('href="#uikit"');
+
     var burbeck = articles.articleHtmlFor({ id: 'mvc-burbeck', kind: 'dpattern' });
     var hmvc = articles.articleHtmlFor({ id: 'hmvc', kind: 'dpattern' });
     var mvc2003 = articles.articleHtmlFor({ id: 'mvc-2003', kind: 'dpattern' });
