@@ -42,13 +42,11 @@ test('svg tree, pattern groups, and year lines', async function({ page }) {
   await expect(page.locator('.g_qt'), 'tech node .g_qt').toHaveCount(1);
   await expect(page.locator('.g_react'), 'tech node .g_react').toHaveCount(1);
   await expect(page.locator('.g_ember-2'), 'tech node .g_ember-2').toHaveCount(1);
-  await expect(page.locator('.g_unity-ui'), 'tech node .g_unity-ui').toHaveCount(1);
   await expect(page.locator('.g_umg'), 'tech node .g_umg').toHaveCount(1);
   await expect(page.locator('.g_ui-toolkit'), 'tech node .g_ui-toolkit').toHaveCount(1);
   await expect(page.locator('#qt .panel-title')).toContainText('2005 Qt 4');
   await expect(page.locator('#react .panel-title')).toContainText('2013 React');
   await expect(page.locator('#ember-2 .panel-title')).toContainText('2015 Ember 2.0');
-  await expect(page.locator('#unity-ui .panel-title')).toContainText('2014 Unity UI');
   await expect(page.locator('#umg .panel-title')).toContainText('2014 UMG');
   await expect(page.locator('#ui-toolkit .panel-title')).toContainText('2024 UI Toolkit');
 
@@ -71,11 +69,6 @@ test('click React and Ember 2.0 opens their encyclopedia panels', async function
   await expect(page).toHaveURL(/#ember-2/);
   await expect(page.locator('#ember-2')).toBeVisible();
   await expect(page.locator('#ember-2 [itemprop="text"]')).toContainText('Road to Ember 2.0 RFC');
-
-  await page.locator('svg .g_unity-ui').click();
-  await expect(page).toHaveURL(/#unity-ui/);
-  await expect(page.locator('#unity-ui')).toBeVisible();
-  await expect(page.locator('#unity-ui [itemprop="text"]')).toContainText('Unity 4.6');
 
   await page.locator('svg .g_umg').click();
   await expect(page).toHaveURL(/#umg/);

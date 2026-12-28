@@ -87,7 +87,7 @@ describe('Stage 0/1 path snapshots', function() {
     var ember = data.byId.ember;
 
     expect(data.dpatterns).toHaveLength(18);
-    expect(data.technologies).toHaveLength(30);
+    expect(data.technologies).toHaveLength(25);
     expect(data.svgenv.maxRows).toBe(34);
 
     expect(react.name).toBe('React');
@@ -114,17 +114,6 @@ describe('Stage 0/1 path snapshots', function() {
     expect(flux.row).toBe(30);
     expect(flux.col).toBe(data.byId.qt.col);
     expect(flux.relatedIds).toContain('react');
-
-    var unityUi = data.byId['unity-ui'];
-    expect(unityUi.name).toBe('Unity UI');
-    expect(unityUi.year).toBe('2014');
-    expect(unityUi.row).toBe(30);
-    expect(unityUi.col).toBe(data.byId.mvp.col);
-    expect(unityUi.kind).toBe('technology');
-    expect(unityUi.classNames).toContain('tech_sig');
-    expect(unityUi.relatedIds).toContain('mvp');
-    expect(unityUi.relatedIds).toContain('mva');
-    expect(unityUi.relatedIds).toContain('ui-toolkit');
 
     var uiToolkit = data.byId['ui-toolkit'];
     expect(uiToolkit.name).toBe('UI Toolkit');
@@ -180,7 +169,7 @@ describe('Stage 0/1 path snapshots', function() {
       return line.text;
     })).toEqual(['Presentation Model', '/ MVVM']);
 
-    ['am', 'pm', 'mvvm', 'wpf', 'silverlight', 'angular', 'knockout', 'ember', 'ember-2', 'ui-toolkit'].forEach(function(id) {
+    ['am', 'pm', 'mvvm', 'wpf', 'angular', 'knockout', 'ember', 'ember-2', 'ui-toolkit'].forEach(function(id) {
       expect(data.byId[id].col, id).toBe(merged.col);
     });
     expect(data.byId.wpf.year).toBe('2006');

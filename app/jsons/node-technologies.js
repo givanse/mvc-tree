@@ -204,36 +204,6 @@ export default {
     },
     {
       type: 'node-technology',
-      id: 'cakephp',
-      attributes: {
-        name: 'Cake PHP',
-        year: '2005',
-        row: 20,
-        classNames: ['tech_php']
-      },
-      relationships: {
-        column: {
-          data: {type: 'column', id: 'server-mvc'}
-        }
-      }
-    },
-    {
-      type: 'node-technology',
-      id: 'django',
-      attributes: {
-        name: 'DJango',
-        year: '2005',
-        row: 21,
-        classNames: ['tech_python']
-      },
-      relationships: {
-        column: {
-          data: {type: 'column', id: 'server-mvc'}
-        }
-      }
-    },
-    {
-      type: 'node-technology',
       id: 'qt',
       attributes: {
         name: 'Qt 4',
@@ -249,41 +219,11 @@ export default {
     },
     {
       type: 'node-technology',
-      id: 'zend',
-      attributes: {
-        name: 'Zend',
-        year: '2006',
-        row: 22,
-        classNames: ['tech_php']
-      },
-      relationships: {
-        column: {
-          data: {type: 'column', id: 'server-mvc'}
-        }
-      }
-    },
-    {
-      type: 'node-technology',
       id: 'wpf',
       attributes: {
         name: 'WPF',
         year: '2006',
         row: 22,
-        classNames: ['tech_ms']
-      },
-      relationships: {
-        column: {
-          data: {type: 'column', id: 'pm-mvvm'}
-        }
-      }
-    },
-    {
-      type: 'node-technology',
-      id: 'silverlight',
-      attributes: {
-        name: 'Silverlight',
-        year: '2007',
-        row: 23,
         classNames: ['tech_ms']
       },
       relationships: {
@@ -436,26 +376,6 @@ export default {
         },
         related: {
           data: [{'id': 'document-view', 'type': 'node-dpattern'}]
-        }
-      }
-    },
-    {
-      type: 'node-technology',
-      id: 'unity-ui',
-      attributes: {
-        name: 'Unity UI',
-        year: '2014',
-        row: 30,
-        classNames: ['tech_sig']
-      },
-      relationships: {
-        column: {
-          data: {type: 'column', id: 'mvp'}
-        },
-        related: {
-          data: [{'id': 'mvp', 'type': 'node-dpattern'},
-                 {'id': 'mva', 'type': 'node-dpattern'},
-                 {'id': 'ui-toolkit', 'type': 'node-technology'}]
         }
       }
     },
