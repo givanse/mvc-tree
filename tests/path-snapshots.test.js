@@ -182,7 +182,7 @@ describe('Stage 0/1 path snapshots', function() {
     })[0];
     var qt = data.byId.qt;
 
-    expect(header.col).toBe(1);
+    expect(header.col).toBe(2);
     expect(qt.name).toBe('Qt 4');
     expect(qt.year).toBe('2005');
     expect(qt.row).toBe(21);

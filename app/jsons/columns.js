@@ -11,14 +11,14 @@ export default {
       type: 'column',
       id: 'model-view',
       attributes: {
-        col: '1'
+        col: '2'
       }
     },
     {
       type: 'column',
       id: 'server-mvc',
       attributes: {
-        col: '2'
+        col: '1'
       }
     },
     {
