@@ -27,6 +27,14 @@
   let comparedPattern = $derived(compareOptions.find(function(pattern) {
     return pattern.id === selectedCompareId;
   }));
+
+  function onBackToTree(event) {
+    event.preventDefault();
+    var group = document.querySelector('#mvc_tree g[data-node-id="' + node.id + '"]');
+    if (group && typeof group.scrollIntoView === 'function') {
+      group.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+    }
+  }
 </script>
 
 {#snippet definitionItems(definitions)}
@@ -49,7 +57,7 @@
     <div class="panel-heading">
       <h3 class="panel-title" itemprop="headline">{node.year} {node.name}</h3>
       <div class="pull-right button_top">
-        <a href="#top" aria-label="Back to top">
+        <a href="#mvc_tree" aria-label={'Back to ' + node.name + ' on the tree'} onclick={onBackToTree}>
           <span class="glyphicon glyphicon-triangle-top" aria-hidden="true"></span>
         </a>
       </div>

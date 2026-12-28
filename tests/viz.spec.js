@@ -176,6 +176,63 @@ test('dashed tech_js binding path stays dashed', async function({ page }) {
   })).toBe(false);
 });
 
+async function waitForSettledBox(locator) {
+  var previous = null;
+  for (var i = 0; i < 30; i++) {
+    var box = await locator.boundingBox();
+    if (previous && box && previous.x === box.x && previous.y === box.y) {
+      return;
+    }
+    previous = box;
+    await locator.page().waitForTimeout(100);
+  }
+}
+
+test('article up arrow returns to the tree node', async function({ page }) {
+  await page.goto('/#flux');
+
+  var panel = page.locator('#flux');
+  await expect(panel).toBeVisible();
+  await expect(panel).toBeInViewport();
+
+  var back = panel.getByRole('link', { name: 'Back to Flux on the tree' });
+  await expect(back).toHaveAttribute('href', '#mvc_tree');
+  await back.click();
+
+  var node = page.locator('#mvc_tree g[data-node-id="flux"]').first();
+  await waitForSettledBox(node);
+  await expect(node).toBeInViewport();
+  await expect(page).not.toHaveURL(/#top/);
+  await expect(page).toHaveURL(/#flux/);
+});
+
+test('article up arrow brings an overflowed tree node into view', async function({ page }) {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/#react');
+
+  var panel = page.locator('#react');
+  await expect(panel).toBeVisible();
+  await expect(panel).toBeInViewport();
+
+  var wrapper = page.locator('.mvc_tree_wrapper_scroll');
+  expect(await wrapper.evaluate(function(el) {
+    return el.scrollWidth > el.clientWidth;
+  })).toBe(true);
+  await wrapper.evaluate(function(el) {
+    el.scrollLeft = 0;
+  });
+
+  var node = page.locator('#mvc_tree g[data-node-id="react"]').first();
+  await expect(node).not.toBeInViewport();
+
+  await panel.getByRole('link', { name: 'Back to React on the tree' }).click();
+
+  await waitForSettledBox(node);
+  await expect(node).toBeInViewport();
+  await expect(page).not.toHaveURL(/#top/);
+  await expect(page).toHaveURL(/#react/);
+});
+
 test('pages have no Universal Analytics', async function({ page }) {
   await page.goto('/');
   var indexHtml = await page.content();
