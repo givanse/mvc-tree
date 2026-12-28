@@ -33,15 +33,15 @@ Universal Analytics (`UA-47511141-2`) is not included in the static shell. Do no
 
 ## Deploy
 
-The live host is **https://mvc.givan.se** (Netlify site **mvc**). GitHub Actions does **not** deploy. Do **not** set `stop_builds`.
+The live host is **https://mvc.givan.se** (Netlify site **mvc**). A push to `master` builds and publishes. GitHub Actions does **not** deploy. Do **not** set `stop_builds`.
 
-**Merging to `master` does not publish.** Squash-merge with `[skip netlify]` in the merge commit message unless that merge is itself the intentional ship (it is not). Ignore is a belt; `[skip netlify]` is the merge-commit policy.
+**Deploy Previews are already off** (`skip_prs=true`). Auto git publishing stays on.
 
-**Deploy Previews are already off** (`skip_prs=true`). `[context.deploy-preview] ignore = "exit 0"` (and the same for branch deploys) is belt-and-suspenders if that toggle is later flipped. Auto git publishing stays on; ignore skips those production builds.
+### How to ship
 
-### How to ship (CLI only)
+Primary path: push to `master`. Netlify runs the `[build]` command in `netlify.toml` and publishes `dist`.
 
-Intentional ship is **`netlify deploy --prod`** or a **build hook**. Not the dashboard.
+Manual alternative — local build, then CLI upload:
 
 One-time (login persists; link once per clone):
 
@@ -51,14 +51,12 @@ netlify link --name mvc    # or: netlify link --id <site-id>
 netlify status             # confirm mvc / mvc.givan.se
 ```
 
-Primary path — local build, upload `dist` (ignore does not run):
-
 ```bash
 npm run build
 netlify deploy --prod --dir=dist
 ```
 
-Alternative — build hook (official: ignore does **not** cancel a hook-triggered build). Create and trigger via CLI/API, not the dashboard:
+Build hook alternative. Create and trigger via CLI/API:
 
 ```bash
 netlify api listSiteBuildHooks --data '{"site_id":"<SITE_ID>"}'
@@ -79,15 +77,6 @@ curl -X POST -d '{}' 'https://api.netlify.com/build_hooks/<HOOK_ID>'
 If Site UI Build settings are filled, they override this file. Match them via `netlify api getSite` / `updateSite` if a hook build still uses a previous app directory. The primary CLI upload path does not use those fields.
 
 No extra Netlify secrets are required for a static build. Do not add a GitHub Pages CNAME or publish via `gh-pages`.
-
-### Ignore script (`ignore-build.sh`)
-
-Ignore commands that reference a file must start with `./`. Ignore runs **from the repo root**. `./ignore-build.sh` is set on `[build]`.
-
-- Deploy Preview / branch-deploy: skip.
-- Hook (`INCOMING_HOOK_URL`): proceed (hooks also bypass ignore).
-- Production git auto: always skip.
-- Any other leftover auto context: `git diff` the app plus the sources it imports (`app/jsons`, `app/lib/svg-layout`, `app/templates`) and `netlify.toml`. Quiet → skip.
 
 GitHub Actions (`.github/workflows/ci.yml`) still runs tests on push and pull request:
 

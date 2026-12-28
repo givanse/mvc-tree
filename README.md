@@ -45,11 +45,11 @@ Visit [http://localhost:4173](http://localhost:4173).
 
 ## Deploy
 
-The live site is [https://mvc.givan.se](https://mvc.givan.se) on **Netlify** (site **mvc**). CI does not deploy. **Merging to `master` does not publish.** Squash-merge with `[skip netlify]` in the merge commit message.
+The live site is [https://mvc.givan.se](https://mvc.givan.se) on **Netlify** (site **mvc**). A push to `master` builds and publishes. CI does not deploy.
 
-Deploy Previews are already off (`skip_prs=true`; toml ignore is belt-and-suspenders). **Do not set `stop_builds`.** Auto git publishing stays on; ignore skips those production builds.
+Deploy Previews are already off (`skip_prs=true`). **Do not set `stop_builds`.**
 
-Intentional ship (CLI only): after `npm run build`, `netlify deploy --prod --dir=dist` (`netlify login` once, `netlify link --name mvc`). Alternative: a **build hook** (ignore does not cancel hooks). Commands: [DEV_SETUP.md](DEV_SETUP.md#deploy).
+Manual ship: after `npm run build`, `netlify deploy --prod --dir=dist` (`netlify login` once, `netlify link --name mvc`). Alternative: a **build hook**. Commands: [DEV_SETUP.md](DEV_SETUP.md#deploy).
 
 **[`netlify.toml`](netlify.toml) is the source of truth** for remote builds: command `npm ci && npm run build` (or `npm run build` if install is separate), publish `dist`, `NODE_VERSION` 24.
 
