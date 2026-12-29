@@ -405,7 +405,7 @@ export default {
         name: 'SwiftUI',
         year: '2019',
         row: 33,
-        classNames: ['tech_sig']
+        classNames: ['tech_sig', 'tech_swiftui']
       },
       relationships: {
         column: {

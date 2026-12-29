@@ -225,6 +225,7 @@ describe('Stage 0/1 path snapshots', function() {
     expect(swiftui.col).toBe(header.col);
     expect(swiftui.kind).toBe('technology');
     expect(swiftui.classNames).toContain('tech_sig');
+    expect(swiftui.classNames).toContain('tech_swiftui');
     expect(data.byId['ui-toolkit'].row).toBe(34);
     expect(data.rowDividers.filter(function(divider) {
       return divider.year === 2020;

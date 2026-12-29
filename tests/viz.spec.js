@@ -165,6 +165,7 @@ test('category classes stay on nodes and the overlay drawer is gone', async func
   await expect(page.locator('#mvc_tree .tech_hist')).not.toHaveCount(0);
   await expect(page.locator('#mvc_tree .g_ui-toolkit.tech_unity')).toHaveCount(1);
   await expect(page.locator('#mvc_tree .g_qt.tech_qt')).toHaveCount(1);
+  await expect(page.locator('#mvc_tree .g_swiftui.tech_swiftui')).toHaveCount(1);
 
   var hidden = await javaNodes.evaluateAll(function(nodes) {
     return nodes.some(function(node) {
