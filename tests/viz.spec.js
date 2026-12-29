@@ -261,3 +261,13 @@ test('pages have no Universal Analytics', async function({ page }) {
   var aboutHtml = await page.content();
   expect(aboutHtml).not.toContain('UA-47511141-2');
 });
+
+test('site footer marks the end of the page', async function({ page }) {
+  var paths = ['/', '/about/'];
+  for (var i = 0; i < paths.length; i++) {
+    await page.goto(paths[i]);
+    var footer = page.getByRole('contentinfo').filter({ hasText: 'End of MVC Family Tree' });
+    await expect(footer.getByText('End of MVC Family Tree')).toBeVisible();
+    await expect(footer.getByRole('link', { name: 'Back to top' })).toHaveAttribute('href', '#top');
+  }
+});
