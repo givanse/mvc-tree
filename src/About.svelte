@@ -3,8 +3,9 @@
   import Footer from './components/Footer.svelte';
 </script>
 
+<a class="skip-link" href="#about-content">Skip to content</a>
 <Navbar page="about" />
-<main class="container about-page">
+<main id="about-content" class="container about-page">
   <h1>About</h1>
 
   <p>
