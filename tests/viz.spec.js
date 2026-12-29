@@ -238,9 +238,11 @@ test('article up arrow returns to the tree node', async function({ page }) {
 test('article up arrow brings an overflowed tree node into view', async function({ page }) {
   await page.setViewportSize({ width: 375, height: 667 });
   await page.goto('/#react');
+  await page.getByRole('button', { name: 'Show full tree' }).click();
 
   var panel = page.locator('#react');
   await expect(panel).toBeVisible();
+  await panel.scrollIntoViewIfNeeded();
   await expect(panel).toBeInViewport();
 
   var wrapper = page.locator('.mvc_tree_wrapper_scroll');
@@ -411,6 +413,86 @@ test('js-disabled html still has entries, skip link, and relationship text', asy
   expect(html).toContain('Skip to entries');
   expect(html).toContain('MVC, 1979. Evolved into: MVC Burbeck, MVP. Related: none.');
   expect(html).toContain('Evolved into');
+  await expect(page.locator('.text_box_info')).toHaveCount(45);
+  await context.close();
+});
+
+test('mobile timeline is visible at 390px', async function({ page }) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.locator('#timeline')).toBeVisible();
+  await expect(page.locator('#timeline .timeline-item').first()).toBeVisible();
+  await expect(page.locator('#mvc_tree')).toBeHidden();
+  var searchBox = await page.locator('#entry-search').boundingBox();
+  expect(searchBox.height).toBeGreaterThanOrEqual(44);
+});
+
+test('search filters the timeline', async function({ page }) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.locator('#entry-search').fill('React');
+  await expect(page.locator('#timeline .timeline-item')).toHaveCount(1);
+  await expect(page.locator('#timeline .timeline-item')).toContainText('React');
+  await expect(page.locator('.text_box_info')).toHaveCount(45);
+});
+
+test('decade filter works', async function({ page }) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await page.getByRole('button', { name: '1970s' }).click();
+  var items = page.locator('#timeline .timeline-item');
+  await expect(items).toHaveCount(2);
+  await expect(items.nth(0)).toContainText('1979');
+  await expect(items.nth(1)).toContainText('1979');
+  await expect(page.locator('#timeline')).not.toContainText('React');
+});
+
+test('bottom bar controls are 44px', async function({ page }) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  var controls = page.locator('.mobile-bottom-bar .bottom-bar-control');
+  await expect(controls).toHaveCount(3);
+  for (var i = 0; i < 3; i++) {
+    var box = await controls.nth(i).boundingBox();
+    expect(box.width).toBeGreaterThanOrEqual(44);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+  }
+});
+
+test('Show full tree reveals the SVG', async function({ page }) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.locator('#mvc_tree')).toBeHidden();
+  await page.getByRole('button', { name: 'Show full tree' }).click();
+  await expect(page.locator('#mvc_tree')).toBeVisible();
+  var textSize = await page.locator('#mvc_tree .node_txt').first().evaluate(function(el) {
+    var svg = el.ownerSVGElement;
+    var box = svg.getBoundingClientRect();
+    return 14 * (box.width / 1092);
+  });
+  expect(textSize).toBeGreaterThanOrEqual(14);
+  var wrapper = page.locator('.mvc_tree_wrapper_scroll');
+  expect(await wrapper.evaluate(function(el) {
+    return el.scrollWidth > el.clientWidth;
+  })).toBe(true);
+});
+
+test('desktop selected entry sits beside the tree', async function({ page }) {
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await page.goto('/');
+  await page.locator('svg .g_mvc79').click();
+  await expect(page.locator('#mvc79')).toBeVisible();
+  var treeBox = await page.locator('#mvc_tree').boundingBox();
+  var entryBox = await page.locator('#mvc79').boundingBox();
+  expect(treeBox).toBeTruthy();
+  expect(entryBox).toBeTruthy();
+  expect(entryBox.x).toBeGreaterThan(treeBox.x + treeBox.width - 1);
+});
+
+test('js-disabled html still has 45 entries', async function({ browser }) {
+  var context = await browser.newContext({ javaScriptEnabled: false });
+  var page = await context.newPage();
+  await page.goto('/');
   await expect(page.locator('.text_box_info')).toHaveCount(45);
   await context.close();
 });

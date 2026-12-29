@@ -8,7 +8,7 @@ function renderLink(text, url) {
   return (
     '<a target="_blank" href="' + url + '">' +
     text +
-    '<sup><span class="glyphicon glyphicon-new-window" aria-hidden="true"></span></sup>' +
+    '<sup><span class="new-window-mark" aria-hidden="true"></span></sup>' +
     '<span class="visually-hidden"> (opens in new tab)</span>' +
     '</a>'
   );

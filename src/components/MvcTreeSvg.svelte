@@ -81,8 +81,8 @@
   id="mvc_tree"
   xmlns="http://www.w3.org/2000/svg"
   version="1.1"
-  width="100%"
-  height="100%"
+  width={svgenv.viewBoxW}
+  height={svgenv.viewBoxH}
   viewBox={svgenv.viewBox}
   preserveAspectRatio="xMinYMin"
   aria-label="MVC family tree diagram"
