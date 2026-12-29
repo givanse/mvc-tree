@@ -1,6 +1,7 @@
 <script>
   import { buildGridLines, buildYearLine } from '@svg-layout/lines';
   import { generatePathToChild, generateBindingPath } from '@svg-layout/path-factory';
+  import { focusEntry } from '../lib/scroll.js';
 
   let { data } = $props();
 
@@ -36,21 +37,24 @@
     });
   }));
 
-  function onTreeClick(event) {
-    var group = event.target.closest && event.target.closest('g[data-node-id]');
-    if (!group) {
+  function activateNode(nodeId) {
+    window.location.hash = nodeId;
+    focusEntry(nodeId);
+  }
+
+  function onNodeClick(event) {
+    activateNode(event.currentTarget.getAttribute('data-node-id'));
+  }
+
+  function onNodeKey(event) {
+    if (event.key !== 'Enter' && event.key !== ' ') {
       return;
     }
-    var nodeId = group.getAttribute('data-node-id');
-    var panel = document.getElementById(nodeId);
-    window.location.hash = nodeId;
-    if (panel && typeof panel.scrollIntoView === 'function') {
-      panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    event.preventDefault();
+    activateNode(event.currentTarget.getAttribute('data-node-id'));
   }
 </script>
 
-<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
 <svg
   id="mvc_tree"
   xmlns="http://www.w3.org/2000/svg"
@@ -59,7 +63,7 @@
   height="100%"
   viewBox={svgenv.viewBox}
   preserveAspectRatio="xMinYMin"
-  onclick={onTreeClick}
+  aria-label="MVC family tree diagram"
 >
   {#each gridLines as line}
     <path d={line} fill="none" class="grid_line"></path>
@@ -89,7 +93,15 @@
   {/each}
 
   {#each data.dpatterns as node (node.id)}
-    <g class={'g_' + node.id} data-node-id={node.id}>
+    <g
+      class={'g_' + node.id}
+      data-node-id={node.id}
+      tabindex="0"
+      role="link"
+      aria-label={node.name + ', ' + node.year}
+      onclick={onNodeClick}
+      onkeydown={onNodeKey}
+    >
       <rect class="node_design" x={node.x_padded} y={node.y_padded} ry="7" rx="7" r="7" height={node.height} width={node.width}></rect>
       <text class="node_txt" x={node.cx} y={node.y_padded}><tspan dy="16.8">{node.name}</tspan><tspan x={node.cx} dy="16.8">{node.year}</tspan><tspan x={node.cx} dy="16.8" class="node_txt_auth">{node.author}</tspan></text>
     </g>
@@ -99,6 +111,11 @@
     <g
       class={['g_' + group.node.id, group.classNameTech]}
       data-node-id={group.node.id}
+      tabindex="0"
+      role="link"
+      aria-label={group.node.name + ', ' + group.node.year}
+      onclick={onNodeClick}
+      onkeydown={onNodeKey}
     >
       <ellipse class="node_tech" cx={group.node.cx} cy={group.node.cy} rx={group.node.rx} ry={group.node.ry}></ellipse>
       <text class="node_txt" x={group.node.cx} y={group.node.y_padded}><tspan dy="32">{group.node.name}</tspan><tspan x={group.node.cx} dy="16.8">{group.node.year}</tspan></text>

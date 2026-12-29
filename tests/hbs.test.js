@@ -10,6 +10,7 @@ describe('hbsToHtml', function() {
     expect(html).toContain('target="_blank"');
     expect(html).toContain('Models-Views-Controllers');
     expect(html).toContain('glyphicon-new-window');
+    expect(html).toContain('opens in new tab');
   });
 
   it('converts a multiline helper and escaped quotes', function() {

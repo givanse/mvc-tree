@@ -121,12 +121,24 @@ test('click .g_tmve sets #tmve and the panel exists', async function({ page }) {
   await expect(page.locator('#tmve')).toBeVisible();
 });
 
+test('keyboard Enter on a tree node opens the entry', async function({ page }) {
+  await page.goto('/');
+  var node = page.locator('svg .g_mvc79').first();
+  await node.focus();
+  await expect(node).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#mvc79/);
+  await expect(page.locator('#mvc79')).toBeVisible();
+  await expect(page.locator('#mvc79 h2')).toBeFocused();
+});
+
 test('definitions compare-to populates the list', async function({ page }) {
   await page.goto('/');
   var compare = page.locator('#tmve .compare_to');
   await expect(compare.locator('li')).toHaveCount(0);
 
-  await page.locator('#tmve .c-select').first().selectOption('mvc79');
+  await expect(page.locator('#tmve .c-select')).toHaveCount(1);
+  await page.locator('#tmve .c-select').selectOption('mvc79');
   await expect(compare.locator('li')).not.toHaveCount(0);
 });
 
@@ -136,7 +148,8 @@ test('hash deep-link opens MVP and compare-to MVVM', async function({ page }) {
   var panel = page.locator('#mvp');
   await expect(panel).toBeVisible();
   await expect(panel.locator('.panel-title')).toContainText('MVP');
-  await expect(panel.locator('.c-select').first()).toHaveValue('mvvm');
+  await expect(panel.locator('.c-select')).toHaveCount(1);
+  await expect(panel.locator('.c-select')).toHaveValue('mvvm');
 
   var compare = panel.locator('.compare_to');
   await expect(compare.locator('li')).not.toHaveCount(0);
@@ -211,7 +224,7 @@ test('article up arrow returns to the tree node', async function({ page }) {
   await expect(panel).toBeVisible();
   await expect(panel).toBeInViewport();
 
-  var back = panel.getByRole('link', { name: 'Back to Flux on the tree' });
+  var back = panel.getByRole('link', { name: 'Back to tree from Flux' });
   await expect(back).toHaveAttribute('href', '#mvc_tree');
   await back.click();
 
@@ -241,7 +254,7 @@ test('article up arrow brings an overflowed tree node into view', async function
   var node = page.locator('#mvc_tree g[data-node-id="react"]').first();
   await expect(node).not.toBeInViewport();
 
-  await panel.getByRole('link', { name: 'Back to React on the tree' }).click();
+  await panel.getByRole('link', { name: 'Back to tree from React' }).click();
 
   await waitForSettledBox(node);
   await expect(node).toBeInViewport();
@@ -260,6 +273,75 @@ test('pages have no Universal Analytics', async function({ page }) {
   await expect(page.getByRole('heading', { name: 'About' })).toBeVisible();
   var aboutHtml = await page.content();
   expect(aboutHtml).not.toContain('UA-47511141-2');
+});
+
+function boxesOverlap(a, b) {
+  return !(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y);
+}
+
+test('mobile comparison stacks lists and Clear empties the compared list', async function({ page }) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#mvc79');
+
+  var panel = page.locator('#mvc79');
+  await expect(panel).toBeVisible();
+  await expect(panel.locator('.c-select')).toHaveCount(1);
+  await expect(panel.getByLabel('Compare MVC with…')).toBeVisible();
+  await expect(panel.getByRole('heading', { name: 'MVC', exact: true })).toBeVisible();
+
+  await panel.locator('.c-select').selectOption('mvvm');
+  await expect(panel.getByRole('heading', { name: 'MVVM', exact: true })).toBeVisible();
+
+  var original = panel.locator('.pattern-compare-original');
+  var compared = panel.locator('.pattern-compare-compared');
+  await expect(compared.locator('li')).not.toHaveCount(0);
+
+  var originalBox = await original.boundingBox();
+  var comparedBox = await compared.boundingBox();
+  expect(originalBox).toBeTruthy();
+  expect(comparedBox).toBeTruthy();
+  expect(boxesOverlap(originalBox, comparedBox)).toBe(false);
+  expect(comparedBox.y).toBeGreaterThan(originalBox.y + originalBox.height - 1);
+
+  var selectBox = await panel.locator('.c-select').boundingBox();
+  expect(selectBox.height).toBeGreaterThanOrEqual(44);
+  var selectFont = await panel.locator('.c-select').evaluate(function(el) {
+    return getComputedStyle(el).fontSize;
+  });
+  expect(selectFont).toBe('16px');
+
+  await panel.getByRole('button', { name: 'Clear' }).click();
+  await expect(panel.locator('.c-select')).toHaveValue('');
+  await expect(panel.locator('.compare_to li')).toHaveCount(0);
+});
+
+test('first screen shows intro, legend, and browse link', async function({ page }) {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How MVC and related UI patterns evolved since 1979. Tap a pattern to read about it.');
+  var legend = page.locator('.tree-legend');
+  await expect(legend.getByText('Rectangles are design patterns. Ellipses are technologies.')).toBeVisible();
+  await expect(legend.getByText('Historical', { exact: true })).toBeVisible();
+  await expect(legend.getByText('Significant', { exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Browse all 45 entries' })).toHaveAttribute('href', '#entries');
+  await expect(page.locator('#entries')).toHaveCount(1);
+  await expect(page.locator('.navbar-toggle')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'About' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'View source on GitHub' })).toBeVisible();
+});
+
+test('back to tree control is at least 44px', async function({ page }) {
+  await page.goto('/#flux');
+  var back = page.locator('#flux').getByRole('link', { name: 'Back to tree from Flux' });
+  await expect(back).toHaveText('Back to tree');
+  var box = await back.boundingBox();
+  expect(box.width).toBeGreaterThanOrEqual(44);
+  expect(box.height).toBeGreaterThanOrEqual(44);
+});
+
+test('custom 404 page is in the build', async function({ page }) {
+  var response = await page.goto('/404.html');
+  expect(response.ok()).toBe(true);
+  await expect(page.getByRole('link', { name: 'Go to MVC Family Tree' })).toHaveAttribute('href', '/');
 });
 
 test('site footer marks the end of the page', async function({ page }) {

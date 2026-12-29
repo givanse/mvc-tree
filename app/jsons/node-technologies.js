@@ -254,7 +254,7 @@ export default {
       type: 'node-technology',
       id: 'aspnet',
       attributes: {
-        name: 'APS.NET MVC',
+        name: 'ASP.NET MVC',
         year: '2008',
         row: 24,
         classNames: ['tech_ms']
@@ -288,7 +288,7 @@ export default {
       type: 'node-technology',
       id: 'angular',
       attributes: {
-        name: 'Angular.js',
+        name: 'AngularJS',
         year: '2009',
         row: 25,
         classNames: ['tech_js']

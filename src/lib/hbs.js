@@ -1,6 +1,3 @@
-// Convert encyclopedia Handlebars partials (mostly <p> + {{link-to-blank}})
-// into HTML. Source of truth remains app/templates/{dpatterns,technologies}/*.hbs.
-
 var LINK_RE = /\{\{link-to-blank\s+(['"])((?:\\.|(?!\1)[\s\S])*?)\1\s+(['"])((?:\\.|(?!\3)[\s\S])*?)\3\s*\}\}/g;
 
 function unescapeHbs(value) {
@@ -12,6 +9,7 @@ function renderLink(text, url) {
     '<a target="_blank" href="' + url + '">' +
     text +
     '<sup><span class="glyphicon glyphicon-new-window" aria-hidden="true"></span></sup>' +
+    '<span class="visually-hidden"> (opens in new tab)</span>' +
     '</a>'
   );
 }

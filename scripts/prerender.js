@@ -11,8 +11,8 @@ var ssrEntry = resolve(root, 'scripts', 'ssr-entry.js');
 var emptyApp = '<div id="app"></div>';
 
 var pages = [
-  { htmlFile: 'index.html', component: 'App', needles: ['mvc_tree', 'Reenskaug', 'End of MVC Family Tree'] },
-  { htmlFile: 'about/index.html', component: 'About', needles: ['Built by', 'End of MVC Family Tree'] }
+  { htmlFile: 'index.html', component: 'App', needles: ['mvc_tree', 'Reenskaug', 'How MVC and related UI patterns evolved since 1979', 'Browse all 45 entries', 'SwiftUI', 'End of MVC Family Tree'] },
+  { htmlFile: 'about/index.html', component: 'About', needles: ['Built by', 'opens in new tab', 'End of MVC Family Tree'] }
 ];
 
 async function writeHtml(htmlFile, html) {
@@ -66,6 +66,15 @@ async function buildSsrBundle() {
 async function main() {
   if (!existsSync(join(distDir, 'index.html')) || !existsSync(join(distDir, 'about', 'index.html'))) {
     throw new Error('Prerender needs dist/index.html and dist/about/index.html from vite build');
+  }
+
+  if (!existsSync(join(distDir, '404.html'))) {
+    throw new Error('Build needs dist/404.html from vite');
+  }
+
+  var notFoundHtml = await readFile(join(distDir, '404.html'), 'utf8');
+  if (notFoundHtml.indexOf('Go to MVC Family Tree') === -1) {
+    throw new Error('dist/404.html is missing the Go to MVC Family Tree link');
   }
 
   try {
