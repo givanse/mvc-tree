@@ -470,6 +470,62 @@ test('back to tree pulse starts after the node is on screen', async function({ p
   expect(pulse.visible).toBe(true);
 });
 
+test('back to tree pulse starts after scroll settles', async function({ page }) {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/#mvc79');
+  var node = page.locator('#mvc_tree g[data-node-id="mvc79"]');
+  await expect(page.locator('#mvc79')).toBeInViewport();
+  await expect(node).not.toBeInViewport();
+
+  await page.evaluate(function() {
+    window.__pulseStart = null;
+    function nodeIsOnScreen(el) {
+      var rect = el.getBoundingClientRect();
+      var wrap = document.querySelector('.mvc_tree_wrapper_scroll');
+      var wrapRect = wrap.getBoundingClientRect();
+      var inWindow = rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+      var inPane = rect.bottom > wrapRect.top && rect.top < wrapRect.bottom && rect.right > wrapRect.left && rect.left < wrapRect.right;
+      return inWindow && inPane && rect.width > 0 && rect.height > 0;
+    }
+    function sample() {
+      var el = document.querySelector('#mvc_tree g[data-node-id="mvc79"]');
+      if (el && !window.__pulseStart && getComputedStyle(el).animationName.indexOf('last-viewed-arrive') !== -1) {
+        var wrap = document.querySelector('.mvc_tree_wrapper_scroll');
+        window.__pulseStart = {
+          scrollY: window.scrollY,
+          wrapTop: wrap.scrollTop,
+          wrapLeft: wrap.scrollLeft,
+          visible: nodeIsOnScreen(el)
+        };
+      }
+      if (!window.__pulseSettledCheck) {
+        requestAnimationFrame(sample);
+      }
+    }
+    requestAnimationFrame(sample);
+  });
+
+  await page.locator('#mvc79').getByRole('link', { name: 'Back to tree from MVC' }).click();
+  await page.waitForFunction(function() {
+    return window.__pulseStart;
+  });
+  await page.waitForTimeout(300);
+  var after = await page.evaluate(function() {
+    window.__pulseSettledCheck = true;
+    var wrap = document.querySelector('.mvc_tree_wrapper_scroll');
+    return {
+      start: window.__pulseStart,
+      scrollY: window.scrollY,
+      wrapTop: wrap.scrollTop,
+      wrapLeft: wrap.scrollLeft
+    };
+  });
+  expect(after.start.visible).toBe(true);
+  expect(Math.abs(after.scrollY - after.start.scrollY)).toBeLessThan(2);
+  expect(Math.abs(after.wrapTop - after.start.wrapTop)).toBeLessThan(2);
+  expect(Math.abs(after.wrapLeft - after.start.wrapLeft)).toBeLessThan(2);
+});
+
 test('js-disabled html still has entries, skip link, and relationship text', async function({ browser }) {
   var context = await browser.newContext({ javaScriptEnabled: false });
   var page = await context.newPage();
