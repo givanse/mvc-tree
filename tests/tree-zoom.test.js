@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import {
   MAX_ZOOM,
   TREE_NATURAL_WIDTH,
+  atMaxZoom,
+  atMinZoom,
   clampZoom,
   fitZoom,
   minZoom,
@@ -39,5 +41,15 @@ describe('tree zoom', function() {
 
   it('measures pinch distance', function() {
     expect(pinchDistance({ x: 0, y: 0 }, { x: 3, y: 4 })).toBe(5);
+  });
+
+  it('reports when zoom is at the min or max cap', function() {
+    var widthFit = minZoom(390);
+    expect(atMinZoom(widthFit, 390)).toBe(true);
+    expect(atMinZoom(widthFit + 0.2, 390)).toBe(false);
+    expect(atMinZoom(1, TREE_NATURAL_WIDTH)).toBe(true);
+    expect(atMinZoom(1.2, TREE_NATURAL_WIDTH)).toBe(false);
+    expect(atMaxZoom(MAX_ZOOM)).toBe(true);
+    expect(atMaxZoom(MAX_ZOOM - 0.2)).toBe(false);
   });
 });

@@ -547,23 +547,36 @@ test('zoom buttons change the tree scale', async function({ page }) {
     return el.getBoundingClientRect().width;
   });
 
-  await page.getByRole('button', { name: 'Zoom in' }).click();
+  var zoomOut = page.getByRole('button', { name: 'Zoom out' });
+  var zoomIn = page.getByRole('button', { name: 'Zoom in' });
+  var resetZoom = page.getByRole('button', { name: 'Reset zoom' });
+  await expect(zoomOut).toBeDisabled();
+  await expect(zoomIn).toBeEnabled();
+  await expect(resetZoom).toBeEnabled();
+
+  await zoomIn.click();
   var zoomedIn = parseFloat(await pane.getAttribute('data-zoom'));
   var zoomedInWidth = await page.locator('#mvc_tree').evaluate(function(el) {
     return el.getBoundingClientRect().width;
   });
   expect(zoomedIn).toBeGreaterThan(startZoom);
   expect(zoomedInWidth).toBeGreaterThan(startWidth);
+  await expect(zoomOut).toBeEnabled();
 
-  await page.getByRole('button', { name: 'Zoom out' }).click();
+  await zoomOut.click();
   var zoomedOut = parseFloat(await pane.getAttribute('data-zoom'));
   expect(zoomedOut).toBeLessThan(zoomedIn);
 
   for (var i = 0; i < 12; i++) {
-    await page.getByRole('button', { name: 'Zoom out' }).click();
+    if (await zoomOut.isDisabled()) {
+      break;
+    }
+    await zoomOut.click();
   }
   var minZoom = parseFloat(await pane.getAttribute('data-zoom'));
   expect(minZoom).toBeCloseTo(startZoom, 3);
+  await expect(zoomOut).toBeDisabled();
+  await expect(zoomIn).toBeEnabled();
   var sizes = await pane.evaluate(function(el) {
     var stage = el.querySelector('.mvc_tree_zoom_stage');
     return {
@@ -588,8 +601,65 @@ test('desktop tree keeps readable labels and can zoom', async function({ page })
 
   var pane = page.locator('.mvc_tree_wrapper_scroll');
   expect(parseFloat(await pane.getAttribute('data-zoom'))).toBe(1);
+  await expect(page.getByRole('button', { name: 'Zoom out' })).toBeDisabled();
   await page.getByRole('button', { name: 'Zoom in' }).click();
   expect(parseFloat(await pane.getAttribute('data-zoom'))).toBeGreaterThan(1);
+  await expect(page.getByRole('button', { name: 'Zoom out' })).toBeEnabled();
+});
+
+test('zoom buttons disable at the min and max caps', async function({ page }) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.locator('#mvc_tree')).toBeVisible();
+
+  var pane = page.locator('.mvc_tree_wrapper_scroll');
+  var zoomOut = page.getByRole('button', { name: 'Zoom out' });
+  var zoomIn = page.getByRole('button', { name: 'Zoom in' });
+  var resetZoom = page.getByRole('button', { name: 'Reset zoom' });
+  var fitZoom = parseFloat(await pane.getAttribute('data-zoom'));
+
+  await expect(zoomOut).toBeDisabled();
+  await expect(zoomIn).toBeEnabled();
+  await expect(resetZoom).toBeEnabled();
+
+  await zoomIn.click();
+  expect(parseFloat(await pane.getAttribute('data-zoom'))).toBeGreaterThan(fitZoom);
+  await expect(zoomOut).toBeEnabled();
+  await expect(zoomIn).toBeEnabled();
+
+  for (var i = 0; i < 20; i++) {
+    if (await zoomIn.isDisabled()) {
+      break;
+    }
+    await zoomIn.click();
+  }
+  expect(parseFloat(await pane.getAttribute('data-zoom'))).toBeCloseTo(2.5, 3);
+  await expect(zoomIn).toBeDisabled();
+  await expect(zoomOut).toBeEnabled();
+  await expect(resetZoom).toBeEnabled();
+
+  await zoomOut.click();
+  expect(parseFloat(await pane.getAttribute('data-zoom'))).toBeLessThan(2.5);
+  await expect(zoomIn).toBeEnabled();
+  await expect(zoomOut).toBeEnabled();
+
+  for (var j = 0; j < 20; j++) {
+    if (await zoomOut.isDisabled()) {
+      break;
+    }
+    await zoomOut.click();
+  }
+  expect(parseFloat(await pane.getAttribute('data-zoom'))).toBeCloseTo(fitZoom, 3);
+  await expect(zoomOut).toBeDisabled();
+  await expect(zoomIn).toBeEnabled();
+
+  await zoomIn.click();
+  await expect(zoomOut).toBeEnabled();
+  await resetZoom.click();
+  expect(parseFloat(await pane.getAttribute('data-zoom'))).toBeCloseTo(fitZoom, 3);
+  await expect(zoomOut).toBeDisabled();
+  await expect(zoomIn).toBeEnabled();
+  await expect(resetZoom).toBeEnabled();
 });
 
 test('legend comes before the tree canvas', async function({ page }) {

@@ -24,6 +24,14 @@ export function clampZoom(value, paneWidth) {
   return next;
 }
 
+export function atMinZoom(zoom, paneWidth) {
+  return zoom <= minZoom(paneWidth);
+}
+
+export function atMaxZoom(zoom) {
+  return zoom >= MAX_ZOOM;
+}
+
 export function fitZoom(paneWidth) {
   return minZoom(paneWidth);
 }

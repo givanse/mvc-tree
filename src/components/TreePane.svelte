@@ -4,6 +4,8 @@
   import {
     TREE_NATURAL_WIDTH,
     ZOOM_STEP,
+    atMaxZoom,
+    atMinZoom,
     clampZoom,
     fitZoom,
     pinchDistance,
@@ -16,6 +18,7 @@
   let paneEl = $state(null);
   let wrapperEl = $state(null);
   let zoom = $state(1);
+  let paneWidth = $state(0);
   let userAdjusted = $state(false);
   let naturalHeight = $state(2878);
   let pointers = new Map();
@@ -25,6 +28,8 @@
 
   let stageWidth = $derived(TREE_NATURAL_WIDTH * zoom);
   let stageHeight = $derived(naturalHeight * zoom);
+  let zoomOutDisabled = $derived(atMinZoom(zoom, paneWidth));
+  let zoomInDisabled = $derived(atMaxZoom(zoom));
 
   function measureNaturalHeight() {
     if (!wrapperEl) {
@@ -36,23 +41,25 @@
     }
   }
 
-  function paneWidth() {
-    return paneEl ? paneEl.clientWidth : 0;
+  function syncPaneWidth() {
+    paneWidth = paneEl ? paneEl.clientWidth : 0;
   }
 
   function applyFit() {
     if (userAdjusted || !paneEl) {
       return;
     }
-    zoom = fitZoom(paneEl.clientWidth);
+    syncPaneWidth();
+    zoom = fitZoom(paneWidth);
   }
 
   function clampToPane(nextZoom) {
-    return clampZoom(nextZoom, paneWidth());
+    return clampZoom(nextZoom, paneWidth);
   }
 
   function onPaneResize() {
     measureNaturalHeight();
+    syncPaneWidth();
     if (userAdjusted) {
       zoom = clampToPane(zoom);
       return;
@@ -91,12 +98,12 @@
 
   function zoomIn() {
     markAdjusted();
-    setZoom(zoomBy(zoom, ZOOM_STEP, paneWidth()));
+    setZoom(zoomBy(zoom, ZOOM_STEP, paneWidth));
   }
 
   function zoomOut() {
     markAdjusted();
-    setZoom(zoomBy(zoom, -ZOOM_STEP, paneWidth()));
+    setZoom(zoomBy(zoom, -ZOOM_STEP, paneWidth));
   }
 
   function resetZoom() {
@@ -145,7 +152,7 @@
     event.preventDefault();
     markAdjusted();
     var direction = event.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP;
-    setZoom(zoomBy(zoom, direction, paneWidth()), event.clientX, event.clientY);
+    setZoom(zoomBy(zoom, direction, paneWidth), event.clientX, event.clientY);
   }
 
   function onTouchMove(event) {
@@ -165,6 +172,7 @@
 
   onMount(function() {
     measureNaturalHeight();
+    syncPaneWidth();
     applyFit();
 
     var resizeObserver = null;
@@ -198,9 +206,9 @@
 
 <div class="tree-canvas">
   <div class="tree-zoom-controls" role="group" aria-label="Tree zoom">
-    <button type="button" class="tree-zoom-button" onclick={zoomOut} aria-label="Zoom out">−</button>
+    <button type="button" class="tree-zoom-button" onclick={zoomOut} disabled={zoomOutDisabled} aria-label="Zoom out">−</button>
     <button type="button" class="tree-zoom-button" onclick={resetZoom} aria-label="Reset zoom">Reset</button>
-    <button type="button" class="tree-zoom-button" onclick={zoomIn} aria-label="Zoom in">+</button>
+    <button type="button" class="tree-zoom-button" onclick={zoomIn} disabled={zoomInDisabled} aria-label="Zoom in">+</button>
   </div>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div

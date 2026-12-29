@@ -177,6 +177,13 @@ main h1 {
   font-size: 1rem;
 }
 
+.tree-zoom-button:disabled {
+  color: #666666;
+  background: #eeeeee;
+  border-color: #999999;
+  cursor: not-allowed;
+}
+
 a sup {
   margin-left: 0.1875rem;
 }
@@ -803,6 +810,12 @@ a sup {
     color: #f5f5f5;
     background: #1e1e1e;
     border-color: #d0d0d0;
+  }
+
+  .tree-zoom-button:disabled {
+    color: #888888;
+    background: #2a2a2a;
+    border-color: #666666;
   }
 
   .panel-primary > .panel-heading {
