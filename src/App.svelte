@@ -5,11 +5,30 @@
   import MvcTreeSvg from './components/MvcTreeSvg.svelte';
   import ArticlePanel from './components/ArticlePanel.svelte';
   import { loadTreeData } from './lib/data.js';
+  import { relationshipItems } from './lib/tree-relationships.js';
   import { parseDeepLink } from '../app/lib/deep-link.js';
   import { focusEntry } from './lib/scroll.js';
 
   const data = loadTreeData();
+  const relationships = relationshipItems(data);
   const deepLink = parseDeepLink(typeof window === 'undefined' ? {} : window.location);
+
+  let selectedId = $state('');
+  let lastViewedId = $state('');
+
+  function isTreeNode(id) {
+    return Boolean(id && data.byId[id]);
+  }
+
+  function openNode(id) {
+    selectedId = id;
+    lastViewedId = '';
+  }
+
+  function returnToTree(id) {
+    lastViewedId = id;
+    selectedId = '';
+  }
 
   function entryIdFromHash() {
     var parsed = parseDeepLink(window.location);
@@ -21,12 +40,18 @@
     if (!id || id === 'entries' || id === 'mvc_tree' || id === 'top') {
       return;
     }
+    if (isTreeNode(id) && !(lastViewedId === id && selectedId === '')) {
+      openNode(id);
+    }
     focusEntry(id);
   }
 
   onMount(function() {
     window.addEventListener('hashchange', onHashChange);
     if (deepLink.id) {
+      if (isTreeNode(deepLink.id)) {
+        openNode(deepLink.id);
+      }
       focusEntry(deepLink.id);
     }
     return function() {
@@ -35,6 +60,7 @@
   });
 </script>
 
+<a class="skip-link" href="#entries">Skip to entries</a>
 <Navbar page="index" />
 <main>
   <h1>How MVC and related UI patterns evolved since 1979. Tap a pattern to read about it.</h1>
@@ -64,12 +90,20 @@
     aria-label="MVC family tree diagram"
   >
     <div class="mvc_tree_wrapper">
-      <MvcTreeSvg {data} />
+      <MvcTreeSvg {data} {selectedId} {lastViewedId} {openNode} />
     </div>
+  </div>
+  <div class="visually-hidden tree-relationships">
+    <h2>Pattern relationships</h2>
+    <ul>
+      {#each relationships as item (item.id)}
+        <li>{item.text}</li>
+      {/each}
+    </ul>
   </div>
   <div class="container entries" id="entries">
     {#each data.gridNodes as node (node.id)}
-      <ArticlePanel {node} dpatterns={data.dpatterns} compareTo={deepLink.id === node.id ? deepLink.compareTo : ''} />
+      <ArticlePanel {node} dpatterns={data.dpatterns} compareTo={deepLink.id === node.id ? deepLink.compareTo : ''} {returnToTree} />
     {/each}
   </div>
 </main>

@@ -344,6 +344,77 @@ test('custom 404 page is in the build', async function({ page }) {
   await expect(page.getByRole('link', { name: 'Go to MVC Family Tree' })).toHaveAttribute('href', '/');
 });
 
+test('tab from the top shows Skip to entries and moves to entries', async function({ page }) {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  var skip = page.getByRole('link', { name: 'Skip to entries' });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeVisible();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#entries/);
+  await expect(page.locator('#entries')).toBeInViewport();
+});
+
+test('page html contains MVC relationship text', async function({ page, request }) {
+  var response = await request.get('/');
+  var prerendered = await response.text();
+  expect(prerendered).toContain('Skip to entries');
+  expect(prerendered).toContain('MVC, 1979');
+  expect(prerendered).toContain('Evolved into');
+  expect(prerendered).toContain('MVC, 1979. Evolved into: MVC Burbeck, MVP. Related: none.');
+
+  await page.goto('/');
+  var html = await page.content();
+  expect(html).toContain('MVC, 1979');
+  expect(html).toContain('Evolved into');
+  await expect(page.locator('.tree-relationships li')).toHaveCount(45);
+});
+
+test('hovering a node changes its stroke width', async function({ page }) {
+  await page.goto('/');
+  var shape = page.locator('#mvc_tree .g_mvc79 .node_design');
+  var before = await shape.evaluate(function(el) {
+    return parseFloat(getComputedStyle(el).strokeWidth);
+  });
+  await page.locator('#mvc_tree .g_mvc79').hover();
+  var after = await shape.evaluate(function(el) {
+    return parseFloat(getComputedStyle(el).strokeWidth);
+  });
+  expect(after).toBeGreaterThan(before);
+});
+
+test('opening MVC marks the node selected', async function({ page }) {
+  await page.goto('/');
+  await page.locator('svg .g_mvc79').click();
+  await expect(page).toHaveURL(/#mvc79/);
+  await expect(page.locator('#mvc_tree g[data-node-id="mvc79"]')).toHaveClass(/is-selected/);
+});
+
+test('back to tree shows Last viewed on that node', async function({ page }) {
+  await page.goto('/');
+  await page.locator('svg .g_mvc79').click();
+  await expect(page.locator('#mvc79')).toBeVisible();
+  await page.locator('#mvc79').getByRole('link', { name: 'Back to tree from MVC' }).click();
+  await expect(page).toHaveURL(/#mvc79/);
+  await expect(page.locator('#mvc_tree g[data-node-id="mvc79"]')).toHaveClass(/is-last-viewed/);
+  await expect(page.locator('#mvc_tree g[data-node-id="mvc79"]')).not.toHaveClass(/is-selected/);
+  await expect(page.locator('#mvc_tree .last-viewed-label')).toHaveText('Last viewed');
+  await expect(page.locator('#mvc_tree .last-viewed-label')).toBeVisible();
+  await expect(page.locator('#mvc_tree g[data-node-id="mvc79"]')).toHaveAttribute('aria-label', 'MVC, 1979, Last viewed');
+});
+
+test('js-disabled html still has entries, skip link, and relationship text', async function({ browser }) {
+  var context = await browser.newContext({ javaScriptEnabled: false });
+  var page = await context.newPage();
+  await page.goto('/');
+  var html = await page.content();
+  expect(html).toContain('Skip to entries');
+  expect(html).toContain('MVC, 1979. Evolved into: MVC Burbeck, MVP. Related: none.');
+  expect(html).toContain('Evolved into');
+  await expect(page.locator('.text_box_info')).toHaveCount(45);
+  await context.close();
+});
+
 test('site footer marks the end of the page', async function({ page }) {
   var paths = ['/', '/about/'];
   for (var i = 0; i < paths.length; i++) {

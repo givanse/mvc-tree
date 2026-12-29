@@ -25,6 +25,24 @@ input:focus,
   outline-offset: 2px;
 }
 
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: #ffffff;
+  color: #000000;
+  transform: translateY(-120%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -230,6 +248,44 @@ a sup {
 #mvc_tree g[data-node-id]:focus .node_tech {
   stroke: #000000;
   stroke-width: 5;
+}
+
+#mvc_tree g[data-node-id]:hover .node_design,
+#mvc_tree g[data-node-id]:hover .node_tech {
+  stroke-width: 5.5;
+}
+
+#mvc_tree g[data-node-id]:active .node_design,
+#mvc_tree g[data-node-id]:active .node_tech {
+  stroke-width: 7;
+}
+
+#mvc_tree g[data-node-id].is-selected,
+#mvc_tree g[data-node-id].is-last-viewed {
+  outline: 3px solid #000000;
+  outline-offset: 2px;
+}
+
+#mvc_tree g[data-node-id].is-selected .node_design,
+#mvc_tree g[data-node-id].is-selected .node_tech,
+#mvc_tree g[data-node-id].is-last-viewed .node_design,
+#mvc_tree g[data-node-id].is-last-viewed .node_tech {
+  stroke-width: 6.5;
+}
+
+.last-viewed-bg {
+  fill: #ffffff;
+  stroke: #000000;
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.last-viewed-label {
+  font-size: 14px;
+  font-family: monospace;
+  fill: #000000;
+  text-anchor: middle;
+  pointer-events: none;
 }
 
 .mvc_tree_wrapper_scroll {
