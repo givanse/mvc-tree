@@ -536,6 +536,24 @@ test('zoom controls sit above the tree column headers', async function({ page })
   }
 });
 
+test('enabled zoom buttons use a pointer cursor and disabled Zoom out uses not-allowed', async function({ page }) {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await expect(page.locator('#mvc_tree')).toBeVisible();
+
+  var zoomOut = page.getByRole('button', { name: 'Zoom out' });
+  var zoomIn = page.getByRole('button', { name: 'Zoom in' });
+  await expect(zoomOut).toBeDisabled();
+  await expect(zoomIn).toBeEnabled();
+
+  expect(await zoomIn.evaluate(function(el) {
+    return getComputedStyle(el).cursor;
+  })).toBe('pointer');
+  expect(await zoomOut.evaluate(function(el) {
+    return getComputedStyle(el).cursor;
+  })).toBe('not-allowed');
+});
+
 test('zoom buttons change the tree scale', async function({ page }) {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');

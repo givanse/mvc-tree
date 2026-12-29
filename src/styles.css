@@ -59,6 +59,10 @@ input:focus,
   outline-offset: 2px;
 }
 
+button:not(:disabled) {
+  cursor: pointer;
+}
+
 .skip-link {
   position: absolute;
   top: 0;
