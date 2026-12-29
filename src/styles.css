@@ -260,6 +260,28 @@ main h1 {
   display: none;
 }
 
+.tree-zoom-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 0.5rem;
+}
+
+.tree-zoom-button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: #000000;
+  background: #ffffff;
+  border: 1px solid #555555;
+}
+
+.tree-zoom-button[aria-label="Reset zoom"] {
+  font-size: 1rem;
+}
+
 a sup {
   margin-left: 0.1875rem;
 }
@@ -398,8 +420,13 @@ a sup {
 }
 
 .mvc_tree_wrapper_scroll {
-  overflow-x: auto;
+  overflow: auto;
   max-width: 100%;
+  touch-action: pan-x pan-y;
+}
+
+.mvc_tree_zoom_stage {
+  position: relative;
 }
 
 .mvc_tree_wrapper {
@@ -412,43 +439,24 @@ a sup {
 }
 
 .timeline-view {
-  display: block;
-}
-
-.full-tree-view {
   display: none;
 }
 
+.full-tree-view {
+  display: block;
+}
+
 .show-full-tree {
+  display: none;
+}
+
+.show-timeline {
   display: inline-flex;
   align-items: center;
 }
 
-.show-timeline {
-  display: none;
-}
-
 .selected-entry-panel {
   display: none;
-}
-
-@media (min-width: 1132px) {
-  .timeline-view {
-    display: none;
-  }
-
-  .full-tree-view {
-    display: block;
-  }
-
-  .show-full-tree {
-    display: none;
-  }
-
-  .show-timeline {
-    display: inline-flex;
-    align-items: center;
-  }
 }
 
 .diagram-shell[data-tree-view="timeline"] .timeline-view {
@@ -493,6 +501,22 @@ main:has(.diagram-shell[data-tree-view="full"]) .show-timeline {
 @media (max-width: 1131px) {
   .tree-swipe-hint {
     display: block;
+  }
+
+  .mvc_tree_wrapper_scroll {
+    max-height: min(70vh, 36rem);
+  }
+
+  #mvc_tree .node_header_title,
+  #mvc_tree .node_txt,
+  #mvc_tree .node_txt_auth,
+  #mvc_tree .year_line_txt,
+  #mvc_tree .last-viewed-label {
+    font-size: 11px;
+  }
+
+  #mvc_tree .node_header {
+    font-size: 13px;
   }
 
   body {
@@ -911,6 +935,7 @@ main:has(.diagram-shell[data-tree-view="full"]) .show-timeline {
   .form-control,
   .decade-filter,
   .view-toggle,
+  .tree-zoom-button,
   .compare-clear,
   .bottom-bar-control,
   .panel,

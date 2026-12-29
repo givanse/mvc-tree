@@ -2,7 +2,7 @@
   import { onMount, tick } from 'svelte';
   import Navbar from './components/Navbar.svelte';
   import Footer from './components/Footer.svelte';
-  import MvcTreeSvg from './components/MvcTreeSvg.svelte';
+  import TreePane from './components/TreePane.svelte';
   import ArticlePanel from './components/ArticlePanel.svelte';
   import { loadTreeData } from './lib/data.js';
   import { relationshipItems } from './lib/tree-relationships.js';
@@ -173,18 +173,7 @@
     </section>
 
     <div class="full-tree-view">
-      <p class="tree-swipe-hint">Swipe sideways to see the rest of the tree.</p>
-      <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-      <div
-        class="mvc_tree_wrapper_scroll"
-        tabindex="0"
-        role="region"
-        aria-label="MVC family tree diagram"
-      >
-        <div class="mvc_tree_wrapper">
-          <MvcTreeSvg {data} {selectedId} {lastViewedId} {openNode} />
-        </div>
-      </div>
+      <TreePane {data} {selectedId} {lastViewedId} {openNode} />
     </div>
   </div>
 

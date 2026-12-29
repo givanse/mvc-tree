@@ -1,5 +1,3 @@
-export var DIAGRAM_MIN_WIDTH = 1132;
-
 export var DECADE_STARTS = ['1970', '1980', '1990', '2000', '2010', '2020'];
 
 export function yearNumber(year) {
@@ -73,11 +71,5 @@ export function timelineGroups(nodes, query, decade) {
 }
 
 export function defaultTreeView() {
-  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
-    return 'full';
-  }
-  if (window.matchMedia('(min-width: ' + DIAGRAM_MIN_WIDTH + 'px)').matches) {
-    return 'full';
-  }
-  return 'timeline';
+  return 'full';
 }

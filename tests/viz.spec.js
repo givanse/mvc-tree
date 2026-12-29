@@ -238,12 +238,15 @@ test('article up arrow returns to the tree node', async function({ page }) {
 test('article up arrow brings an overflowed tree node into view', async function({ page }) {
   await page.setViewportSize({ width: 375, height: 667 });
   await page.goto('/#react');
-  await page.getByRole('button', { name: 'Show full tree' }).click();
 
   var panel = page.locator('#react');
   await expect(panel).toBeVisible();
   await panel.scrollIntoViewIfNeeded();
   await expect(panel).toBeInViewport();
+
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await page.getByRole('button', { name: 'Zoom in' }).click();
 
   var wrapper = page.locator('.mvc_tree_wrapper_scroll');
   expect(await wrapper.evaluate(function(el) {
@@ -417,19 +420,28 @@ test('js-disabled html still has entries, skip link, and relationship text', asy
   await context.close();
 });
 
-test('mobile timeline is visible at 390px', async function({ page }) {
+test('mobile tree is visible at 390px', async function({ page }) {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('#timeline')).toBeVisible();
-  await expect(page.locator('#timeline .timeline-item').first()).toBeVisible();
-  await expect(page.locator('#mvc_tree')).toBeHidden();
+  await expect(page.locator('#mvc_tree')).toBeVisible();
+  await expect(page.locator('#timeline')).toBeHidden();
+  await expect(page.locator('#mvc_tree .g_mvc79')).toBeVisible();
   var searchBox = await page.locator('#entry-search').boundingBox();
   expect(searchBox.height).toBeGreaterThanOrEqual(44);
+
+  var textSize = await page.locator('#mvc_tree .node_txt').first().evaluate(function(el) {
+    var svg = el.ownerSVGElement;
+    var box = svg.getBoundingClientRect();
+    var fontSize = parseFloat(getComputedStyle(el).fontSize);
+    return fontSize * (box.width / 1092);
+  });
+  expect(textSize).toBeLessThan(14);
 });
 
 test('search filters the timeline', async function({ page }) {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
+  await page.getByRole('button', { name: 'Show timeline' }).click();
   await page.locator('#entry-search').fill('React');
   await expect(page.locator('#timeline .timeline-item')).toHaveCount(1);
   await expect(page.locator('#timeline .timeline-item')).toContainText('React');
@@ -439,6 +451,7 @@ test('search filters the timeline', async function({ page }) {
 test('decade filter works', async function({ page }) {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
+  await page.getByRole('button', { name: 'Show timeline' }).click();
   await page.getByRole('button', { name: '1970s' }).click();
   var items = page.locator('#timeline .timeline-item');
   await expect(items).toHaveCount(2);
@@ -459,22 +472,46 @@ test('bottom bar controls are 44px', async function({ page }) {
   }
 });
 
-test('Show full tree reveals the SVG', async function({ page }) {
+test('zoom buttons change the tree scale', async function({ page }) {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.locator('#mvc_tree')).toBeHidden();
-  await page.getByRole('button', { name: 'Show full tree' }).click();
   await expect(page.locator('#mvc_tree')).toBeVisible();
+
+  var pane = page.locator('.mvc_tree_wrapper_scroll');
+  var startZoom = parseFloat(await pane.getAttribute('data-zoom'));
+  var startWidth = await page.locator('#mvc_tree').evaluate(function(el) {
+    return el.getBoundingClientRect().width;
+  });
+
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  var zoomedIn = parseFloat(await pane.getAttribute('data-zoom'));
+  var zoomedInWidth = await page.locator('#mvc_tree').evaluate(function(el) {
+    return el.getBoundingClientRect().width;
+  });
+  expect(zoomedIn).toBeGreaterThan(startZoom);
+  expect(zoomedInWidth).toBeGreaterThan(startWidth);
+
+  await page.getByRole('button', { name: 'Zoom out' }).click();
+  var zoomedOut = parseFloat(await pane.getAttribute('data-zoom'));
+  expect(zoomedOut).toBeLessThan(zoomedIn);
+});
+
+test('desktop tree keeps readable labels and can zoom', async function({ page }) {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await expect(page.locator('#mvc_tree')).toBeVisible();
+
   var textSize = await page.locator('#mvc_tree .node_txt').first().evaluate(function(el) {
     var svg = el.ownerSVGElement;
     var box = svg.getBoundingClientRect();
-    return 14 * (box.width / 1092);
+    return parseFloat(getComputedStyle(el).fontSize) * (box.width / 1092);
   });
   expect(textSize).toBeGreaterThanOrEqual(14);
-  var wrapper = page.locator('.mvc_tree_wrapper_scroll');
-  expect(await wrapper.evaluate(function(el) {
-    return el.scrollWidth > el.clientWidth;
-  })).toBe(true);
+
+  var pane = page.locator('.mvc_tree_wrapper_scroll');
+  expect(parseFloat(await pane.getAttribute('data-zoom'))).toBe(1);
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  expect(parseFloat(await pane.getAttribute('data-zoom'))).toBeGreaterThan(1);
 });
 
 test('desktop selected entry sits beside the tree', async function({ page }) {
