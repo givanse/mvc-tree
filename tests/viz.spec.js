@@ -448,18 +448,6 @@ test('search filters the timeline', async function({ page }) {
   await expect(page.locator('.text_box_info')).toHaveCount(45);
 });
 
-test('decade filter works', async function({ page }) {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Show timeline' }).click();
-  await page.getByRole('button', { name: '1970s' }).click();
-  var items = page.locator('#timeline .timeline-item');
-  await expect(items).toHaveCount(2);
-  await expect(items.nth(0)).toContainText('1979');
-  await expect(items.nth(1)).toContainText('1979');
-  await expect(page.locator('#timeline')).not.toContainText('React');
-});
-
 test('bottom bar controls are 44px', async function({ page }) {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');

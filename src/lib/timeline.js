@@ -1,4 +1,4 @@
-export var DECADE_STARTS = ['1970', '1980', '1990', '2000', '2010', '2020'];
+var DECADE_STARTS = ['1970', '1980', '1990', '2000', '2010', '2020'];
 
 export function yearNumber(year) {
   var parsed = parseInt(year, 10);
@@ -20,11 +20,7 @@ export function nodeKindLabel(node) {
   return 'Pattern';
 }
 
-export function nodeMatchesFilters(node, query, decade) {
-  if (decade && decadeForYear(node.year) !== decade) {
-    return false;
-  }
-
+export function nodeMatchesFilters(node, query) {
   var needle = String(query || '').trim().toLowerCase();
   if (!needle) {
     return true;
@@ -39,7 +35,7 @@ export function nodeMatchesFilters(node, query, decade) {
   return haystack.indexOf(needle) !== -1;
 }
 
-export function timelineGroups(nodes, query, decade) {
+export function timelineGroups(nodes, query) {
   var groups = [];
   var byDecade = {};
 
@@ -48,7 +44,7 @@ export function timelineGroups(nodes, query, decade) {
   });
 
   nodes.forEach(function(node) {
-    if (!nodeMatchesFilters(node, query, decade)) {
+    if (!nodeMatchesFilters(node, query)) {
       return;
     }
     var start = decadeForYear(node.year);

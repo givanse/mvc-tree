@@ -9,7 +9,6 @@
   import { parseDeepLink } from '../app/lib/deep-link.js';
   import { focusEntry, focusTreeNode } from './lib/scroll.js';
   import {
-    DECADE_STARTS,
     defaultTreeView,
     nodeKindLabel,
     timelineGroups
@@ -22,11 +21,10 @@
   let selectedId = $state('');
   let lastViewedId = $state('');
   let query = $state('');
-  let decade = $state('');
   let treeView = $state('full');
   let viewReady = $state(false);
 
-  let visibleTimeline = $derived(timelineGroups(data.gridNodes, query, decade));
+  let visibleTimeline = $derived(timelineGroups(data.gridNodes, query));
   let selectedNode = $derived(selectedId ? data.byId[selectedId] : null);
   let currentEntryId = $derived(selectedId || lastViewedId);
 
@@ -69,10 +67,6 @@
 
   function showTimeline() {
     treeView = 'timeline';
-  }
-
-  function setDecade(nextDecade) {
-    decade = nextDecade;
   }
 
   function focusSearch() {
@@ -121,22 +115,6 @@
       bind:value={query}
       autocomplete="off"
     >
-    <div class="decade-filters" role="group" aria-label="Filter by decade">
-      <button
-        type="button"
-        class="decade-filter"
-        aria-pressed={decade === ''}
-        onclick={function() { setDecade(''); }}
-      >All decades</button>
-      {#each DECADE_STARTS as start (start)}
-        <button
-          type="button"
-          class="decade-filter"
-          aria-pressed={decade === start}
-          onclick={function() { setDecade(start); }}
-        >{start}s</button>
-      {/each}
-    </div>
   </div>
 
   <div class="view-controls">

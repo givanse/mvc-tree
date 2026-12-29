@@ -207,14 +207,12 @@ main h1 {
   border-radius: 4px;
 }
 
-.decade-filters,
 .view-controls {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-.decade-filter,
 .view-toggle,
 .compare-clear {
   min-width: 2.75rem;
@@ -224,12 +222,6 @@ main h1 {
   color: #000000;
   background: #ffffff;
   border: 1px solid #555555;
-}
-
-.decade-filter[aria-pressed="true"] {
-  font-weight: 600;
-  outline: 3px solid #000000;
-  outline-offset: 2px;
 }
 
 .timeline-list {
@@ -933,7 +925,6 @@ main:has(.diagram-shell[data-tree-view="full"]) .show-timeline {
 
   .entry-search,
   .form-control,
-  .decade-filter,
   .view-toggle,
   .tree-zoom-button,
   .compare-clear,
@@ -945,10 +936,6 @@ main:has(.diagram-shell[data-tree-view="full"]) .show-timeline {
     color: #f5f5f5;
     background: #1e1e1e;
     border-color: #d0d0d0;
-  }
-
-  .decade-filter[aria-pressed="true"] {
-    outline-color: #ffffff;
   }
 
   .timeline-item,
