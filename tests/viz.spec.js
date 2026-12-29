@@ -424,10 +424,7 @@ test('mobile tree is visible at 390px', async function({ page }) {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await expect(page.locator('#mvc_tree')).toBeVisible();
-  await expect(page.locator('#timeline')).toBeHidden();
   await expect(page.locator('#mvc_tree .g_mvc79')).toBeVisible();
-  var searchBox = await page.locator('#entry-search').boundingBox();
-  expect(searchBox.height).toBeGreaterThanOrEqual(44);
 
   var textSize = await page.locator('#mvc_tree .node_txt').first().evaluate(function(el) {
     var svg = el.ownerSVGElement;
@@ -438,22 +435,12 @@ test('mobile tree is visible at 390px', async function({ page }) {
   expect(textSize).toBeLessThan(14);
 });
 
-test('search filters the timeline', async function({ page }) {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
-  await page.getByRole('button', { name: 'Show timeline' }).click();
-  await page.locator('#entry-search').fill('React');
-  await expect(page.locator('#timeline .timeline-item')).toHaveCount(1);
-  await expect(page.locator('#timeline .timeline-item')).toContainText('React');
-  await expect(page.locator('.text_box_info')).toHaveCount(45);
-});
-
 test('bottom bar controls are 44px', async function({ page }) {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   var controls = page.locator('.mobile-bottom-bar .bottom-bar-control');
-  await expect(controls).toHaveCount(3);
-  for (var i = 0; i < 3; i++) {
+  await expect(controls).toHaveCount(2);
+  for (var i = 0; i < 2; i++) {
     var box = await controls.nth(i).boundingBox();
     expect(box.width).toBeGreaterThanOrEqual(44);
     expect(box.height).toBeGreaterThanOrEqual(44);

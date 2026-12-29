@@ -8,11 +8,6 @@
   import { relationshipItems } from './lib/tree-relationships.js';
   import { parseDeepLink } from '../app/lib/deep-link.js';
   import { focusEntry, focusTreeNode } from './lib/scroll.js';
-  import {
-    defaultTreeView,
-    nodeKindLabel,
-    timelineGroups
-  } from './lib/timeline.js';
 
   const data = loadTreeData();
   const relationships = relationshipItems(data);
@@ -20,11 +15,7 @@
 
   let selectedId = $state('');
   let lastViewedId = $state('');
-  let query = $state('');
-  let treeView = $state('full');
-  let viewReady = $state(false);
 
-  let visibleTimeline = $derived(timelineGroups(data.gridNodes, query));
   let selectedNode = $derived(selectedId ? data.byId[selectedId] : null);
   let currentEntryId = $derived(selectedId || lastViewedId);
 
@@ -40,7 +31,6 @@
   async function returnToTree(id) {
     lastViewedId = id;
     selectedId = '';
-    treeView = 'full';
     await tick();
     focusTreeNode(id);
   }
@@ -52,7 +42,7 @@
 
   function onHashChange() {
     var id = entryIdFromHash();
-    if (!id || id === 'entries' || id === 'mvc_tree' || id === 'top' || id === 'timeline' || id === 'entry-search') {
+    if (!id || id === 'entries' || id === 'mvc_tree' || id === 'top') {
       return;
     }
     if (isTreeNode(id) && !(lastViewedId === id && selectedId === '')) {
@@ -61,33 +51,14 @@
     focusEntry(id);
   }
 
-  function showFullTree() {
-    treeView = 'full';
-  }
-
-  function showTimeline() {
-    treeView = 'timeline';
-  }
-
-  function focusSearch() {
-    var input = document.getElementById('entry-search');
-    if (!input) {
-      return;
-    }
-    input.focus();
-    input.scrollIntoView({ block: 'center' });
-  }
-
   function goToTree() {
-    var target = document.getElementById(treeView === 'full' ? 'mvc_tree' : 'timeline');
+    var target = document.getElementById('mvc_tree');
     if (target) {
       target.scrollIntoView({ block: 'start' });
     }
   }
 
   onMount(function() {
-    treeView = defaultTreeView();
-    viewReady = true;
     window.addEventListener('hashchange', onHashChange);
     if (deepLink.id) {
       if (isTreeNode(deepLink.id)) {
@@ -106,53 +77,9 @@
 <main>
   <h1>How MVC and related UI patterns evolved since 1979. Tap a pattern to read about it.</h1>
 
-  <div class="entry-filters" id="entry-search-panel">
-    <label class="search-label" for="entry-search">Search entries</label>
-    <input
-      id="entry-search"
-      class="form-control entry-search"
-      type="search"
-      bind:value={query}
-      autocomplete="off"
-    >
-  </div>
-
-  <div class="view-controls">
-    <button type="button" class="view-toggle show-full-tree" onclick={showFullTree}>Show full tree</button>
-    <button type="button" class="view-toggle show-timeline" onclick={showTimeline}>Show timeline</button>
-  </div>
-
   <div class="reading-layout">
-  <div
-    class="diagram-shell"
-    data-tree-view={viewReady ? treeView : undefined}
-  >
-    <section class="timeline-view" id="timeline" aria-labelledby="timeline-heading">
-      <h2 id="timeline-heading">Timeline</h2>
-      {#if visibleTimeline.length === 0}
-        <p>No entries match this search.</p>
-      {/if}
-      {#each visibleTimeline as group (group.decade)}
-        <section class="timeline-decade" aria-labelledby={'decade-' + group.decade}>
-          <h3 id={'decade-' + group.decade}>{group.decade}s</h3>
-          <ol class="timeline-list">
-            {#each group.nodes as node (node.id)}
-              <li>
-                <a class="timeline-item" href={'#' + node.id}>
-                  <span class="timeline-name">{node.name}</span>
-                  <span class="timeline-year">{node.year}</span>
-                  <span class="timeline-kind">{nodeKindLabel(node)}</span>
-                </a>
-              </li>
-            {/each}
-          </ol>
-        </section>
-      {/each}
-    </section>
-
-    <div class="full-tree-view">
-      <TreePane {data} {selectedId} {lastViewedId} {openNode} />
-    </div>
+  <div class="diagram-shell">
+    <TreePane {data} {selectedId} {lastViewedId} {openNode} />
   </div>
 
   <div class="tree-legend">
@@ -198,7 +125,6 @@
 </main>
 <nav class="mobile-bottom-bar" aria-label="Page">
   <button type="button" class="bottom-bar-control" onclick={goToTree}>Tree</button>
-  <button type="button" class="bottom-bar-control" onclick={focusSearch}>Search</button>
   {#if currentEntryId && data.byId[currentEntryId]}
     <a class="bottom-bar-control" href={'#' + currentEntryId}>{data.byId[currentEntryId].name}</a>
   {:else}
