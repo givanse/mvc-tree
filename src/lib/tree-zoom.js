@@ -1,15 +1,22 @@
 export var TREE_NATURAL_WIDTH = 1100;
-export var MIN_ZOOM = 0.28;
 export var MAX_ZOOM = 2.5;
 export var ZOOM_STEP = 0.2;
 
-export function clampZoom(value) {
+export function minZoom(paneWidth) {
+  if (!paneWidth || paneWidth >= TREE_NATURAL_WIDTH) {
+    return 1;
+  }
+  return paneWidth / TREE_NATURAL_WIDTH;
+}
+
+export function clampZoom(value, paneWidth) {
   var next = Number(value);
   if (!isFinite(next)) {
     return 1;
   }
-  if (next < MIN_ZOOM) {
-    return MIN_ZOOM;
+  var min = minZoom(paneWidth);
+  if (next < min) {
+    return min;
   }
   if (next > MAX_ZOOM) {
     return MAX_ZOOM;
@@ -18,14 +25,11 @@ export function clampZoom(value) {
 }
 
 export function fitZoom(paneWidth) {
-  if (!paneWidth || paneWidth >= TREE_NATURAL_WIDTH) {
-    return 1;
-  }
-  return clampZoom(paneWidth / TREE_NATURAL_WIDTH);
+  return minZoom(paneWidth);
 }
 
-export function zoomBy(current, delta) {
-  return clampZoom(current + delta);
+export function zoomBy(current, delta, paneWidth) {
+  return clampZoom(current + delta, paneWidth);
 }
 
 export function pinchDistance(first, second) {

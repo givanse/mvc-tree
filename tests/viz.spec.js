@@ -477,6 +477,20 @@ test('zoom buttons change the tree scale', async function({ page }) {
   await page.getByRole('button', { name: 'Zoom out' }).click();
   var zoomedOut = parseFloat(await pane.getAttribute('data-zoom'));
   expect(zoomedOut).toBeLessThan(zoomedIn);
+
+  for (var i = 0; i < 12; i++) {
+    await page.getByRole('button', { name: 'Zoom out' }).click();
+  }
+  var minZoom = parseFloat(await pane.getAttribute('data-zoom'));
+  expect(minZoom).toBeCloseTo(startZoom, 3);
+  var sizes = await pane.evaluate(function(el) {
+    var stage = el.querySelector('.mvc_tree_zoom_stage');
+    return {
+      paneWidth: el.clientWidth,
+      canvasWidth: stage.getBoundingClientRect().width
+    };
+  });
+  expect(sizes.canvasWidth).toBeGreaterThanOrEqual(sizes.paneWidth - 2);
 });
 
 test('desktop tree keeps readable labels and can zoom', async function({ page }) {

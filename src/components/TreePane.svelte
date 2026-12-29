@@ -36,6 +36,10 @@
     }
   }
 
+  function paneWidth() {
+    return paneEl ? paneEl.clientWidth : 0;
+  }
+
   function applyFit() {
     if (userAdjusted || !paneEl) {
       return;
@@ -43,14 +47,27 @@
     zoom = fitZoom(paneEl.clientWidth);
   }
 
+  function clampToPane(nextZoom) {
+    return clampZoom(nextZoom, paneWidth());
+  }
+
+  function onPaneResize() {
+    measureNaturalHeight();
+    if (userAdjusted) {
+      zoom = clampToPane(zoom);
+      return;
+    }
+    applyFit();
+  }
+
   async function setZoom(nextZoom, clientX, clientY) {
     if (!paneEl) {
-      zoom = clampZoom(nextZoom);
+      zoom = clampToPane(nextZoom);
       return;
     }
 
     var previous = zoom;
-    var next = clampZoom(nextZoom);
+    var next = clampToPane(nextZoom);
     if (next === previous) {
       return;
     }
@@ -74,12 +91,12 @@
 
   function zoomIn() {
     markAdjusted();
-    setZoom(zoomBy(zoom, ZOOM_STEP));
+    setZoom(zoomBy(zoom, ZOOM_STEP, paneWidth()));
   }
 
   function zoomOut() {
     markAdjusted();
-    setZoom(zoomBy(zoom, -ZOOM_STEP));
+    setZoom(zoomBy(zoom, -ZOOM_STEP, paneWidth()));
   }
 
   function resetZoom() {
@@ -128,7 +145,7 @@
     event.preventDefault();
     markAdjusted();
     var direction = event.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP;
-    setZoom(zoomBy(zoom, direction), event.clientX, event.clientY);
+    setZoom(zoomBy(zoom, direction, paneWidth()), event.clientX, event.clientY);
   }
 
   function onTouchMove(event) {
@@ -152,17 +169,14 @@
 
     var resizeObserver = null;
     if (typeof ResizeObserver === 'function' && paneEl) {
-      resizeObserver = new ResizeObserver(function() {
-        measureNaturalHeight();
-        applyFit();
-      });
+      resizeObserver = new ResizeObserver(onPaneResize);
       resizeObserver.observe(paneEl);
       if (wrapperEl) {
         resizeObserver.observe(wrapperEl);
       }
     }
 
-    window.addEventListener('resize', applyFit);
+    window.addEventListener('resize', onPaneResize);
 
     if (paneEl) {
       paneEl.addEventListener('wheel', onWheel, { passive: false });
@@ -170,7 +184,7 @@
     }
 
     return function() {
-      window.removeEventListener('resize', applyFit);
+      window.removeEventListener('resize', onPaneResize);
       if (resizeObserver) {
         resizeObserver.disconnect();
       }
