@@ -416,6 +416,62 @@ test('back to tree marks the node with a border and focuses it', async function(
   expect(animation).toContain('last-viewed-arrive');
 });
 
+test('back to tree pulse starts after the node is on screen', async function({ page }) {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/#flux');
+  var node = page.locator('#mvc_tree g[data-node-id="flux"]').first();
+  await expect(page.locator('#flux')).toBeInViewport();
+  await expect(node).not.toBeInViewport();
+
+  await page.evaluate(function() {
+    window.__pulseWhileHidden = false;
+    window.__pulseWhileVisible = false;
+    function nodeIsOnScreen(el) {
+      var rect = el.getBoundingClientRect();
+      var wrap = document.querySelector('.mvc_tree_wrapper_scroll');
+      var wrapRect = wrap.getBoundingClientRect();
+      var inWindow = rect.bottom > 0 && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+      var inPane = rect.bottom > wrapRect.top && rect.top < wrapRect.bottom && rect.right > wrapRect.left && rect.left < wrapRect.right;
+      return inWindow && inPane && rect.width > 0 && rect.height > 0;
+    }
+    function sample() {
+      var el = document.querySelector('#mvc_tree g[data-node-id="flux"]');
+      if (!el) {
+        return;
+      }
+      if (getComputedStyle(el).animationName.indexOf('last-viewed-arrive') === -1) {
+        return;
+      }
+      if (nodeIsOnScreen(el)) {
+        window.__pulseWhileVisible = true;
+      } else {
+        window.__pulseWhileHidden = true;
+      }
+    }
+    var started = performance.now();
+    function loop() {
+      sample();
+      if (performance.now() - started < 3500) {
+        requestAnimationFrame(loop);
+      }
+    }
+    requestAnimationFrame(loop);
+  });
+
+  await page.locator('#flux').getByRole('link', { name: 'Back to tree from Flux' }).click();
+  await waitForSettledBox(node);
+  await expect(node).toBeInViewport();
+  await page.waitForTimeout(700);
+  var pulse = await page.evaluate(function() {
+    return {
+      hidden: window.__pulseWhileHidden,
+      visible: window.__pulseWhileVisible
+    };
+  });
+  expect(pulse.hidden).toBe(false);
+  expect(pulse.visible).toBe(true);
+});
+
 test('js-disabled html still has entries, skip link, and relationship text', async function({ browser }) {
   var context = await browser.newContext({ javaScriptEnabled: false });
   var page = await context.newPage();
