@@ -51,13 +51,6 @@
     return names;
   }
 
-  function isFirstTechnologyGroup(index) {
-    if (index === 0) {
-      return true;
-    }
-    return technologyGroups[index].node.id !== technologyGroups[index - 1].node.id;
-  }
-
   function activateNode(nodeId) {
     openNode(nodeId);
     window.location.hash = nodeId;
@@ -120,35 +113,27 @@
       data-node-id={node.id}
       tabindex="0"
       role="link"
-      aria-label={node.name + ', ' + node.year + (lastViewedId === node.id ? ', Last viewed' : '')}
+      aria-label={node.name + ', ' + node.year}
       onclick={onNodeClick}
       onkeydown={onNodeKey}
     >
       <rect class="node_design" x={node.x_padded} y={node.y_padded} ry="7" rx="7" r="7" height={node.height} width={node.width}></rect>
       <text class="node_txt" x={node.cx} y={node.y_padded}><tspan dy="16.8">{node.name}</tspan><tspan x={node.cx} dy="16.8">{node.year}</tspan><tspan x={node.cx} dy="16.8" class="node_txt_auth">{node.author}</tspan></text>
     </g>
-    {#if lastViewedId === node.id}
-      <rect class="last-viewed-bg" x={node.cx - 50} y={node.y_padded - 10} width="100" height="18"></rect>
-      <text class="last-viewed-label" x={node.cx} y={node.y_padded + 4}>Last viewed</text>
-    {/if}
   {/each}
 
-  {#each technologyGroups as group, index}
+  {#each technologyGroups as group}
     <g
       class={groupClass(group.node.id, group.classNameTech)}
       data-node-id={group.node.id}
       tabindex="0"
       role="link"
-      aria-label={group.node.name + ', ' + group.node.year + (lastViewedId === group.node.id ? ', Last viewed' : '')}
+      aria-label={group.node.name + ', ' + group.node.year}
       onclick={onNodeClick}
       onkeydown={onNodeKey}
     >
       <ellipse class="node_tech" cx={group.node.cx} cy={group.node.cy} rx={group.node.rx} ry={group.node.ry}></ellipse>
       <text class="node_txt" x={group.node.cx} y={group.node.y_padded}><tspan dy="32">{group.node.name}</tspan><tspan x={group.node.cx} dy="16.8">{group.node.year}</tspan></text>
     </g>
-    {#if lastViewedId === group.node.id && isFirstTechnologyGroup(index)}
-      <rect class="last-viewed-bg" x={group.node.cx - 50} y={group.node.y_padded - 10} width="100" height="18"></rect>
-      <text class="last-viewed-label" x={group.node.cx} y={group.node.y_padded + 4}>Last viewed</text>
-    {/if}
   {/each}
 </svg>

@@ -398,17 +398,22 @@ test('opening MVC marks the node selected', async function({ page }) {
   await expect(page.locator('#mvc_tree g[data-node-id="mvc79"]')).toHaveClass(/is-selected/);
 });
 
-test('back to tree shows Last viewed on that node', async function({ page }) {
+test('back to tree marks the node with a border and focuses it', async function({ page }) {
   await page.goto('/');
   await page.locator('svg .g_mvc79').click();
   await expect(page.locator('#mvc79')).toBeVisible();
   await page.locator('#mvc79').getByRole('link', { name: 'Back to tree from MVC' }).click();
   await expect(page).toHaveURL(/#mvc79/);
-  await expect(page.locator('#mvc_tree g[data-node-id="mvc79"]')).toHaveClass(/is-last-viewed/);
-  await expect(page.locator('#mvc_tree g[data-node-id="mvc79"]')).not.toHaveClass(/is-selected/);
-  await expect(page.locator('#mvc_tree .last-viewed-label')).toHaveText('Last viewed');
-  await expect(page.locator('#mvc_tree .last-viewed-label')).toBeVisible();
-  await expect(page.locator('#mvc_tree g[data-node-id="mvc79"]')).toHaveAttribute('aria-label', 'MVC, 1979, Last viewed');
+  var node = page.locator('#mvc_tree g[data-node-id="mvc79"]');
+  await expect(node).toHaveClass(/is-last-viewed/);
+  await expect(node).not.toHaveClass(/is-selected/);
+  await expect(page.locator('#mvc_tree .last-viewed-label')).toHaveCount(0);
+  await expect(node).toHaveAttribute('aria-label', 'MVC, 1979');
+  await expect(node).toBeFocused();
+  var animation = await node.evaluate(function(el) {
+    return getComputedStyle(el).animationName;
+  });
+  expect(animation).toContain('last-viewed-arrive');
 });
 
 test('js-disabled html still has entries, skip link, and relationship text', async function({ browser }) {

@@ -39,6 +39,10 @@ img {
   html {
     scroll-behavior: auto;
   }
+
+  #mvc_tree g[data-node-id].is-last-viewed:focus {
+    animation: none;
+  }
 }
 
 a {
@@ -305,19 +309,19 @@ a sup {
   stroke-width: 6.5;
 }
 
-.last-viewed-bg {
-  fill: #ffffff;
-  stroke: #000000;
-  stroke-width: 1;
-  pointer-events: none;
+@keyframes last-viewed-arrive {
+  0% {
+    outline-width: 10px;
+    outline-offset: 8px;
+  }
+  100% {
+    outline-width: 3px;
+    outline-offset: 2px;
+  }
 }
 
-.last-viewed-label {
-  font-size: 14px;
-  font-family: monospace;
-  fill: #000000;
-  text-anchor: middle;
-  pointer-events: none;
+#mvc_tree g[data-node-id].is-last-viewed:focus {
+  animation: last-viewed-arrive 0.55s ease-out;
 }
 
 .mvc_tree_wrapper_scroll {
@@ -355,8 +359,7 @@ a sup {
   #mvc_tree .node_header_title,
   #mvc_tree .node_txt,
   #mvc_tree .node_txt_auth,
-  #mvc_tree .year_line_txt,
-  #mvc_tree .last-viewed-label {
+  #mvc_tree .year_line_txt {
     font-size: 11px;
   }
 
