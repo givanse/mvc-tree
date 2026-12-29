@@ -7,7 +7,7 @@
   import { loadTreeData } from './lib/data.js';
   import { relationshipItems } from './lib/tree-relationships.js';
   import { parseDeepLink } from '../app/lib/deep-link.js';
-  import { focusEntry, focusTreeNode } from './lib/scroll.js';
+  import { focusEntry, focusTreeNode, pulseTreeNodeOnArrival } from './lib/scroll.js';
 
   const data = loadTreeData();
   const relationships = relationshipItems(data);
@@ -33,6 +33,7 @@
     selectedId = '';
     await tick();
     focusTreeNode(id);
+    pulseTreeNodeOnArrival(id);
   }
 
   function entryIdFromHash() {

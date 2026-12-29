@@ -40,7 +40,7 @@ img {
     scroll-behavior: auto;
   }
 
-  #mvc_tree g[data-node-id].is-last-viewed:focus {
+  #mvc_tree g[data-node-id].is-last-viewed[data-arriving] {
     animation: none;
   }
 }
@@ -330,7 +330,7 @@ a sup {
   }
 }
 
-#mvc_tree g[data-node-id].is-last-viewed:focus {
+#mvc_tree g[data-node-id].is-last-viewed[data-arriving] {
   animation: last-viewed-arrive 0.55s ease-out;
 }
 

@@ -410,10 +410,8 @@ test('back to tree marks the node with a border and focuses it', async function(
   await expect(page.locator('#mvc_tree .last-viewed-label')).toHaveCount(0);
   await expect(node).toHaveAttribute('aria-label', 'MVC, 1979');
   await expect(node).toBeFocused();
-  var animation = await node.evaluate(function(el) {
-    return getComputedStyle(el).animationName;
-  });
-  expect(animation).toContain('last-viewed-arrive');
+  await expect(node).toBeInViewport();
+  await expect(node).toHaveCSS('animation-name', /last-viewed-arrive/);
 });
 
 test('back to tree pulse starts after the node is on screen', async function({ page }) {

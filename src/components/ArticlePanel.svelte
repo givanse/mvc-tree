@@ -1,7 +1,6 @@
 <script>
   import { onMount } from 'svelte';
   import { articleHtmlFor } from '../lib/articles.js';
-  import { focusTreeNode } from '../lib/scroll.js';
 
   let { node, dpatterns, compareTo = '', returnToTree } = $props();
 
@@ -32,7 +31,6 @@
   function onBackToTree(event) {
     event.preventDefault();
     returnToTree(node.id);
-    focusTreeNode(node.id);
   }
 
   function clearCompare() {
