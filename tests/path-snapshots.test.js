@@ -122,6 +122,7 @@ describe('Stage 0/1 path snapshots', function() {
     expect(uiToolkit.col).toBe(data.byId.mvvm.col);
     expect(uiToolkit.kind).toBe('technology');
     expect(uiToolkit.classNames).toContain('tech_sig');
+    expect(uiToolkit.classNames).toContain('tech_unity');
     expect(uiToolkit.relatedIds).toContain('mvvm');
     expect(uiToolkit.relatedIds).toContain('data_binding');
 
@@ -189,6 +190,7 @@ describe('Stage 0/1 path snapshots', function() {
     expect(qt.col).toBe(header.col);
     expect(qt.kind).toBe('technology');
     expect(qt.classNames).toContain('tech_sig');
+    expect(qt.classNames).toContain('tech_qt');
     expect(data.byId['document-view'].col).toBe(header.col);
     expect(data.byId.swing.col).toBe(header.col);
     expect(data.byId.backbone.col).toBe(header.col);

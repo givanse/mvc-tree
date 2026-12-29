@@ -209,7 +209,7 @@ export default {
         name: 'Qt 4',
         year: '2005',
         row: 21,
-        classNames: ['tech_sig']
+        classNames: ['tech_sig', 'tech_qt']
       },
       relationships: {
         column: {
@@ -420,7 +420,7 @@ export default {
         name: 'UI Toolkit',
         year: '2024',
         row: 34,
-        classNames: ['tech_sig']
+        classNames: ['tech_sig', 'tech_unity']
       },
       relationships: {
         column: {
