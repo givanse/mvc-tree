@@ -11,8 +11,8 @@ var ssrEntry = resolve(root, 'scripts', 'ssr-entry.js');
 var emptyApp = '<div id="app"></div>';
 
 var pages = [
-  { htmlFile: 'index.html', component: 'App', needles: ['mvc_tree', 'Reenskaug'] },
-  { htmlFile: 'about/index.html', component: 'About', needles: ['Built by'] }
+  { htmlFile: 'index.html', component: 'App', needles: ['mvc_tree', 'Reenskaug', 'End of MVC Family Tree'] },
+  { htmlFile: 'about/index.html', component: 'About', needles: ['Built by', 'End of MVC Family Tree'] }
 ];
 
 async function writeHtml(htmlFile, html) {

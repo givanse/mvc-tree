@@ -1,6 +1,7 @@
 <script>
   import { onMount } from 'svelte';
   import Navbar from './components/Navbar.svelte';
+  import Footer from './components/Footer.svelte';
   import MvcTreeSvg from './components/MvcTreeSvg.svelte';
   import ArticlePanel from './components/ArticlePanel.svelte';
   import { loadTreeData } from './lib/data.js';
@@ -33,3 +34,4 @@
     <ArticlePanel {node} dpatterns={data.dpatterns} compareTo={deepLink.id === node.id ? deepLink.compareTo : ''} />
   {/each}
 </div>
+<Footer />
