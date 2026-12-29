@@ -128,52 +128,6 @@ main h1 {
   margin: 1rem 0;
 }
 
-.tree-legend ul {
-  list-style: none;
-  padding: 0;
-  margin: 0.5rem 0 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-}
-
-.legend-swatch {
-  display: inline-block;
-  width: 1rem;
-  height: 1rem;
-  margin-right: 0.375rem;
-  border: 1px solid #663c4d;
-  vertical-align: middle;
-}
-
-.legend-swatch.tech_sig {
-  background-color: #DCB1D9;
-}
-.legend-swatch.tech_java {
-  background-color: #C4FBFF;
-}
-.legend-swatch.tech_js {
-  background-color: #FFFEC2;
-}
-.legend-swatch.tech_ms {
-  background-color: #9ED2F4;
-}
-.legend-swatch.tech_php {
-  background-color: #9694B4;
-}
-.legend-swatch.tech_python {
-  background-color: #9BFFA4;
-}
-.legend-swatch.tech_ruby {
-  background-color: #D67373;
-}
-.legend-swatch.tech_smalltalk {
-  background-color: #FFB675;
-}
-.legend-swatch.tech_hist {
-  background-color: #D48A50;
-}
-
 .browse-entries {
   display: inline-flex;
   align-items: center;

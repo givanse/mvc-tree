@@ -85,18 +85,6 @@
   <div class="tree-legend">
     <p>Rectangles are design patterns. Ellipses are technologies.</p>
     <p>Solid lines show how patterns evolved. Dashed lines link related technologies.</p>
-    <p>Technology colors:</p>
-    <ul>
-      <li><span class="legend-swatch tech_hist" aria-hidden="true"></span> Historical</li>
-      <li><span class="legend-swatch tech_sig" aria-hidden="true"></span> Significant</li>
-      <li><span class="legend-swatch tech_java" aria-hidden="true"></span> Java</li>
-      <li><span class="legend-swatch tech_js" aria-hidden="true"></span> JavaScript</li>
-      <li><span class="legend-swatch tech_ms" aria-hidden="true"></span> Microsoft</li>
-      <li><span class="legend-swatch tech_php" aria-hidden="true"></span> PHP</li>
-      <li><span class="legend-swatch tech_python" aria-hidden="true"></span> Python</li>
-      <li><span class="legend-swatch tech_ruby" aria-hidden="true"></span> Ruby</li>
-      <li><span class="legend-swatch tech_smalltalk" aria-hidden="true"></span> Smalltalk</li>
-    </ul>
   </div>
   <p><a class="browse-entries" href="#entries">Browse all 45 entries</a></p>
 

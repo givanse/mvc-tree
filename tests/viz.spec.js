@@ -325,8 +325,8 @@ test('first screen shows intro, legend, and browse link', async function({ page 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('How MVC and related UI patterns evolved since 1979. Tap a pattern to read about it.');
   var legend = page.locator('.tree-legend');
   await expect(legend.getByText('Rectangles are design patterns. Ellipses are technologies.')).toBeVisible();
-  await expect(legend.getByText('Historical', { exact: true })).toBeVisible();
-  await expect(legend.getByText('Significant', { exact: true })).toBeVisible();
+  await expect(legend.getByText('Solid lines show how patterns evolved. Dashed lines link related technologies.')).toBeVisible();
+  await expect(legend.getByText('Technology colors:')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Browse all 45 entries' })).toHaveAttribute('href', '#entries');
   await expect(page.locator('#entries')).toHaveCount(1);
   await expect(page.locator('.navbar-toggle')).toHaveCount(0);
