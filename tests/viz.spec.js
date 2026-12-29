@@ -323,14 +323,14 @@ test('mobile comparison stacks lists and Clear empties the compared list', async
   await expect(panel.locator('.compare_to li')).toHaveCount(0);
 });
 
-test('first screen shows intro, legend, and browse link', async function({ page }) {
+test('first screen shows intro and legend', async function({ page }) {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('How MVC and related UI patterns evolved since 1979. Tap a pattern to read about it.');
   var legend = page.locator('.tree-legend');
   await expect(legend.getByText('Rectangles are design patterns. Ellipses are technologies.')).toBeVisible();
   await expect(legend.getByText('Solid lines show how patterns evolved. Dashed lines link related technologies.')).toBeVisible();
   await expect(legend.getByText('Technology colors:')).toHaveCount(0);
-  await expect(page.getByRole('link', { name: 'Browse all 45 entries' })).toHaveAttribute('href', '#entries');
+  await expect(page.getByRole('link', { name: 'Browse all 45 entries' })).toHaveCount(0);
   await expect(page.locator('#entries')).toHaveCount(1);
   await expect(page.locator('.navbar-toggle')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'About' })).toBeVisible();
@@ -455,6 +455,87 @@ test('bottom bar controls are 44px', async function({ page }) {
   }
 });
 
+test('zoom controls sit above the tree column headers', async function({ page }) {
+  var viewports = [
+    { width: 390, height: 844 },
+    { width: 1280, height: 800 }
+  ];
+
+  for (var v = 0; v < viewports.length; v++) {
+    await page.setViewportSize(viewports[v]);
+    await page.goto('/');
+    await expect(page.locator('#mvc_tree')).toBeVisible();
+
+    var zoomGroup = page.getByRole('group', { name: 'Tree zoom' });
+    var treeCanvas = page.locator('.tree-canvas');
+    var canvasRegion = page.getByRole('region', { name: 'MVC family tree diagram' });
+    await expect(zoomGroup).toBeVisible();
+    await expect(treeCanvas).toBeVisible();
+    await expect(canvasRegion).toBeVisible();
+
+    var groupBox = await zoomGroup.boundingBox();
+    var treeCanvasBox = await treeCanvas.boundingBox();
+    var canvasBox = await canvasRegion.boundingBox();
+    expect(groupBox).toBeTruthy();
+    expect(treeCanvasBox).toBeTruthy();
+    expect(canvasBox).toBeTruthy();
+
+    var groupCenterX = groupBox.x + groupBox.width / 2;
+    var treeCanvasCenterX = treeCanvasBox.x + treeCanvasBox.width / 2;
+    expect(Math.abs(groupCenterX - treeCanvasCenterX)).toBeLessThan(8);
+    expect(groupBox.y + groupBox.height).toBeLessThanOrEqual(canvasBox.y + 1);
+
+    var headerBoxes = await page.locator('.node_header').evaluateAll(function(nodes) {
+      return nodes.map(function(node) {
+        var rect = node.getBoundingClientRect();
+        return {
+          x: rect.x,
+          y: rect.y,
+          width: rect.width,
+          height: rect.height
+        };
+      });
+    });
+    expect(headerBoxes.length).toBeGreaterThan(0);
+    for (var i = 0; i < headerBoxes.length; i++) {
+      expect(headerBoxes[i].y).toBeGreaterThanOrEqual(groupBox.y + groupBox.height - 1);
+      expect(boxesOverlap(groupBox, headerBoxes[i])).toBe(false);
+    }
+
+    await canvasRegion.evaluate(function(el) {
+      el.scrollTop = 80;
+      el.scrollLeft = 40;
+    });
+    await expect(zoomGroup).toBeVisible();
+    var scrolledGroupBox = await zoomGroup.boundingBox();
+    var scrolledCanvasBox = await canvasRegion.boundingBox();
+    expect(scrolledGroupBox).toBeTruthy();
+    expect(scrolledCanvasBox).toBeTruthy();
+    expect(Math.abs(scrolledGroupBox.y - groupBox.y)).toBeLessThan(2);
+    expect(Math.abs(scrolledGroupBox.x - groupBox.x)).toBeLessThan(2);
+
+    var scrolledHeaderBoxes = await page.locator('.node_header').evaluateAll(function(nodes) {
+      return nodes.map(function(node) {
+        var rect = node.getBoundingClientRect();
+        return {
+          x: rect.x,
+          y: rect.y,
+          width: rect.width,
+          height: rect.height
+        };
+      });
+    });
+    for (var j = 0; j < scrolledHeaderBoxes.length; j++) {
+      var header = scrolledHeaderBoxes[j];
+      var headerVisibleAtPaneTop = header.y < scrolledCanvasBox.y + 8 && header.y + header.height > scrolledCanvasBox.y;
+      if (headerVisibleAtPaneTop) {
+        expect(boxesOverlap(scrolledGroupBox, header)).toBe(false);
+        expect(header.y).toBeGreaterThanOrEqual(scrolledGroupBox.y + scrolledGroupBox.height - 1);
+      }
+    }
+  }
+});
+
 test('zoom buttons change the tree scale', async function({ page }) {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
@@ -509,6 +590,65 @@ test('desktop tree keeps readable labels and can zoom', async function({ page })
   expect(parseFloat(await pane.getAttribute('data-zoom'))).toBe(1);
   await page.getByRole('button', { name: 'Zoom in' }).click();
   expect(parseFloat(await pane.getAttribute('data-zoom'))).toBeGreaterThan(1);
+});
+
+test('legend comes before the tree canvas', async function({ page }) {
+  await page.goto('/');
+  await expect(page.locator('#mvc_tree')).toBeVisible();
+
+  var order = await page.evaluate(function() {
+    var legend = document.querySelector('.tree-legend');
+    var tree = document.querySelector('#mvc_tree');
+    return Boolean(legend.compareDocumentPosition(tree) & Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+  expect(order).toBe(true);
+
+  var viewports = [
+    { width: 390, height: 844 },
+    { width: 1280, height: 800 }
+  ];
+  for (var i = 0; i < viewports.length; i++) {
+    await page.setViewportSize(viewports[i]);
+    var legendBox = await page.locator('.tree-legend').boundingBox();
+    var canvasBox = await page.getByRole('region', { name: 'MVC family tree diagram' }).boundingBox();
+    expect(legendBox).toBeTruthy();
+    expect(canvasBox).toBeTruthy();
+    expect(legendBox.y + legendBox.height).toBeLessThanOrEqual(canvasBox.y + 1);
+  }
+});
+
+test('mobile tree canvas is at least 75 percent of the screen tall', async function({ page }) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  var canvas = page.getByRole('region', { name: 'MVC family tree diagram' });
+  await expect(canvas).toBeVisible();
+  var canvasBox = await canvas.boundingBox();
+  expect(canvasBox).toBeTruthy();
+  expect(canvasBox.height).toBeGreaterThanOrEqual(0.75 * 844);
+});
+
+test('tree canvas is horizontally centered on a wide viewport', async function({ page }) {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await expect(page.locator('#mvc_tree')).toBeVisible();
+
+  var canvas = page.locator('.tree-canvas');
+  var stage = page.locator('.mvc_tree_zoom_stage');
+  await waitForSettledBox(canvas);
+  var canvasBox = await canvas.boundingBox();
+  var stageBox = await stage.boundingBox();
+  var mainBox = await page.locator('main').boundingBox();
+  expect(canvasBox).toBeTruthy();
+  expect(stageBox).toBeTruthy();
+  expect(mainBox).toBeTruthy();
+
+  var canvasLeftGap = canvasBox.x - mainBox.x;
+  var canvasRightGap = (mainBox.x + mainBox.width) - (canvasBox.x + canvasBox.width);
+  expect(Math.abs(canvasLeftGap - canvasRightGap)).toBeLessThan(8);
+
+  var stageLeftGap = stageBox.x - canvasBox.x;
+  var stageRightGap = (canvasBox.x + canvasBox.width) - (stageBox.x + stageBox.width);
+  expect(Math.abs(stageLeftGap - stageRightGap)).toBeLessThan(8);
 });
 
 test('desktop selected entry sits beside the tree', async function({ page }) {

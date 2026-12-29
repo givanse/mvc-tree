@@ -196,33 +196,34 @@
   });
 </script>
 
-<div class="tree-zoom-controls" role="group" aria-label="Tree zoom">
-  <button type="button" class="tree-zoom-button" onclick={zoomOut} aria-label="Zoom out">−</button>
-  <button type="button" class="tree-zoom-button" onclick={resetZoom} aria-label="Reset zoom">Reset</button>
-  <button type="button" class="tree-zoom-button" onclick={zoomIn} aria-label="Zoom in">+</button>
-</div>
-<p class="tree-swipe-hint">Pinch or use the zoom buttons to change the tree size. Drag to move around.</p>
-<!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-<div
-  class="mvc_tree_wrapper_scroll"
-  bind:this={paneEl}
-  tabindex="0"
-  role="region"
-  aria-label="MVC family tree diagram"
-  data-zoom={zoom.toFixed(3)}
-  onpointerdown={onPointerDown}
-  onpointermove={onPointerMove}
-  onpointerup={onPointerUp}
-  onpointercancel={onPointerUp}
-  onclickcapture={onClickCapture}
->
-  <div class="mvc_tree_zoom_stage" style={'width:' + stageWidth + 'px;height:' + stageHeight + 'px;'}>
-    <div
-      class="mvc_tree_wrapper"
-      bind:this={wrapperEl}
-      style={'transform:scale(' + zoom + ');transform-origin:0 0;'}
-    >
-      <MvcTreeSvg {data} {selectedId} {lastViewedId} {openNode} />
+<div class="tree-canvas">
+  <div class="tree-zoom-controls" role="group" aria-label="Tree zoom">
+    <button type="button" class="tree-zoom-button" onclick={zoomOut} aria-label="Zoom out">−</button>
+    <button type="button" class="tree-zoom-button" onclick={resetZoom} aria-label="Reset zoom">Reset</button>
+    <button type="button" class="tree-zoom-button" onclick={zoomIn} aria-label="Zoom in">+</button>
+  </div>
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+  <div
+    class="mvc_tree_wrapper_scroll"
+    bind:this={paneEl}
+    tabindex="0"
+    role="region"
+    aria-label="MVC family tree diagram"
+    data-zoom={zoom.toFixed(3)}
+    onpointerdown={onPointerDown}
+    onpointermove={onPointerMove}
+    onpointerup={onPointerUp}
+    onpointercancel={onPointerUp}
+    onclickcapture={onClickCapture}
+  >
+    <div class="mvc_tree_zoom_stage" style={'width:' + stageWidth + 'px;height:' + stageHeight + 'px;'}>
+      <div
+        class="mvc_tree_wrapper"
+        bind:this={wrapperEl}
+        style={'transform:scale(' + zoom + ');transform-origin:0 0;'}
+      >
+        <MvcTreeSvg {data} {selectedId} {lastViewedId} {openNode} />
+      </div>
     </div>
   </div>
 </div>

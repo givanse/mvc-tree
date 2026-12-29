@@ -78,15 +78,14 @@
   <h1>How MVC and related UI patterns evolved since 1979. Tap a pattern to read about it.</h1>
 
   <div class="reading-layout">
-  <div class="diagram-shell">
-    <TreePane {data} {selectedId} {lastViewedId} {openNode} />
-  </div>
-
   <div class="tree-legend">
     <p>Rectangles are design patterns. Ellipses are technologies.</p>
     <p>Solid lines show how patterns evolved. Dashed lines link related technologies.</p>
   </div>
-  <p><a class="browse-entries" href="#entries">Browse all 45 entries</a></p>
+
+  <div class="diagram-shell">
+    <TreePane {data} {selectedId} {lastViewedId} {openNode} />
+  </div>
 
   <aside class="selected-entry-panel" aria-live="polite">
     {#if selectedNode}

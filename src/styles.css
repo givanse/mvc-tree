@@ -132,13 +132,6 @@ main h1 {
   margin: 1rem 0;
 }
 
-.browse-entries {
-  display: inline-flex;
-  align-items: center;
-  min-height: 3rem;
-  padding: 0.5rem 0;
-}
-
 .form-control {
   display: block;
   width: 100%;
@@ -152,15 +145,21 @@ main h1 {
   border-radius: 4px;
 }
 
-.tree-swipe-hint {
-  display: none;
+.tree-canvas {
+  width: 1100px;
+  max-width: 100%;
+  margin-inline: auto;
 }
 
 .tree-zoom-controls {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin: 0 0 0.5rem;
+  width: max-content;
+  max-width: calc(100% - 1rem);
+  margin: 0 auto 0.5rem;
+  padding: 0.25rem;
+  background: rgba(255, 255, 255, 0.92);
 }
 
 .tree-zoom-button {
@@ -332,6 +331,7 @@ a sup {
 
 .mvc_tree_zoom_stage {
   position: relative;
+  margin-inline: auto;
 }
 
 .mvc_tree_wrapper {
@@ -348,12 +348,9 @@ a sup {
 }
 
 @media (max-width: 1131px) {
-  .tree-swipe-hint {
-    display: block;
-  }
-
   .mvc_tree_wrapper_scroll {
-    max-height: min(70vh, 36rem);
+    min-height: 75vh;
+    height: 75vh;
   }
 
   #mvc_tree .node_header_title,
@@ -682,14 +679,25 @@ a sup {
 
   .reading-layout .diagram-shell {
     grid-column: 1;
-    grid-row: 1 / span 4;
+    grid-row: 1 / span 3;
   }
 
   .reading-layout .tree-legend,
-  .reading-layout .browse-entries,
   .reading-layout .selected-entry-panel,
   .reading-layout .entries {
     grid-column: 2;
+  }
+
+  .reading-layout .tree-legend {
+    grid-row: 1;
+  }
+
+  .reading-layout .selected-entry-panel {
+    grid-row: 2;
+  }
+
+  .reading-layout .entries {
+    grid-row: 3;
   }
 
   .selected-entry-panel {
@@ -780,6 +788,10 @@ a sup {
     color: #ffffff;
   }
 
+  .tree-zoom-controls {
+    background: rgba(18, 18, 18, 0.92);
+  }
+
   .form-control,
   .tree-zoom-button,
   .compare-clear,
@@ -791,10 +803,6 @@ a sup {
     color: #f5f5f5;
     background: #1e1e1e;
     border-color: #d0d0d0;
-  }
-
-  .browse-entries {
-    color: #f5f5f5;
   }
 
   .panel-primary > .panel-heading {
