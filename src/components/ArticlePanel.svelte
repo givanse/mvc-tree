@@ -53,7 +53,7 @@
         href="#mvc_tree"
         aria-label={'Back to tree from ' + node.name}
         onclick={onBackToTree}
-      >Back to tree</a>
+      >tree node ↑</a>
     </div>
     <div class="panel-body">
       <div class="article-text" itemprop="text">{@html articleHtmlFor(node)}</div>

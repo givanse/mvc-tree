@@ -17,7 +17,6 @@
   let lastViewedId = $state('');
 
   let selectedNode = $derived(selectedId ? data.byId[selectedId] : null);
-  let currentEntryId = $derived(selectedId || lastViewedId);
 
   function isTreeNode(id) {
     return Boolean(id && data.byId[id]);
@@ -50,13 +49,6 @@
       openNode(id);
     }
     focusEntry(id);
-  }
-
-  function goToTree() {
-    var target = document.getElementById('mvc_tree');
-    if (target) {
-      target.scrollIntoView({ block: 'start' });
-    }
   }
 
   onMount(function() {
@@ -111,12 +103,4 @@
     </ul>
   </div>
 </main>
-<nav class="mobile-bottom-bar" aria-label="Page">
-  <button type="button" class="bottom-bar-control" onclick={goToTree}>Tree</button>
-  {#if currentEntryId && data.byId[currentEntryId]}
-    <a class="bottom-bar-control" href={'#' + currentEntryId}>{data.byId[currentEntryId].name}</a>
-  {:else}
-    <a class="bottom-bar-control" href="#entries">Entries</a>
-  {/if}
-</nav>
 <Footer />

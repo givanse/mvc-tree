@@ -132,6 +132,78 @@ test('keyboard Enter on a tree node opens the entry', async function({ page }) {
   await expect(page.locator('#mvc79 h2')).toBeFocused();
 });
 
+test('keyboard focus on a tree node shows an outline', async function({ page }) {
+  await page.goto('/');
+  var node = page.locator('#mvc_tree g[data-node-id="mvc79"]');
+  await node.focus();
+  await page.keyboard.press('Shift+Tab');
+  await page.keyboard.press('Tab');
+  await expect(node).toBeFocused();
+  var outline = await node.evaluate(function(el) {
+    var computed = getComputedStyle(el);
+    return {
+      outlineStyle: computed.outlineStyle,
+      outlineWidth: computed.outlineWidth,
+      outlineColor: computed.outlineColor,
+      focusVisible: el.matches(':focus-visible')
+    };
+  });
+  expect(outline.focusVisible).toBe(true);
+  expect(outline.outlineStyle).not.toBe('none');
+  expect(parseFloat(outline.outlineWidth)).toBeGreaterThan(0);
+  expect(outline.outlineColor).toBe('rgb(0, 0, 0)');
+});
+
+test('opening an article from the tree focuses the title without an outline', async function({ page }) {
+  await page.goto('/');
+  await page.locator('svg .g_mvc79').click();
+  await expect(page).toHaveURL(/#mvc79/);
+  var title = page.locator('#mvc79 h2');
+  await expect(title).toBeFocused();
+  var clickOutline = await title.evaluate(function(el) {
+    var computed = getComputedStyle(el);
+    return {
+      outlineStyle: computed.outlineStyle,
+      outlineWidth: computed.outlineWidth
+    };
+  });
+  expect(clickOutline.outlineStyle === 'none' || clickOutline.outlineWidth === '0px').toBe(true);
+
+  await page.goto('/');
+  var node = page.locator('svg .g_mvc79').first();
+  await node.focus();
+  await expect(node).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL(/#mvc79/);
+  await expect(title).toBeFocused();
+  var enterOutline = await title.evaluate(function(el) {
+    var computed = getComputedStyle(el);
+    return {
+      outlineStyle: computed.outlineStyle,
+      outlineWidth: computed.outlineWidth
+    };
+  });
+  expect(enterOutline.outlineStyle === 'none' || enterOutline.outlineWidth === '0px').toBe(true);
+});
+
+test('tree node link focuses without an outline', async function({ page }) {
+  await page.goto('/');
+  await page.locator('svg .g_mvc79').click();
+  await expect(page).toHaveURL(/#mvc79/);
+  await expect(page.locator('#mvc79 h2')).toBeFocused();
+  await page.keyboard.press('Tab');
+  var link = page.locator('#mvc79').getByRole('link', { name: 'Back to tree from MVC' });
+  await expect(link).toBeFocused();
+  var outline = await link.evaluate(function(el) {
+    var computed = getComputedStyle(el);
+    return {
+      outlineStyle: computed.outlineStyle,
+      outlineWidth: computed.outlineWidth
+    };
+  });
+  expect(outline.outlineStyle === 'none' || outline.outlineWidth === '0px').toBe(true);
+});
+
 test('definitions compare-to populates the list', async function({ page }) {
   await page.goto('/');
   var compare = page.locator('#tmve .compare_to');
@@ -341,7 +413,7 @@ test('first screen shows intro and legend', async function({ page }) {
 test('back to tree control is at least 44px', async function({ page }) {
   await page.goto('/#flux');
   var back = page.locator('#flux').getByRole('link', { name: 'Back to tree from Flux' });
-  await expect(back).toHaveText('Back to tree');
+  await expect(back).toHaveText('tree node ↑');
   var box = await back.boundingBox();
   expect(box.width).toBeGreaterThanOrEqual(44);
   expect(box.height).toBeGreaterThanOrEqual(44);
@@ -396,7 +468,17 @@ test('opening MVC marks the node selected', async function({ page }) {
   await page.goto('/');
   await page.locator('svg .g_mvc79').click();
   await expect(page).toHaveURL(/#mvc79/);
-  await expect(page.locator('#mvc_tree g[data-node-id="mvc79"]')).toHaveClass(/is-selected/);
+  var node = page.locator('#mvc_tree g[data-node-id="mvc79"]');
+  await expect(node).toHaveClass(/is-selected/);
+  var outline = await node.evaluate(function(el) {
+    var computed = getComputedStyle(el);
+    return {
+      outlineStyle: computed.outlineStyle,
+      outlineWidth: computed.outlineWidth
+    };
+  });
+  expect(outline.outlineStyle === 'none' || outline.outlineWidth === '0px').toBe(true);
+  await expect(node.locator('.node_design')).toHaveCSS('stroke-width', '6.5px');
 });
 
 test('back to tree marks the node with a border and focuses it', async function({ page }) {
@@ -412,7 +494,8 @@ test('back to tree marks the node with a border and focuses it', async function(
   await expect(node).toHaveAttribute('aria-label', 'MVC, 1979');
   await expect(node).toBeFocused();
   await expect(node).toBeInViewport();
-  await expect(node).toHaveCSS('animation-name', /last-viewed-arrive/);
+  var shape = node.locator('.node_design');
+  await expect(shape).toHaveCSS('animation-name', /last-viewed-arrive-stroke/);
 
   var samples = await page.evaluate(function() {
     return new Promise(function(resolve) {
@@ -424,8 +507,8 @@ test('back to tree marks the node with a border and focuses it', async function(
         var groupStyle = getComputedStyle(nodeEl);
         var shapeStyle = getComputedStyle(shapeEl);
         collected.push({
+          outlineStyle: groupStyle.outlineStyle,
           outlineWidth: parseFloat(groupStyle.outlineWidth),
-          outlineColor: groupStyle.outlineColor,
           stroke: shapeStyle.stroke,
           strokeWidth: parseFloat(shapeStyle.strokeWidth)
         });
@@ -439,14 +522,11 @@ test('back to tree marks the node with a border and focuses it', async function(
     });
   });
 
-  var maxOutlineWidth = 0;
   var maxStrokeWidth = 0;
   var maxStrokeLightness = 0;
   for (var i = 0; i < samples.length; i++) {
     var sample = samples[i];
-    if (sample.outlineWidth > maxOutlineWidth) {
-      maxOutlineWidth = sample.outlineWidth;
-    }
+    expect(sample.outlineStyle === 'none' || sample.outlineWidth === 0).toBe(true);
     if (sample.strokeWidth > maxStrokeWidth) {
       maxStrokeWidth = sample.strokeWidth;
     }
@@ -459,14 +539,17 @@ test('back to tree marks the node with a border and focuses it', async function(
     }
   }
 
-  expect(maxOutlineWidth).toBeGreaterThan(4);
-  expect(maxOutlineWidth).toBeLessThan(7);
   expect(maxStrokeWidth).toBeGreaterThan(7.5);
   expect(maxStrokeLightness).toBeGreaterThan(60);
 
-  await expect(node).toHaveCSS('outline-width', '3px');
-  await expect(node).toHaveCSS('outline-color', 'rgb(0, 0, 0)');
-  var shape = node.locator('.node_design');
+  var outline = await node.evaluate(function(el) {
+    var computed = getComputedStyle(el);
+    return {
+      outlineStyle: computed.outlineStyle,
+      outlineWidth: computed.outlineWidth
+    };
+  });
+  expect(outline.outlineStyle === 'none' || outline.outlineWidth === '0px').toBe(true);
   await expect(shape).toHaveCSS('stroke', 'rgb(0, 0, 0)');
   await expect(shape).toHaveCSS('stroke-width', '6.5px');
 });
@@ -494,7 +577,8 @@ test('back to tree pulse starts after the node is on screen', async function({ p
       if (!el) {
         return;
       }
-      if (getComputedStyle(el).animationName.indexOf('last-viewed-arrive') === -1) {
+      var shape = el.querySelector('.node_design, .node_tech');
+      if (!shape || getComputedStyle(shape).animationName.indexOf('last-viewed-arrive-stroke') === -1) {
         return;
       }
       if (nodeIsOnScreen(el)) {
@@ -546,7 +630,8 @@ test('back to tree pulse starts after scroll settles', async function({ page }) 
     }
     function sample() {
       var el = document.querySelector('#mvc_tree g[data-node-id="mvc79"]');
-      if (el && !window.__pulseStart && getComputedStyle(el).animationName.indexOf('last-viewed-arrive') !== -1) {
+      var shape = el ? el.querySelector('.node_design, .node_tech') : null;
+      if (el && shape && !window.__pulseStart && getComputedStyle(shape).animationName.indexOf('last-viewed-arrive-stroke') !== -1) {
         var wrap = document.querySelector('.mvc_tree_wrapper_scroll');
         window.__pulseStart = {
           scrollY: window.scrollY,
@@ -610,16 +695,10 @@ test('mobile tree is visible at 390px', async function({ page }) {
   expect(textSize).toBeLessThan(14);
 });
 
-test('bottom bar controls are 44px', async function({ page }) {
+test('mobile page has no sticky bottom bar', async function({ page }) {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  var controls = page.locator('.mobile-bottom-bar .bottom-bar-control');
-  await expect(controls).toHaveCount(2);
-  for (var i = 0; i < 2; i++) {
-    var box = await controls.nth(i).boundingBox();
-    expect(box.width).toBeGreaterThanOrEqual(44);
-    expect(box.height).toBeGreaterThanOrEqual(44);
-  }
+  await expect(page.locator('.mobile-bottom-bar')).toHaveCount(0);
 });
 
 test('zoom controls sit above the tree column headers', async function({ page }) {
