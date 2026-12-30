@@ -3,7 +3,7 @@
   import { generatePathToChild, generateBindingPath } from '@svg-layout/path-factory';
   import { focusEntry } from '../lib/scroll.js';
 
-  let { data, selectedId = '', lastViewedId = '', openNode } = $props();
+  let { data, selectedId = '', lastViewedId = '', openNode, stickY = 0 } = $props();
 
   let svgenv = $derived(data.svgenv);
   let gridLines = $derived(svgenv.showGrid ? buildGridLines(svgenv) : []);
@@ -30,18 +30,8 @@
     });
   }));
 
-  let technologyGroups = $derived(data.technologies.flatMap(function(node) {
-    var classNames = node.classNames && node.classNames.length ? node.classNames : [''];
-    return classNames.map(function(classNameTech) {
-      return { node: node, classNameTech: classNameTech };
-    });
-  }));
-
-  function groupClass(nodeId, extraClass) {
-    var names = ['g_' + nodeId];
-    if (extraClass) {
-      names.push(extraClass);
-    }
+  function groupClass(nodeId, extraClasses) {
+    var names = ['g_' + nodeId].concat(extraClasses || []);
     if (selectedId === nodeId) {
       names.push('is-selected');
     }
@@ -89,13 +79,6 @@
     <path d={line.path} fill="none" class="year_line_path"></path>
   {/each}
 
-  {#each data.headers as node (node.id)}
-    <g>
-      <rect class="node_header" x={node.x_padded} y={node.y_padded} height={node.height} width={node.width}></rect>
-      <text class="node_header_title" x={node.cx} y={node.cy}>{#each node.titleLines as line (line.text)}<tspan x={node.cx} dy={line.dy}>{line.text}</tspan>{/each}</text>
-    </g>
-  {/each}
-
   {#each childPaths as d}
     <path {d} class="line"></path>
   {/each}
@@ -122,18 +105,30 @@
     </g>
   {/each}
 
-  {#each technologyGroups as group}
+  {#each data.technologies as node (node.id)}
     <g
-      class={groupClass(group.node.id, group.classNameTech)}
-      data-node-id={group.node.id}
+      class={groupClass(node.id, node.classNames)}
+      data-node-id={node.id}
       tabindex="0"
       role="link"
-      aria-label={group.node.name + ', ' + group.node.year}
+      aria-label={node.name + ', ' + node.year}
       onclick={onNodeClick}
       onkeydown={onNodeKey}
     >
-      <ellipse class="node_tech" cx={group.node.cx} cy={group.node.cy} rx={group.node.rx} ry={group.node.ry}></ellipse>
-      <text class="node_txt" x={group.node.cx} y={group.node.y_padded}><tspan dy="32">{group.node.name}</tspan><tspan x={group.node.cx} dy="16.8">{group.node.year}</tspan></text>
+      <ellipse class="node_tech" cx={node.cx} cy={node.cy} rx={node.rx} ry={node.ry}></ellipse>
+      <text class="node_txt" x={node.cx} y={node.y_padded}><tspan dy="32">{node.name}</tspan><tspan x={node.cx} dy="16.8">{node.year}</tspan></text>
     </g>
   {/each}
+
+  <g class="node_headers" transform={'translate(0 ' + stickY + ')'}>
+    {#if stickY > 0}
+      <rect class="node_headers_backdrop" x="0" y="0" width={svgenv.viewBoxW} height={svgenv.rowH} fill="#ffffff"></rect>
+    {/if}
+    {#each data.headers as node (node.id)}
+      <g>
+        <rect class="node_header" x={node.x_padded} y={node.y_padded} height={node.height} width={node.width}></rect>
+        <text class="node_header_title" x={node.cx} y={node.cy}>{#each node.titleLines as line (line.text)}<tspan x={node.cx} dy={line.dy}>{line.text}</tspan>{/each}</text>
+      </g>
+    {/each}
+  </g>
 </svg>

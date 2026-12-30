@@ -703,6 +703,128 @@ test('zoom controls sit above the tree column headers', async function({ page })
   }
 });
 
+function readHeaderLayout(page) {
+  return page.evaluate(function() {
+    var pane = document.querySelector('.mvc_tree_wrapper_scroll');
+    var paneRect = pane.getBoundingClientRect();
+    var treeRect = document.querySelector('#mvc_tree').getBoundingClientRect();
+    var headers = Array.from(document.querySelectorAll('#mvc_tree .node_header')).map(function(node) {
+      var rect = node.getBoundingClientRect();
+      return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+    });
+    var classic = Array.from(document.querySelectorAll('#mvc_tree .node_header_title')).find(function(title) {
+      return title.textContent === 'Classic MVC';
+    });
+    var classicRect = classic.parentNode.querySelector('.node_header').getBoundingClientRect();
+    var nodeRect = document.querySelector('#mvc_tree .g_mvc79 .node_design').getBoundingClientRect();
+    var scale = treeRect.width / 1092;
+    var gapX = headers[0].x + headers[0].width + 6 * scale;
+    var gapY = headers[0].y + headers[0].height / 2;
+    var gapHit = document.elementFromPoint(gapX, gapY);
+    return {
+      paneTop: paneRect.top,
+      paneScrollTop: pane.scrollTop,
+      paneScrollLeft: pane.scrollLeft,
+      treeTop: treeRect.top,
+      scale: scale,
+      headers: headers,
+      classicX: classicRect.x,
+      columnNodeX: nodeRect.x,
+      gapFill: gapHit ? getComputedStyle(gapHit).fill : ''
+    };
+  });
+}
+
+async function expectHeadersStuckAt(page, clipTop) {
+  await expect.poll(async function() {
+    var layout = await readHeaderLayout(page);
+    var padding = 8 * layout.scale;
+    return Math.max.apply(null, layout.headers.map(function(header) {
+      return Math.abs(header.y - clipTop - padding);
+    }));
+  }).toBeLessThan(1.5);
+
+  var titles = page.locator('#mvc_tree .node_header_title');
+  await expect(titles).toHaveCount(6);
+  for (var i = 0; i < 6; i++) {
+    await expect(titles.nth(i)).toBeInViewport({ ratio: 0.99 });
+  }
+
+  var layout = await readHeaderLayout(page);
+  expect(layout.gapFill).toBe('rgb(255, 255, 255)');
+  return layout;
+}
+
+test('column headers stay at the top of the visible tree while scrolling', async function({ page }) {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await expect(page.locator('#mvc_tree')).toBeVisible();
+
+  var desktopStart = await readHeaderLayout(page);
+  expect(desktopStart.headers.length).toBe(6);
+  for (var i = 0; i < desktopStart.headers.length; i++) {
+    expect(desktopStart.headers[i].y - desktopStart.treeTop).toBeCloseTo(8, 0);
+  }
+
+  await page.evaluate(function(top) {
+    window.scrollTo(0, top + 600);
+  }, desktopStart.treeTop);
+  var desktopStuck = await expectHeadersStuckAt(page, 0);
+  expect(desktopStuck.treeTop).toBeLessThan(-500);
+  expect(desktopStuck.paneTop).toBeLessThan(-500);
+  expect(desktopStuck.classicX).toBeCloseTo(desktopStart.classicX, 0);
+
+  await page.evaluate(function() {
+    window.scrollTo(0, 0);
+  });
+  await expect.poll(async function() {
+    var layout = await readHeaderLayout(page);
+    return layout.headers[0].y - layout.treeTop;
+  }).toBeCloseTo(8, 0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  var pane = page.locator('.mvc_tree_wrapper_scroll');
+  await expect.poll(async function() {
+    return parseFloat(await pane.getAttribute('data-zoom'));
+  }).toBeLessThan(1);
+
+  var mobileStart = await readHeaderLayout(page);
+  for (var j = 0; j < mobileStart.headers.length; j++) {
+    expect(mobileStart.headers[j].y - mobileStart.treeTop).toBeCloseTo(8 * mobileStart.scale, 0);
+  }
+
+  await pane.evaluate(function(el) {
+    el.scrollTop = 200;
+  });
+  var mobileStuck = await expectHeadersStuckAt(page, mobileStart.paneTop);
+  expect(mobileStuck.paneScrollTop).toBe(200);
+  expect(mobileStuck.treeTop).toBeLessThan(mobileStuck.paneTop - 150);
+
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await pane.evaluate(function(el) {
+    el.scrollLeft = 0;
+    el.scrollTop = 300;
+  });
+  await expect.poll(async function() {
+    var layout = await readHeaderLayout(page);
+    return Math.abs(layout.headers[0].y - layout.paneTop - 8 * layout.scale);
+  }).toBeLessThan(1.5);
+  var zoomed = await readHeaderLayout(page);
+  expect(zoomed.scale).toBeGreaterThan(mobileStart.scale);
+  expect(zoomed.headers[0].height).toBeCloseTo(66 * zoomed.scale, 0);
+
+  await pane.evaluate(function(el) {
+    el.scrollLeft = 60;
+  });
+  var shifted = await readHeaderLayout(page);
+  expect(shifted.paneScrollLeft).toBe(60);
+  expect(shifted.classicX).toBeCloseTo(zoomed.classicX - 60, 0);
+  expect(shifted.classicX).toBeCloseTo(shifted.columnNodeX, 0);
+  expect(shifted.headers[0].y).toBeCloseTo(zoomed.headers[0].y, 0);
+});
+
 test('enabled zoom buttons use a pointer cursor and disabled Zoom out uses not-allowed', async function({ page }) {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');

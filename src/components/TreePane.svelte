@@ -1,6 +1,7 @@
 <script>
   import { onMount, tick } from 'svelte';
   import MvcTreeSvg from './MvcTreeSvg.svelte';
+  import { headerStickOffset } from '../lib/header-stick.js';
   import {
     TREE_NATURAL_WIDTH,
     ZOOM_STEP,
@@ -21,6 +22,7 @@
   let paneWidth = $state(0);
   let userAdjusted = $state(false);
   let naturalHeight = $state(2878);
+  let stickY = $state(0);
   let pointers = new Map();
   let pinchStartDistance = 0;
   let pinchStartZoom = 1;
@@ -170,6 +172,23 @@
     ignoreClick = false;
   }
 
+  function measureStick() {
+    var pane = paneEl.getBoundingClientRect();
+    var svg = wrapperEl.firstElementChild.getBoundingClientRect();
+    stickY = headerStickOffset({
+      paneTop: pane.top,
+      paneBottom: pane.bottom,
+      viewportHeight: window.innerHeight,
+      svgTop: svg.top,
+      svgHeight: svg.height,
+      zoom: zoom,
+      svgUserHeight: data.svgenv.viewBoxH,
+      rowHeight: data.svgenv.rowH
+    });
+  }
+
+  $effect(measureStick);
+
   onMount(function() {
     measureNaturalHeight();
     syncPaneWidth();
@@ -204,6 +223,8 @@
   });
 </script>
 
+<svelte:window onscroll={measureStick} onresize={measureStick} />
+
 <div class="tree-canvas">
   <div class="tree-zoom-controls" role="group" aria-label="Tree zoom">
     <button type="button" class="tree-zoom-button" onclick={zoomOut} disabled={zoomOutDisabled} aria-label="Zoom out">−</button>
@@ -218,6 +239,7 @@
     role="region"
     aria-label="MVC family tree diagram"
     data-zoom={zoom.toFixed(3)}
+    onscroll={measureStick}
     onpointerdown={onPointerDown}
     onpointermove={onPointerMove}
     onpointerup={onPointerUp}
@@ -230,7 +252,7 @@
         bind:this={wrapperEl}
         style={'transform:scale(' + zoom + ');transform-origin:0 0;'}
       >
-        <MvcTreeSvg {data} {selectedId} {lastViewedId} {openNode} />
+        <MvcTreeSvg {data} {selectedId} {lastViewedId} {openNode} {stickY} />
       </div>
     </div>
   </div>
