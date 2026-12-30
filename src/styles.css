@@ -363,10 +363,6 @@ a sup {
   border-radius: 8px;
 }
 
-.selected-entry-panel {
-  display: none;
-}
-
 @media (max-width: 1131px) {
   .mvc_tree_wrapper_scroll {
     min-height: 75vh;
@@ -659,58 +655,6 @@ a sup {
   color: #555555;
 }
 
-@media (min-width: 1500px) {
-  .reading-layout {
-    display: grid;
-    grid-template-columns: minmax(1100px, 1fr) minmax(22rem, 36rem);
-    gap: 1rem;
-    align-items: start;
-  }
-
-  .reading-layout .diagram-shell {
-    grid-column: 1;
-    grid-row: 1 / span 3;
-  }
-
-  .reading-layout .tree-legend,
-  .reading-layout .selected-entry-panel,
-  .reading-layout .entries {
-    grid-column: 2;
-  }
-
-  .reading-layout .tree-legend {
-    grid-row: 1;
-  }
-
-  .reading-layout .selected-entry-panel {
-    grid-row: 2;
-  }
-
-  .reading-layout .entries {
-    grid-row: 3;
-  }
-
-  .selected-entry-panel {
-    display: block;
-    padding: 0.75rem;
-    border: 1px solid #555555;
-  }
-
-  .reading-layout .container {
-    width: auto;
-    max-width: none;
-    padding-left: 0;
-    padding-right: 0;
-  }
-
-  .reading-layout .entries {
-    max-height: calc(100vh - 2rem);
-    overflow: auto;
-    position: sticky;
-    top: 1rem;
-  }
-}
-
 @media (max-width: 767px) {
   body {
     margin: 0.5rem;
@@ -786,8 +730,7 @@ a sup {
   .tree-zoom-button,
   .compare-clear,
   .panel,
-  .list-group-item,
-  .selected-entry-panel {
+  .list-group-item {
     color: #f5f5f5;
     background: #1e1e1e;
     border-color: #d0d0d0;
