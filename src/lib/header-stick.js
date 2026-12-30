@@ -1,11 +1,22 @@
-export function headerStickOffset(input) {
+export function visiblePaneClip(input) {
   var clipTop = Math.max(input.paneTop, 0);
   var clipBottom = Math.min(input.paneBottom, input.viewportHeight);
-  if (clipBottom <= clipTop || input.zoom <= 0) {
+  if (clipBottom <= clipTop) {
+    return null;
+  }
+  return {
+    clipTop: clipTop,
+    clipBottom: clipBottom
+  };
+}
+
+export function headerStickOffset(input) {
+  var clip = visiblePaneClip(input);
+  if (!clip || input.zoom <= 0) {
     return 0;
   }
 
-  var offset = (clipTop - input.svgTop) / input.zoom;
+  var offset = (clip.clipTop - input.svgTop) / input.zoom;
   if (offset <= 0) {
     return 0;
   }

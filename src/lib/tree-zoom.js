@@ -36,6 +36,10 @@ export function fitZoom(paneWidth) {
   return minZoom(paneWidth);
 }
 
+export function atFitZoom(zoom, paneWidth) {
+  return zoom <= fitZoom(paneWidth);
+}
+
 export function zoomBy(current, delta, paneWidth) {
   return clampZoom(current + delta, paneWidth);
 }

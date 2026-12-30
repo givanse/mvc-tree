@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   MAX_ZOOM,
   TREE_NATURAL_WIDTH,
+  atFitZoom,
   atMaxZoom,
   atMinZoom,
   clampZoom,
@@ -51,5 +52,13 @@ describe('tree zoom', function() {
     expect(atMinZoom(1.2, TREE_NATURAL_WIDTH)).toBe(false);
     expect(atMaxZoom(MAX_ZOOM)).toBe(true);
     expect(atMaxZoom(MAX_ZOOM - 0.2)).toBe(false);
+  });
+
+  it('reports when zoom is already at the default fit zoom', function() {
+    var narrowFit = 390 / TREE_NATURAL_WIDTH;
+    expect(atFitZoom(1, TREE_NATURAL_WIDTH)).toBe(true);
+    expect(atFitZoom(1.2, TREE_NATURAL_WIDTH)).toBe(false);
+    expect(atFitZoom(narrowFit, 390)).toBe(true);
+    expect(atFitZoom(narrowFit + 0.2, 390)).toBe(false);
   });
 });

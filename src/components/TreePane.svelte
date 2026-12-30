@@ -2,9 +2,11 @@
   import { onMount, tick } from 'svelte';
   import MvcTreeSvg from './MvcTreeSvg.svelte';
   import { headerStickOffset } from '../lib/header-stick.js';
+  import { zoomStickPosition } from '../lib/zoom-stick.js';
   import {
     TREE_NATURAL_WIDTH,
     ZOOM_STEP,
+    atFitZoom,
     atMaxZoom,
     atMinZoom,
     clampZoom,
@@ -14,30 +16,38 @@
     zoomBy
   } from '../lib/tree-zoom.js';
 
+  var ZOOM_STICK_GAP = 8;
+
   let { data, selectedId = '', lastViewedId = '', openNode } = $props();
 
   let paneEl = $state(null);
   let wrapperEl = $state(null);
+  let zoomControlsEl = $state(null);
   let zoom = $state(1);
   let paneWidth = $state(0);
   let userAdjusted = $state(false);
   let naturalHeight = $state(2878);
   let stickY = $state(0);
+  let zoomStick = $state(null);
+  let endPad = $state(0);
   let pointers = new Map();
   let pinchStartDistance = 0;
   let pinchStartZoom = 1;
   let ignoreClick = false;
 
   let stageWidth = $derived(TREE_NATURAL_WIDTH * zoom);
-  let stageHeight = $derived(naturalHeight * zoom);
+  let stageHeight = $derived(naturalHeight * zoom + endPad);
   let zoomOutDisabled = $derived(atMinZoom(zoom, paneWidth));
   let zoomInDisabled = $derived(atMaxZoom(zoom));
+  let resetZoomDisabled = $derived(atFitZoom(zoom, paneWidth));
 
   function measureNaturalHeight() {
     if (!wrapperEl) {
       return;
     }
-    var height = wrapperEl.offsetHeight;
+    var padEl = wrapperEl.querySelector('.mvc_tree_end_pad');
+    var padHeight = padEl ? padEl.offsetHeight : 0;
+    var height = wrapperEl.offsetHeight - padHeight;
     if (height > 0) {
       naturalHeight = height;
     }
@@ -62,11 +72,14 @@
   function onPaneResize() {
     measureNaturalHeight();
     syncPaneWidth();
+    measureEndPad();
     if (userAdjusted) {
       zoom = clampToPane(zoom);
+      measureStick();
       return;
     }
     applyFit();
+    measureStick();
   }
 
   async function setZoom(nextZoom, clientX, clientY) {
@@ -92,6 +105,7 @@
     await tick();
     paneEl.scrollLeft = offsetX * ratio - (focusX - rect.left);
     paneEl.scrollTop = offsetY * ratio - (focusY - rect.top);
+    measureStick();
   }
 
   function markAdjusted() {
@@ -172,7 +186,25 @@
     ignoreClick = false;
   }
 
+  function measureEndPad() {
+    if (!zoomControlsEl) {
+      return;
+    }
+    var next = 1.5 * zoomControlsEl.offsetHeight;
+    if (endPad === next) {
+      return;
+    }
+    endPad = next;
+    tick().then(function() {
+      measureNaturalHeight();
+      measureStick();
+    });
+  }
+
   function measureStick() {
+    if (!paneEl || !wrapperEl || !wrapperEl.firstElementChild) {
+      return;
+    }
     var pane = paneEl.getBoundingClientRect();
     var svg = wrapperEl.firstElementChild.getBoundingClientRect();
     stickY = headerStickOffset({
@@ -185,14 +217,30 @@
       svgUserHeight: data.svgenv.viewBoxH,
       rowHeight: data.svgenv.rowH
     });
+    if (!zoomControlsEl) {
+      return;
+    }
+    zoomStick = zoomStickPosition({
+      paneTop: pane.top,
+      paneBottom: pane.bottom,
+      viewportHeight: window.innerHeight,
+      paneScrollTop: paneEl.scrollTop,
+      paneScrollLeft: paneEl.scrollLeft,
+      paneClientWidth: paneEl.clientWidth,
+      controlHeight: zoomControlsEl.offsetHeight,
+      controlWidth: zoomControlsEl.offsetWidth,
+      gap: ZOOM_STICK_GAP
+    });
   }
 
   $effect(measureStick);
+  $effect(measureEndPad);
 
   onMount(function() {
     measureNaturalHeight();
     syncPaneWidth();
     applyFit();
+    measureEndPad();
 
     var resizeObserver = null;
     if (typeof ResizeObserver === 'function' && paneEl) {
@@ -200,6 +248,9 @@
       resizeObserver.observe(paneEl);
       if (wrapperEl) {
         resizeObserver.observe(wrapperEl);
+      }
+      if (zoomControlsEl) {
+        resizeObserver.observe(zoomControlsEl);
       }
     }
 
@@ -226,11 +277,6 @@
 <svelte:window onscroll={measureStick} onresize={measureStick} />
 
 <div class="tree-canvas">
-  <div class="tree-zoom-controls" role="group" aria-label="Tree zoom">
-    <button type="button" class="tree-zoom-button" onclick={zoomOut} disabled={zoomOutDisabled} aria-label="Zoom out">−</button>
-    <button type="button" class="tree-zoom-button" onclick={resetZoom} aria-label="Reset zoom">Reset</button>
-    <button type="button" class="tree-zoom-button" onclick={zoomIn} disabled={zoomInDisabled} aria-label="Zoom in">+</button>
-  </div>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
   <div
     class="mvc_tree_wrapper_scroll"
@@ -253,7 +299,19 @@
         style={'transform:scale(' + zoom + ');transform-origin:0 0;'}
       >
         <MvcTreeSvg {data} {selectedId} {lastViewedId} {openNode} {stickY} />
+        <div class="mvc_tree_end_pad" style={'height:' + (zoom > 0 ? endPad / zoom : endPad) + 'px;'} aria-hidden="true"></div>
       </div>
+    </div>
+    <div
+      class="tree-zoom-controls"
+      bind:this={zoomControlsEl}
+      role="group"
+      aria-label="Tree zoom"
+      style={zoomStick ? 'top:' + zoomStick.top + 'px;left:' + zoomStick.left + 'px;' : undefined}
+    >
+      <button type="button" class="tree-zoom-button" onclick={zoomOut} disabled={zoomOutDisabled} aria-label="Zoom out">−</button>
+      <button type="button" class="tree-zoom-button" onclick={resetZoom} disabled={resetZoomDisabled} aria-label="Reset zoom">Reset</button>
+      <button type="button" class="tree-zoom-button" onclick={zoomIn} disabled={zoomInDisabled} aria-label="Zoom in">+</button>
     </div>
   </div>
 </div>

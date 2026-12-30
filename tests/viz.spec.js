@@ -701,7 +701,67 @@ test('mobile page has no sticky bottom bar', async function({ page }) {
   await expect(page.locator('.mobile-bottom-bar')).toHaveCount(0);
 });
 
-test('zoom controls sit above the tree column headers', async function({ page }) {
+function readZoomStickLayout(page) {
+  return page.evaluate(function() {
+    var pane = document.querySelector('.mvc_tree_wrapper_scroll');
+    var zoom = document.querySelector('.tree-zoom-controls');
+    var paneRect = pane.getBoundingClientRect();
+    var zoomRect = zoom.getBoundingClientRect();
+    var headers = Array.from(document.querySelectorAll('#mvc_tree .node_header')).map(function(node) {
+      var rect = node.getBoundingClientRect();
+      return { x: rect.x, y: rect.y, width: rect.width, height: rect.height };
+    });
+    return {
+      paneContainsZoom: pane.contains(zoom),
+      paneTop: paneRect.top,
+      paneBottom: paneRect.bottom,
+      paneLeft: paneRect.left,
+      paneClientWidth: pane.clientWidth,
+      paneScrollTop: pane.scrollTop,
+      paneScrollLeft: pane.scrollLeft,
+      clipTop: Math.max(paneRect.top, 0),
+      clipBottom: Math.min(paneRect.bottom, window.innerHeight),
+      zoom: {
+        x: zoomRect.x,
+        y: zoomRect.y,
+        width: zoomRect.width,
+        height: zoomRect.height
+      },
+      headers: headers
+    };
+  });
+}
+
+async function expectZoomStuckAtClipBottom(page) {
+  await expect.poll(async function() {
+    var layout = await readZoomStickLayout(page);
+    var zoomBottom = layout.zoom.y + layout.zoom.height;
+    var zoomCenterX = layout.zoom.x + layout.zoom.width / 2;
+    var paneCenterX = layout.paneLeft + layout.paneClientWidth / 2;
+    return Math.max(
+      Math.abs(zoomBottom - (layout.clipBottom - 8)),
+      Math.abs(zoomCenterX - paneCenterX)
+    );
+  }).toBeLessThan(8);
+
+  await expect.poll(async function() {
+    var layout = await readZoomStickLayout(page);
+    return Math.abs((layout.zoom.y + layout.zoom.height) - (layout.clipBottom - 8));
+  }).toBeLessThan(2);
+
+  var layout = await readZoomStickLayout(page);
+  var zoomCenterX = layout.zoom.x + layout.zoom.width / 2;
+  var paneCenterX = layout.paneLeft + layout.paneClientWidth / 2;
+  expect(Math.abs(zoomCenterX - paneCenterX)).toBeLessThan(8);
+  expect(layout.headers.length).toBeGreaterThan(0);
+  for (var i = 0; i < layout.headers.length; i++) {
+    expect(layout.zoom.y).toBeGreaterThanOrEqual(layout.headers[i].y + layout.headers[i].height - 1);
+    expect(boxesOverlap(layout.zoom, layout.headers[i])).toBe(false);
+  }
+  return layout;
+}
+
+test('zoom controls stick to the bottom of the visible tree pane', async function({ page }) {
   var viewports = [
     { width: 390, height: 844 },
     { width: 1280, height: 800 }
@@ -713,73 +773,62 @@ test('zoom controls sit above the tree column headers', async function({ page })
     await expect(page.locator('#mvc_tree')).toBeVisible();
 
     var zoomGroup = page.getByRole('group', { name: 'Tree zoom' });
-    var treeCanvas = page.locator('.tree-canvas');
     var canvasRegion = page.getByRole('region', { name: 'MVC family tree diagram' });
     await expect(zoomGroup).toBeVisible();
-    await expect(treeCanvas).toBeVisible();
     await expect(canvasRegion).toBeVisible();
+    await expect(zoomGroup.getByRole('button', { name: 'Zoom out' })).toBeVisible();
+    await expect(zoomGroup.getByRole('button', { name: 'Reset zoom' })).toBeVisible();
+    await expect(zoomGroup.getByRole('button', { name: 'Zoom in' })).toBeVisible();
 
-    var groupBox = await zoomGroup.boundingBox();
-    var treeCanvasBox = await treeCanvas.boundingBox();
-    var canvasBox = await canvasRegion.boundingBox();
-    expect(groupBox).toBeTruthy();
-    expect(treeCanvasBox).toBeTruthy();
-    expect(canvasBox).toBeTruthy();
-
-    var groupCenterX = groupBox.x + groupBox.width / 2;
-    var treeCanvasCenterX = treeCanvasBox.x + treeCanvasBox.width / 2;
-    expect(Math.abs(groupCenterX - treeCanvasCenterX)).toBeLessThan(8);
-    expect(groupBox.y + groupBox.height).toBeLessThanOrEqual(canvasBox.y + 1);
-
-    var headerBoxes = await page.locator('.node_header').evaluateAll(function(nodes) {
-      return nodes.map(function(node) {
-        var rect = node.getBoundingClientRect();
-        return {
-          x: rect.x,
-          y: rect.y,
-          width: rect.width,
-          height: rect.height
-        };
-      });
-    });
-    expect(headerBoxes.length).toBeGreaterThan(0);
-    for (var i = 0; i < headerBoxes.length; i++) {
-      expect(headerBoxes[i].y).toBeGreaterThanOrEqual(groupBox.y + groupBox.height - 1);
-      expect(boxesOverlap(groupBox, headerBoxes[i])).toBe(false);
-    }
-
-    await canvasRegion.evaluate(function(el) {
-      el.scrollTop = 80;
-      el.scrollLeft = 40;
-    });
-    await expect(zoomGroup).toBeVisible();
-    var scrolledGroupBox = await zoomGroup.boundingBox();
-    var scrolledCanvasBox = await canvasRegion.boundingBox();
-    expect(scrolledGroupBox).toBeTruthy();
-    expect(scrolledCanvasBox).toBeTruthy();
-    expect(Math.abs(scrolledGroupBox.y - groupBox.y)).toBeLessThan(2);
-    expect(Math.abs(scrolledGroupBox.x - groupBox.x)).toBeLessThan(2);
-
-    var scrolledHeaderBoxes = await page.locator('.node_header').evaluateAll(function(nodes) {
-      return nodes.map(function(node) {
-        var rect = node.getBoundingClientRect();
-        return {
-          x: rect.x,
-          y: rect.y,
-          width: rect.width,
-          height: rect.height
-        };
-      });
-    });
-    for (var j = 0; j < scrolledHeaderBoxes.length; j++) {
-      var header = scrolledHeaderBoxes[j];
-      var headerVisibleAtPaneTop = header.y < scrolledCanvasBox.y + 8 && header.y + header.height > scrolledCanvasBox.y;
-      if (headerVisibleAtPaneTop) {
-        expect(boxesOverlap(scrolledGroupBox, header)).toBe(false);
-        expect(header.y).toBeGreaterThanOrEqual(scrolledGroupBox.y + scrolledGroupBox.height - 1);
-      }
-    }
+    var rest = await expectZoomStuckAtClipBottom(page);
+    expect(rest.paneContainsZoom).toBe(true);
+    expect(rest.zoom.y).toBeGreaterThan(rest.clipTop);
   }
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await expect(page.locator('#mvc_tree')).toBeVisible();
+  var desktopStart = await expectZoomStuckAtClipBottom(page);
+  await page.evaluate(function() {
+    window.scrollTo(0, 600);
+  });
+  var desktopScrolled = await expectZoomStuckAtClipBottom(page);
+  expect(desktopScrolled.paneTop).toBeLessThan(desktopStart.paneTop - 400);
+  expect(Math.abs(desktopScrolled.zoom.y - desktopStart.zoom.y)).toBeLessThan(2);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.locator('#mvc_tree')).toBeVisible();
+  var pane = page.locator('.mvc_tree_wrapper_scroll');
+  var mobileStart = await expectZoomStuckAtClipBottom(page);
+  await pane.evaluate(function(el) {
+    el.scrollTop = 200;
+  });
+  var mobileScrolled = await expectZoomStuckAtClipBottom(page);
+  expect(mobileScrolled.paneScrollTop).toBe(200);
+  expect(Math.abs(mobileScrolled.zoom.y - mobileStart.zoom.y)).toBeLessThan(2);
+
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await pane.evaluate(function(el) {
+    el.scrollLeft = 0;
+  });
+  var beforeHorizontal = await expectZoomStuckAtClipBottom(page);
+  await pane.evaluate(function(el) {
+    el.scrollLeft = 60;
+  });
+  await expect.poll(async function() {
+    var layout = await readZoomStickLayout(page);
+    return Math.abs(layout.zoom.x - beforeHorizontal.zoom.x);
+  }).toBeLessThan(2);
+  var afterHorizontal = await expectZoomStuckAtClipBottom(page);
+  expect(afterHorizontal.paneScrollLeft).toBe(60);
+  expect(Math.abs(afterHorizontal.zoom.x - beforeHorizontal.zoom.x)).toBeLessThan(2);
+
+  var zoomBefore = parseFloat(await pane.getAttribute('data-zoom'));
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  var zoomAfter = parseFloat(await pane.getAttribute('data-zoom'));
+  expect(zoomAfter).toBeGreaterThan(zoomBefore);
+  await expectZoomStuckAtClipBottom(page);
 });
 
 function readHeaderLayout(page) {
@@ -904,6 +953,79 @@ test('column headers stay at the top of the visible tree while scrolling', async
   expect(shifted.headers[0].y).toBeCloseTo(zoomed.headers[0].y, 0);
 });
 
+async function scrollTreePaneToEnd(page) {
+  await page.evaluate(function() {
+    var pane = document.querySelector('.mvc_tree_wrapper_scroll');
+    var paneRect = pane.getBoundingClientRect();
+    window.scrollTo(0, window.scrollY + paneRect.bottom - window.innerHeight);
+    pane.scrollTop = pane.scrollHeight;
+  });
+}
+
+function readPaneEndLayout(page) {
+  return page.evaluate(function() {
+    var pane = document.querySelector('.mvc_tree_wrapper_scroll');
+    var wrapper = document.querySelector('.mvc_tree_wrapper');
+    var zoom = document.querySelector('.tree-zoom-controls');
+    var pad = document.querySelector('.mvc_tree_end_pad');
+    var zoomRect = zoom.getBoundingClientRect();
+    var wrapperRect = wrapper.getBoundingClientRect();
+    var nodes = Array.from(document.querySelectorAll('#mvc_tree g[data-node-id]')).map(function(node) {
+      return node.getBoundingClientRect().bottom;
+    });
+    nodes.sort(function(a, b) {
+      return b - a;
+    });
+    return {
+      lastBottom: nodes[0],
+      zoomTop: zoomRect.top,
+      zoomBottom: zoomRect.bottom,
+      zoomLeft: zoomRect.left,
+      zoomRight: zoomRect.right,
+      zoomHeight: zoom.offsetHeight,
+      extraSpace: pad.getBoundingClientRect().height,
+      padInsideWrapper: wrapper.contains(pad),
+      paneBottom: pane.getBoundingClientRect().bottom,
+      wrapperTop: wrapperRect.top,
+      wrapperBottom: wrapperRect.bottom,
+      wrapperLeft: wrapperRect.left,
+      wrapperRight: wrapperRect.right
+    };
+  });
+}
+
+test('tree pane end pad keeps the last node above the zoom controls', async function({ page }) {
+  var viewports = [
+    { width: 390, height: 844 },
+    { width: 1280, height: 800 }
+  ];
+
+  for (var v = 0; v < viewports.length; v++) {
+    await page.setViewportSize(viewports[v]);
+    await page.goto('/');
+    await expect(page.locator('#mvc_tree')).toBeVisible();
+    await expect(page.getByRole('group', { name: 'Tree zoom' })).toBeVisible();
+
+    await expect.poll(async function() {
+      var layout = await readPaneEndLayout(page);
+      return Math.abs(layout.extraSpace - 1.5 * layout.zoomHeight);
+    }).toBeLessThan(1);
+
+    await scrollTreePaneToEnd(page);
+    await expectZoomStuckAtClipBottom(page);
+
+    var layout = await readPaneEndLayout(page);
+    expect(layout.padInsideWrapper).toBe(true);
+    expect(layout.lastBottom).toBeLessThanOrEqual(layout.zoomTop);
+    expect(layout.extraSpace).toBeCloseTo(1.5 * layout.zoomHeight, 0);
+    expect(layout.zoomTop).toBeGreaterThanOrEqual(layout.wrapperTop - 1);
+    expect(layout.zoomBottom).toBeLessThanOrEqual(layout.wrapperBottom + 1);
+    expect(layout.zoomLeft).toBeGreaterThanOrEqual(layout.wrapperLeft - 1);
+    expect(layout.zoomRight).toBeLessThanOrEqual(layout.wrapperRight + 1);
+    expect(Math.abs(layout.paneBottom - viewports[v].height)).toBeLessThan(2);
+  }
+});
+
 test('enabled zoom buttons use a pointer cursor and disabled Zoom out uses not-allowed', async function({ page }) {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
@@ -911,13 +1033,18 @@ test('enabled zoom buttons use a pointer cursor and disabled Zoom out uses not-a
 
   var zoomOut = page.getByRole('button', { name: 'Zoom out' });
   var zoomIn = page.getByRole('button', { name: 'Zoom in' });
+  var resetZoom = page.getByRole('button', { name: 'Reset zoom' });
   await expect(zoomOut).toBeDisabled();
   await expect(zoomIn).toBeEnabled();
+  await expect(resetZoom).toBeDisabled();
 
   expect(await zoomIn.evaluate(function(el) {
     return getComputedStyle(el).cursor;
   })).toBe('pointer');
   expect(await zoomOut.evaluate(function(el) {
+    return getComputedStyle(el).cursor;
+  })).toBe('not-allowed');
+  expect(await resetZoom.evaluate(function(el) {
     return getComputedStyle(el).cursor;
   })).toBe('not-allowed');
 });
@@ -938,7 +1065,7 @@ test('zoom buttons change the tree scale', async function({ page }) {
   var resetZoom = page.getByRole('button', { name: 'Reset zoom' });
   await expect(zoomOut).toBeDisabled();
   await expect(zoomIn).toBeEnabled();
-  await expect(resetZoom).toBeEnabled();
+  await expect(resetZoom).toBeDisabled();
 
   await zoomIn.click();
   var zoomedIn = parseFloat(await pane.getAttribute('data-zoom'));
@@ -948,6 +1075,7 @@ test('zoom buttons change the tree scale', async function({ page }) {
   expect(zoomedIn).toBeGreaterThan(startZoom);
   expect(zoomedInWidth).toBeGreaterThan(startWidth);
   await expect(zoomOut).toBeEnabled();
+  await expect(resetZoom).toBeEnabled();
 
   await zoomOut.click();
   var zoomedOut = parseFloat(await pane.getAttribute('data-zoom'));
@@ -963,6 +1091,7 @@ test('zoom buttons change the tree scale', async function({ page }) {
   expect(minZoom).toBeCloseTo(startZoom, 3);
   await expect(zoomOut).toBeDisabled();
   await expect(zoomIn).toBeEnabled();
+  await expect(resetZoom).toBeDisabled();
   var sizes = await pane.evaluate(function(el) {
     var stage = el.querySelector('.mvc_tree_zoom_stage');
     return {
@@ -1006,12 +1135,13 @@ test('zoom buttons disable at the min and max caps', async function({ page }) {
 
   await expect(zoomOut).toBeDisabled();
   await expect(zoomIn).toBeEnabled();
-  await expect(resetZoom).toBeEnabled();
+  await expect(resetZoom).toBeDisabled();
 
   await zoomIn.click();
   expect(parseFloat(await pane.getAttribute('data-zoom'))).toBeGreaterThan(fitZoom);
   await expect(zoomOut).toBeEnabled();
   await expect(zoomIn).toBeEnabled();
+  await expect(resetZoom).toBeEnabled();
 
   for (var i = 0; i < 20; i++) {
     if (await zoomIn.isDisabled()) {
@@ -1038,14 +1168,16 @@ test('zoom buttons disable at the min and max caps', async function({ page }) {
   expect(parseFloat(await pane.getAttribute('data-zoom'))).toBeCloseTo(fitZoom, 3);
   await expect(zoomOut).toBeDisabled();
   await expect(zoomIn).toBeEnabled();
+  await expect(resetZoom).toBeDisabled();
 
   await zoomIn.click();
   await expect(zoomOut).toBeEnabled();
+  await expect(resetZoom).toBeEnabled();
   await resetZoom.click();
   expect(parseFloat(await pane.getAttribute('data-zoom'))).toBeCloseTo(fitZoom, 3);
   await expect(zoomOut).toBeDisabled();
   await expect(zoomIn).toBeEnabled();
-  await expect(resetZoom).toBeEnabled();
+  await expect(resetZoom).toBeDisabled();
 });
 
 test('legend comes before the tree canvas', async function({ page }) {

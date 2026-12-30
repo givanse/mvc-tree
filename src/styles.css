@@ -157,9 +157,11 @@ main h1 {
   gap: 0.5rem;
   width: max-content;
   max-width: calc(100% - 1rem);
-  margin: 0 auto 0.5rem;
+  margin: 0;
   padding: 0.25rem;
   background: rgba(255, 255, 255, 0.92);
+  position: absolute;
+  z-index: 5;
 }
 
 .tree-zoom-button {
@@ -344,6 +346,7 @@ a sup {
   overflow: auto;
   max-width: 100%;
   touch-action: pan-x pan-y;
+  position: relative;
 }
 
 .mvc_tree_zoom_stage {
