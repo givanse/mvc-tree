@@ -11,8 +11,8 @@ var ssrEntry = resolve(root, 'scripts', 'ssr-entry.js');
 var emptyApp = '<div id="app"></div>';
 
 var pages = [
-  { htmlFile: 'index.html', component: 'App', needles: ['mvc_tree', 'Reenskaug', 'How MVC and related UI patterns evolved since 1979', 'SwiftUI', 'End of MVC Family Tree', 'Skip to entries', 'Evolved into'] },
-  { htmlFile: 'about/index.html', component: 'About', needles: ['Built by', 'opens in new tab', 'End of MVC Family Tree'] }
+  { htmlFile: 'index.html', component: 'App', needles: ['mvc_tree', 'Reenskaug', 'How MVC and related UI patterns evolved since 1979', 'SwiftUI', 'href="#top"', 'Skip to entries', 'Evolved into'] },
+  { htmlFile: 'about/index.html', component: 'About', needles: ['Built by', 'opens in new tab', 'href="#top"'] }
 ];
 
 async function writeHtml(htmlFile, html) {

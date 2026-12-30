@@ -39,10 +39,6 @@ img {
   html {
     scroll-behavior: auto;
   }
-
-  #mvc_tree g[data-node-id].is-last-viewed[data-arriving] {
-    animation: none;
-  }
 }
 
 a {
@@ -321,8 +317,12 @@ a sup {
 
 @keyframes last-viewed-arrive {
   0% {
-    outline-width: 10px;
-    outline-offset: 8px;
+    outline-width: 3px;
+    outline-offset: 2px;
+  }
+  50% {
+    outline-width: 5px;
+    outline-offset: 2px;
   }
   100% {
     outline-width: 3px;
@@ -330,8 +330,36 @@ a sup {
   }
 }
 
+@keyframes last-viewed-arrive-stroke {
+  0% {
+    stroke: #000000;
+    stroke-width: 6.5;
+  }
+  50% {
+    stroke: #777777;
+    stroke-width: 8.5;
+  }
+  100% {
+    stroke: #000000;
+    stroke-width: 6.5;
+  }
+}
+
 #mvc_tree g[data-node-id].is-last-viewed[data-arriving] {
-  animation: last-viewed-arrive 0.55s ease-out;
+  animation: last-viewed-arrive 0.7s ease-in-out;
+}
+
+#mvc_tree g[data-node-id].is-last-viewed[data-arriving] .node_design,
+#mvc_tree g[data-node-id].is-last-viewed[data-arriving] .node_tech {
+  animation: last-viewed-arrive-stroke 0.7s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #mvc_tree g[data-node-id].is-last-viewed[data-arriving],
+  #mvc_tree g[data-node-id].is-last-viewed[data-arriving] .node_design,
+  #mvc_tree g[data-node-id].is-last-viewed[data-arriving] .node_tech {
+    animation: none;
+  }
 }
 
 .mvc_tree_wrapper_scroll {

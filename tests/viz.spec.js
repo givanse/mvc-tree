@@ -333,8 +333,9 @@ test('first screen shows intro and legend', async function({ page }) {
   await expect(page.getByRole('link', { name: 'Browse all 45 entries' })).toHaveCount(0);
   await expect(page.locator('#entries')).toHaveCount(1);
   await expect(page.locator('.navbar-toggle')).toHaveCount(0);
+  await expect(page.locator('.site-nav').getByRole('link', { name: 'MVC Family Tree' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'About' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'View source on GitHub' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'View source on GitHub' })).toHaveCount(0);
 });
 
 test('back to tree control is at least 44px', async function({ page }) {
@@ -412,6 +413,62 @@ test('back to tree marks the node with a border and focuses it', async function(
   await expect(node).toBeFocused();
   await expect(node).toBeInViewport();
   await expect(node).toHaveCSS('animation-name', /last-viewed-arrive/);
+
+  var samples = await page.evaluate(function() {
+    return new Promise(function(resolve) {
+      var nodeEl = document.querySelector('#mvc_tree g[data-node-id="mvc79"]');
+      var shapeEl = nodeEl.querySelector('.node_design');
+      var collected = [];
+      var started = performance.now();
+      function sample() {
+        var groupStyle = getComputedStyle(nodeEl);
+        var shapeStyle = getComputedStyle(shapeEl);
+        collected.push({
+          outlineWidth: parseFloat(groupStyle.outlineWidth),
+          outlineColor: groupStyle.outlineColor,
+          stroke: shapeStyle.stroke,
+          strokeWidth: parseFloat(shapeStyle.strokeWidth)
+        });
+        if (performance.now() - started < 900) {
+          requestAnimationFrame(sample);
+        } else {
+          resolve(collected);
+        }
+      }
+      sample();
+    });
+  });
+
+  var maxOutlineWidth = 0;
+  var maxStrokeWidth = 0;
+  var maxStrokeLightness = 0;
+  for (var i = 0; i < samples.length; i++) {
+    var sample = samples[i];
+    if (sample.outlineWidth > maxOutlineWidth) {
+      maxOutlineWidth = sample.outlineWidth;
+    }
+    if (sample.strokeWidth > maxStrokeWidth) {
+      maxStrokeWidth = sample.strokeWidth;
+    }
+    var strokeMatch = sample.stroke.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if (strokeMatch) {
+      var lightness = (parseInt(strokeMatch[1], 10) + parseInt(strokeMatch[2], 10) + parseInt(strokeMatch[3], 10)) / 3;
+      if (lightness > maxStrokeLightness) {
+        maxStrokeLightness = lightness;
+      }
+    }
+  }
+
+  expect(maxOutlineWidth).toBeGreaterThan(4);
+  expect(maxOutlineWidth).toBeLessThan(7);
+  expect(maxStrokeWidth).toBeGreaterThan(7.5);
+  expect(maxStrokeLightness).toBeGreaterThan(60);
+
+  await expect(node).toHaveCSS('outline-width', '3px');
+  await expect(node).toHaveCSS('outline-color', 'rgb(0, 0, 0)');
+  var shape = node.locator('.node_design');
+  await expect(shape).toHaveCSS('stroke', 'rgb(0, 0, 0)');
+  await expect(shape).toHaveCSS('stroke-width', '6.5px');
 });
 
 test('back to tree pulse starts after the node is on screen', async function({ page }) {
@@ -873,8 +930,9 @@ test('site footer marks the end of the page', async function({ page }) {
   var paths = ['/', '/about/'];
   for (var i = 0; i < paths.length; i++) {
     await page.goto(paths[i]);
-    var footer = page.getByRole('contentinfo').filter({ hasText: 'End of MVC Family Tree' });
-    await expect(footer.getByText('End of MVC Family Tree')).toBeVisible();
-    await expect(footer.getByRole('link', { name: 'Back to top' })).toHaveAttribute('href', '#top');
+    var footer = page.getByRole('contentinfo');
+    var footerLink = footer.getByRole('link', { name: 'MVC Family Tree' });
+    await expect(footerLink).toBeVisible();
+    await expect(footerLink).toHaveAttribute('href', '#top');
   }
 });

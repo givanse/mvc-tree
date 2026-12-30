@@ -50,13 +50,55 @@ export function focusTreeNode(id) {
   focusWithoutScroll(group);
 }
 
-var arrivalObserver = null;
+var arrivalWaitId = 0;
+var arrivalFrame = 0;
+var arrivalScrollGraceMs = 200;
+
+function stopArrivalWait() {
+  arrivalWaitId += 1;
+  if (arrivalFrame) {
+    cancelAnimationFrame(arrivalFrame);
+    arrivalFrame = 0;
+  }
+}
+
+function treeNodeIsVisible(group) {
+  var rect = group.getBoundingClientRect();
+  if (rect.width <= 0 || rect.height <= 0) {
+    return false;
+  }
+
+  var inWindow = rect.bottom > 0 && rect.top < window.innerHeight &&
+    rect.right > 0 && rect.left < window.innerWidth;
+  if (!inWindow) {
+    return false;
+  }
+
+  var wrap = document.querySelector('.mvc_tree_wrapper_scroll');
+  if (!wrap) {
+    return true;
+  }
+
+  var wrapRect = wrap.getBoundingClientRect();
+  return rect.bottom > wrapRect.top && rect.top < wrapRect.bottom &&
+    rect.right > wrapRect.left && rect.left < wrapRect.right;
+}
+
+function readTreeScroll() {
+  var wrap = document.querySelector('.mvc_tree_wrapper_scroll');
+  return {
+    y: window.scrollY,
+    top: wrap ? wrap.scrollTop : 0,
+    left: wrap ? wrap.scrollLeft : 0
+  };
+}
+
+function treeScrollMoved(a, b) {
+  return a.y !== b.y || a.top !== b.top || a.left !== b.left;
+}
 
 export function pulseTreeNodeOnArrival(id) {
-  if (arrivalObserver) {
-    arrivalObserver.disconnect();
-    arrivalObserver = null;
-  }
+  stopArrivalWait();
 
   var group = document.querySelector('#mvc_tree g[data-node-id="' + id + '"]');
   if (!group) {
@@ -64,21 +106,34 @@ export function pulseTreeNodeOnArrival(id) {
   }
 
   group.removeAttribute('data-arriving');
-  if (typeof IntersectionObserver === 'undefined') {
-    group.setAttribute('data-arriving', '');
-    return;
-  }
 
-  arrivalObserver = new IntersectionObserver(function(entries, observer) {
-    var visible = entries.some(function(entry) {
-      return entry.isIntersecting;
-    });
-    if (!visible) {
+  var waitId = arrivalWaitId;
+  var startedAt = performance.now();
+  var startScroll = readTreeScroll();
+  var lastScroll = startScroll;
+  var sawScroll = false;
+
+  function tick(now) {
+    if (waitId !== arrivalWaitId) {
       return;
     }
-    observer.disconnect();
-    arrivalObserver = null;
-    group.setAttribute('data-arriving', '');
-  });
-  arrivalObserver.observe(group);
+
+    var current = readTreeScroll();
+    if (treeScrollMoved(current, startScroll) || treeScrollMoved(current, lastScroll)) {
+      sawScroll = true;
+    }
+
+    var idle = !treeScrollMoved(current, lastScroll);
+    lastScroll = current;
+    var waitedForScroll = sawScroll || now - startedAt >= arrivalScrollGraceMs;
+    if (treeNodeIsVisible(group) && idle && waitedForScroll) {
+      arrivalFrame = 0;
+      group.setAttribute('data-arriving', '');
+      return;
+    }
+
+    arrivalFrame = requestAnimationFrame(tick);
+  }
+
+  arrivalFrame = requestAnimationFrame(tick);
 }
