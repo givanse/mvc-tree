@@ -1283,16 +1283,17 @@ test('tree canvas is horizontally centered on a wide viewport', async function({
   expect(Math.abs(stageLeftGap - stageRightGap)).toBeLessThan(8);
 });
 
-test('desktop selected entry sits beside the tree', async function({ page }) {
+test('wide viewport stacks the legend, tree, and entries vertically', async function({ page }) {
   await page.setViewportSize({ width: 1600, height: 900 });
   await page.goto('/');
-  await page.locator('svg .g_mvc79').click();
-  await expect(page.locator('#mvc79')).toBeVisible();
+  var legendBox = await page.locator('.tree-legend').boundingBox();
   var treeBox = await page.locator('#mvc_tree').boundingBox();
-  var entryBox = await page.locator('#mvc79').boundingBox();
+  var entriesBox = await page.locator('.entries').boundingBox();
+  expect(legendBox).toBeTruthy();
   expect(treeBox).toBeTruthy();
-  expect(entryBox).toBeTruthy();
-  expect(entryBox.x).toBeGreaterThan(treeBox.x + treeBox.width - 1);
+  expect(entriesBox).toBeTruthy();
+  expect(legendBox.y + legendBox.height).toBeLessThanOrEqual(treeBox.y + 1);
+  expect(treeBox.y + treeBox.height).toBeLessThanOrEqual(entriesBox.y + 1);
 });
 
 test('js-disabled html still has 45 entries', async function({ browser }) {
