@@ -16,8 +16,6 @@
   let selectedId = $state('');
   let lastViewedId = $state('');
 
-  let selectedNode = $derived(selectedId ? data.byId[selectedId] : null);
-
   function isTreeNode(id) {
     return Boolean(id && data.byId[id]);
   }
@@ -70,7 +68,6 @@
 <main>
   <h1>How MVC and related UI patterns evolved since 1979. Tap a pattern to read about it.</h1>
 
-  <div class="reading-layout">
   <div class="tree-legend">
     <p>Rectangles are design patterns. Ellipses are technologies.</p>
     <p>Solid lines show how patterns evolved. Dashed lines link related technologies.</p>
@@ -80,18 +77,10 @@
     <TreePane {data} {selectedId} {lastViewedId} {openNode} />
   </div>
 
-  <aside class="selected-entry-panel" aria-live="polite">
-    {#if selectedNode}
-      <p>Selected entry: {selectedNode.year} {selectedNode.name}</p>
-    {:else}
-      <p>Select a pattern to read it beside the tree.</p>
-    {/if}
-  </aside>
   <div class="container entries" id="entries">
     {#each data.gridNodes as node (node.id)}
       <ArticlePanel {node} dpatterns={data.dpatterns} compareTo={deepLink.id === node.id ? deepLink.compareTo : ''} {returnToTree} />
     {/each}
-  </div>
   </div>
 
   <div class="visually-hidden tree-relationships">
