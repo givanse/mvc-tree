@@ -1026,6 +1026,50 @@ test('tree pane end pad keeps the last node above the zoom controls', async func
   }
 });
 
+test('mobile tree pane keeps its scroll height when a short visible clip is scrolled', async function({ page }) {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  await expect(page.locator('#mvc_tree')).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Tree zoom' })).toBeVisible();
+
+  var pane = page.locator('.mvc_tree_wrapper_scroll');
+  await expect.poll(async function() {
+    var layout = await readPaneEndLayout(page);
+    return Math.abs(layout.extraSpace - 1.5 * layout.zoomHeight);
+  }).toBeLessThan(1);
+
+  var startHeight = await pane.evaluate(function(el) {
+    return el.scrollHeight;
+  });
+
+  await page.evaluate(function() {
+    var paneEl = document.querySelector('.mvc_tree_wrapper_scroll');
+    paneEl.scrollTop = paneEl.scrollHeight;
+    var rect = paneEl.getBoundingClientRect();
+    window.scrollTo(0, window.scrollY + rect.bottom - 24);
+  });
+
+  var maxHeight = startHeight;
+  for (var i = 0; i < 5; i++) {
+    await pane.evaluate(function(el) {
+      el.scrollTop = el.scrollHeight;
+    });
+    await page.waitForTimeout(50);
+    var loopHeight = await pane.evaluate(function(el) {
+      return el.scrollHeight;
+    });
+    if (loopHeight > maxHeight) {
+      maxHeight = loopHeight;
+    }
+    await page.evaluate(function() {
+      window.scrollBy(0, 12);
+    });
+    await page.waitForTimeout(50);
+  }
+
+  expect(maxHeight).toBe(startHeight);
+});
+
 test('enabled zoom buttons use a pointer cursor and disabled Zoom out uses not-allowed', async function({ page }) {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');

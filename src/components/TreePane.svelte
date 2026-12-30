@@ -229,7 +229,8 @@
       paneClientWidth: paneEl.clientWidth,
       controlHeight: zoomControlsEl.offsetHeight,
       controlWidth: zoomControlsEl.offsetWidth,
-      gap: ZOOM_STICK_GAP
+      gap: ZOOM_STICK_GAP,
+      contentHeight: wrapperEl.parentElement.offsetHeight
     });
   }
 

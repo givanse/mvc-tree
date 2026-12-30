@@ -20,7 +20,8 @@ function zoomGeometry(overrides) {
     paneClientWidth: 1100,
     controlHeight: 52,
     controlWidth: 200,
-    gap: 8
+    gap: 8,
+    contentHeight: 2878
   }, overrides);
 }
 
@@ -146,6 +147,20 @@ describe('zoom stick position', function() {
     }))).toEqual({
       top: 20,
       left: 450
+    });
+  });
+
+  it('keeps the controls inside the pane content when a short clip sits near the end', function() {
+    expect(zoomStickPosition(zoomGeometry({
+      paneTop: 820,
+      paneBottom: 1453,
+      viewportHeight: 844,
+      paneScrollTop: 1033,
+      paneClientWidth: 390,
+      contentHeight: 1057
+    }))).toEqual({
+      top: 1005,
+      left: 95
     });
   });
 });
